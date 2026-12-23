@@ -1,0 +1,41 @@
+<div class="rounded-3xl border border-emerald-200 bg-white p-10 text-center shadow-xs study-card-enter">
+    <div class="mx-auto h-14 w-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl font-bold">
+        ✓
+    </div>
+
+    <h2 class="mt-4 text-2xl font-bold text-slate-900">
+        {% if reviewed_count > 0 %}
+            Hoàn thành phiên ôn tập!
+        {% else %}
+            Không còn thẻ đến hạn lúc này
+        {% endif %}
+    </h2>
+
+    <p class="mt-2 text-sm text-slate-600 max-w-md mx-auto">
+        {% if reviewed_count > 0 %}
+            Bạn vừa ôn xong <strong>{{ reviewed_count }}</strong> lượt trong bộ <strong>{{ deck_title }}</strong>. Thuật toán SM-2 đã lên lịch nhắc lại tối ưu trong RAM Cache.
+        {% else %}
+            Tất cả từ trong <strong>{{ deck_title }}</strong> đều đã được lên lịch cho các ngày tới.
+        {% endif %}
+    </p>
+
+    {% if !last_feedback.is_empty() %}
+    <div class="mt-4 inline-block rounded-xl bg-slate-50 px-4 py-2 text-xs text-slate-600 border border-slate-200">
+        {{ last_feedback }}
+    </div>
+    {% endif %}
+
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/"
+           class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition">
+            Về trang Tổng quan
+        </a>
+
+        {% if total_cards_in_scope > 0 %}
+        <a href="{% if deck_id_str.is_empty() %}/study?cram=1{% else %}/decks/{{ deck_id_str }}/study?cram=1{% endif %}"
+           class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            Luyện tập lại toàn bộ (Cram mode)
+        </a>
+        {% endif %}
+    </div>
+</div>

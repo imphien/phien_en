@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Tổng quan — phien_en{% endblock %}
+
+{% block content %}
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Học từ vựng mỗi ngày
+        </h1>
+        <p class="mt-1 text-sm text-slate-600">
+            Ôn tập thông minh với thuật toán lặp lại ngắt quãng SM-2 — phản hồi tức thì từ RAM Cache.
+        </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+        {% if stats.due_today > 0 %}
+        <a href="/study"
+           class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 active:scale-[0.99] transition">
+            <span>Bắt đầu ôn tập</span>
+            <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs">{{ stats.due_today }} thẻ</span>
+        </a>
+        {% else %}
+        <a href="/study?cram=1"
+           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition">
+            <span>Luyện tập tự do</span>
+        </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Summary Stats -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Cần ôn hôm nay</div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-indigo-600">{{ stats.due_today }}</span>
+            <span class="text-xs text-slate-500">/ {{ stats.total_cards }} từ</span>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Đã ôn hôm nay</div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-slate-900">{{ stats.reviewed_today }}</span>
+            <span class="text-xs text-emerald-600 font-medium">{{ stats.accuracy_today }}% nhớ tốt</span>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Từ đã thuộc</div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-emerald-600">{{ stats.mastered_cards }}</span>
+            <span class="text-xs text-slate-500">chu kỳ &ge; 21 ngày</span>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Chuỗi ngày học</div>
+        <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-amber-500">{{ stats.streak_days }}</span>
+            <span class="text-xs text-slate-500">ngày liên tiếp</span>
+        </div>
+    </div>
+</section>
+
+<!-- Decks Header & Quick Create -->
+<section class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <h2 class="text-lg font-semibold text-slate-900">
+        Bộ từ vựng của bạn <span class="text-sm font-normal text-slate-500">({{ stats.total_decks }} bộ)</span>
+    </h2>
+    <button type="button"
+            onclick="document.getElementById('new-deck-panel').classList.toggle('hidden')"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+        <span>+ Tạo bộ từ mới</span>
+    </button>
+</section>
+
+<div id="new-deck-panel" class="hidden mb-6 rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
+    <h3 class="text-sm font-semibold text-slate-900 mb-3">Tạo bộ từ mới trong RAM Cache</h3>
+    <form hx-post="/decks"
+          hx-target="#deck-grid"
+          hx-swap="beforeend"
+          hx-on::after-request="if(event.detail.successful){ this.reset(); document.getElementById('new-deck-panel').classList.add('hidden'); }"
+          class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <div class="md:col-span-4">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Tên bộ từ *</label>
+            <input type="text" name="name" required placeholder="VD: Tiếng Anh phỏng vấn"
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100" />
+        </div>
+        <div class="md:col-span-5">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Mô tả ngắn</label>
+            <input type="text" name="description" placeholder="Chủ đề, mục tiêu ghi nhớ..."
+                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100" />
+        </div>
+        <div class="md:col-span-2">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Màu chủ đạo</label>
+            <select name="accent_color"
+                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none">
+                <option value="indigo">Indigo</option>
+                <option value="emerald">Emerald</option>
+                <option value="amber">Amber</option>
+                <option value="sky">Sky</option>
+                <option value="violet">Violet</option>
+                <option value="rose">Rose</option>
+            </select>
+        </div>
+        <div class="md:col-span-1">
+            <button type="submit"
+                    class="w-full rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition">
+                Tạo
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Deck Grid -->
+<section id="deck-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for summary in decks %}
+        {% include "partials/deck_card.html" %}
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}phien_en — Học tiếng Anh bằng Rust{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body class="min-h-full text-slate-800 antialiased flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 group">
+                <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                    En
+                </div>
+                <div>
+                    <div class="font-bold tracking-tight text-slate-900 leading-none">phien_en</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Rust SRS Flashcards</div>
+                </div>
+            </a>
+
+            <nav class="flex items-center gap-1 sm:gap-2">
+                <a href="/"
+                   class="px-3 py-2 rounded-lg text-sm font-medium transition {% if active_nav == "dashboard" %}bg-indigo-50 text-indigo-700{% else %}text-slate-600 hover:bg-slate-100 hover:text-slate-900{% endif %}">
+                    Tổng quan
+                </a>
+                <a href="/study"
+                   class="px-3 py-2 rounded-lg text-sm font-medium transition {% if active_nav == "study" %}bg-indigo-50 text-indigo-700{% else %}text-slate-600 hover:bg-slate-100 hover:text-slate-900{% endif %}">
+                    Ôn tập
+                </a>
+                <a href="/cache"
+                   class="px-3 py-2 rounded-lg text-sm font-medium transition {% if active_nav == "cache" %}bg-indigo-50 text-indigo-700{% else %}text-slate-600 hover:bg-slate-100 hover:text-slate-900{% endif %}">
+                    Cache RAM
+                </a>
+            </nav>
+
+            <div class="hidden sm:flex items-center gap-2">
+                <button type="button"
+                        id="voice-accent-toggle"
+                        onclick="toggleAccent()"
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 transition"
+                        title="Đổi giọng phát âm US / UK">
+                    <span>🔊</span>
+                    <span id="voice-accent-label">en-US</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200/70 bg-white/60 py-4 text-center text-xs text-slate-500">
+        Xây dựng với <span class="font-semibold text-slate-700">Rust · Axum · Askama · HTMX</span> · Dữ liệu chạy trên <span class="font-semibold text-indigo-600">In-Memory Cache</span>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
