@@ -1,0 +1,1314 @@
+[
+  {
+    "name": "Ngoại hình",
+    "description": "Từ vựng miêu tả vóc dáng, khuôn mặt, mái tóc và phong cách ăn mặc.",
+    "category": "Ngoại hình",
+    "level": "A2",
+    "words": [
+      {
+        "w": "slim",
+        "p": "/slɪm/",
+        "pos": "adj",
+        "m": "mảnh khảnh, thon gọn",
+        "e": "She stays slim by swimming three times a week.",
+        "ev": "Cô ấy giữ dáng thon gọn bằng cách đi bơi ba lần mỗi tuần."
+      },
+      {
+        "w": "overweight",
+        "p": "/ˌoʊ.vərˈweɪt/",
+        "pos": "adj",
+        "m": "thừa cân",
+        "e": "The doctor advised him to exercise more because he was slightly overweight.",
+        "ev": "Bác sĩ khuyên anh ấy tập thể dục nhiều hơn vì anh ấy hơi thừa cân."
+      },
+      {
+        "w": "muscular",
+        "p": "/ˈmʌs.kjə.lər/",
+        "pos": "adj",
+        "m": "cơ bắp, vạm vỡ",
+        "e": "He has broad, muscular shoulders from years of lifting weights.",
+        "ev": "Anh ấy có bờ vai rộng và vạm vỡ nhờ nhiều năm tập tạ."
+      },
+      {
+        "w": "plump",
+        "p": "/plʌmp/",
+        "pos": "adj",
+        "m": "mũm mĩm, đầy đặn",
+        "e": "The baby has adorable plump cheeks.",
+        "ev": "Em bé có đôi má mũm mĩm thật đáng yêu."
+      },
+      {
+        "w": "average height",
+        "p": "/ˈæv.rɪdʒ haɪt/",
+        "pos": "phrase",
+        "m": "chiều cao trung bình",
+        "e": "My brother is of average height, around 172 centimeters.",
+        "ev": "Anh trai tôi có chiều cao trung bình, khoảng 172 xăng-ti-mét."
+      },
+      {
+        "w": "curly",
+        "p": "/ˈkɜːr.li/",
+        "pos": "adj",
+        "m": "xoăn (tóc)",
+        "e": "She inherited her mother's thick, curly hair.",
+        "ev": "Cô ấy thừa hưởng mái tóc dày và xoăn của mẹ."
+      },
+      {
+        "w": "straight",
+        "p": "/streɪt/",
+        "pos": "adj",
+        "m": "thẳng (tóc)",
+        "e": "Linh has long, straight black hair that reaches her waist.",
+        "ev": "Linh có mái tóc đen dài và thẳng chạm đến eo."
+      },
+      {
+        "w": "wavy",
+        "p": "/ˈweɪ.vi/",
+        "pos": "adj",
+        "m": "gợn sóng (tóc)",
+        "e": "Her wavy brown hair looks great when she wears it down.",
+        "ev": "Mái tóc nâu gợn sóng của cô ấy trông rất đẹp khi xõa xuống."
+      },
+      {
+        "w": "bald",
+        "p": "/bɔːld/",
+        "pos": "adj",
+        "m": "hói đầu",
+        "e": "My uncle went completely bald in his thirties.",
+        "ev": "Chú tôi bị hói hoàn toàn vào những năm ba mươi tuổi."
+      },
+      {
+        "w": "blonde",
+        "p": "/blɒnd/",
+        "pos": "adj",
+        "m": "vàng hoe (tóc)",
+        "e": "She decided to dye her dark hair blonde for the summer.",
+        "ev": "Cô ấy quyết định nhuộm mái tóc tối màu của mình sang màu vàng cho mùa hè."
+      },
+      {
+        "w": "beard",
+        "p": "/bɪərd/",
+        "pos": "noun",
+        "m": "bộ râu, râu quai nón",
+        "e": "He grew a short beard during his winter vacation.",
+        "ev": "Anh ấy để một bộ râu ngắn trong kỳ nghỉ đông."
+      },
+      {
+        "w": "mustache",
+        "p": "/ˈmʌs.tæʃ/",
+        "pos": "noun",
+        "m": "ria mép",
+        "e": "My grandfather always trims his mustache neatly every morning.",
+        "ev": "Ông nội tôi luôn tỉa ria mép gọn gàng mỗi buổi sáng."
+      },
+      {
+        "w": "ponytail",
+        "p": "/ˈpoʊ.ni.teɪl/",
+        "pos": "noun",
+        "m": "tóc đuôi ngựa",
+        "e": "She tied her hair back in a high ponytail before going for a run.",
+        "ev": "Cô ấy buộc tóc đuôi ngựa cao trước khi đi chạy bộ."
+      },
+      {
+        "w": "fringe",
+        "p": "/frɪndʒ/",
+        "pos": "noun",
+        "m": "tóc mái",
+        "e": "I need a haircut because my fringe is getting into my eyes.",
+        "ev": "Tôi cần đi cắt tóc vì tóc mái đang che vào mắt rồi."
+      },
+      {
+        "w": "pale",
+        "p": "/peɪl/",
+        "pos": "adj",
+        "m": "nhợt nhạt, trắng xanh",
+        "e": "You look quite pale today; are you feeling unwell?",
+        "ev": "Hôm nay trông bạn khá nhợt nhạt; bạn thấy không khỏe à?"
+      },
+      {
+        "w": "tanned",
+        "p": "/tænd/",
+        "pos": "adj",
+        "m": "rám nắng",
+        "e": "Everyone came back from the beach trip looking tanned and healthy.",
+        "ev": "Mọi người trở về sau chuyến đi biển với làn da rám nắng và khỏe khoắn."
+      },
+      {
+        "w": "freckles",
+        "p": "/ˈfrek.əlz/",
+        "pos": "noun",
+        "m": "tàn nhang",
+        "e": "She gets tiny freckles across her nose in the summer.",
+        "ev": "Cô ấy có những đốm tàn nhang nhỏ ngang sống mũi vào mùa hè."
+      },
+      {
+        "w": "wrinkle",
+        "p": "/ˈrɪŋ.kəl/",
+        "pos": "noun",
+        "m": "nếp nhăn",
+        "e": "He has fine wrinkles around his eyes from smiling so much.",
+        "ev": "Ông ấy có những nếp nhăn mảnh quanh mắt vì hay cười."
+      },
+      {
+        "w": "scar",
+        "p": "/skɑːr/",
+        "pos": "noun",
+        "m": "vết sẹo",
+        "e": "He still has a small scar on his chin from a childhood bicycle fall.",
+        "ev": "Anh ấy vẫn còn một vết sẹo nhỏ ở cằm do ngã xe đạp hồi nhỏ."
+      },
+      {
+        "w": "dimple",
+        "p": "/ˈdɪm.pəl/",
+        "pos": "noun",
+        "m": "má lúm đồng tiền",
+        "e": "A cute dimple appears on her left cheek whenever she laughs.",
+        "ev": "Một chiếc má lúm đồng tiền dễ thương hiện lên trên má trái mỗi khi cô ấy cười."
+      },
+      {
+        "w": "eyebrows",
+        "p": "/ˈaɪ.braʊz/",
+        "pos": "noun",
+        "m": "lông mày",
+        "e": "He raised his thick eyebrows in surprise when he heard the news.",
+        "ev": "Anh ấy nhướn đôi lông mày rậm lên đầy ngạc nhiên khi nghe tin."
+      },
+      {
+        "w": "eyelashes",
+        "p": "/ˈaɪ.læʃ.ɪz/",
+        "pos": "noun",
+        "m": "lông mi",
+        "e": "The little girl has naturally long, curved eyelashes.",
+        "ev": "Cô bé có hàng lông mi dài và cong tự nhiên."
+      },
+      {
+        "w": "handsome",
+        "p": "/ˈhæn.səm/",
+        "pos": "adj",
+        "m": "đẹp trai, khôi ngô",
+        "e": "He looked very handsome in his dark blue wedding suit.",
+        "ev": "Anh ấy trông rất đẹp trai trong bộ vest cưới màu xanh đậm."
+      },
+      {
+        "w": "attractive",
+        "p": "/əˈtræk.tɪv/",
+        "pos": "adj",
+        "m": "thu hút, hấp dẫn",
+        "e": "A warm, confident smile makes anyone look more attractive.",
+        "ev": "Một nụ cười ấm áp và tự tin khiến bất kỳ ai cũng trông thu hút hơn."
+      },
+      {
+        "w": "elegant",
+        "p": "/ˈel.ɪ.ɡənt/",
+        "pos": "adj",
+        "m": "thanh lịch, tao nhã",
+        "e": "She wore a simple yet elegant silk dress to the dinner party.",
+        "ev": "Cô ấy mặc một chiếc váy lụa đơn giản nhưng thanh lịch đến bữa tiệc tối."
+      },
+      {
+        "w": "casual",
+        "p": "/ˈkæʒ.u.əl/",
+        "pos": "adj",
+        "m": "thường ngày, thoải mái (trang phục)",
+        "e": "On Fridays, employees are allowed to wear casual clothes like jeans and sneakers.",
+        "ev": "Vào các ngày thứ Sáu, nhân viên được phép mặc trang phục thường ngày như quần jeans và giày thể thao."
+      },
+      {
+        "w": "stylish",
+        "p": "/ˈstaɪ.lɪʃ/",
+        "pos": "adj",
+        "m": "phong cách, sành điệu",
+        "e": "That leather jacket gives you a very stylish look.",
+        "ev": "Chiếc áo khoác da đó mang lại cho bạn vẻ ngoài rất phong cách."
+      },
+      {
+        "w": "fashionable",
+        "p": "/ˈfæʃ.ən.ə.bəl/",
+        "pos": "adj",
+        "m": "hợp mốt, thời thượng",
+        "e": "Oversized blazers have become very fashionable among young people this year.",
+        "ev": "Áo blazer dáng rộng đã trở nên rất hợp mốt trong giới trẻ năm nay."
+      },
+      {
+        "w": "neat",
+        "p": "/niːt/",
+        "pos": "adj",
+        "m": "gọn gàng, chỉnh tề",
+        "e": "Make sure your hair and uniform look neat before the interview.",
+        "ev": "Hãy đảm bảo tóc tai và đồng phục của bạn trông gọn gàng trước buổi phỏng vấn."
+      },
+      {
+        "w": "well-dressed",
+        "p": "/ˌwelˈdrest/",
+        "pos": "adj",
+        "m": "ăn mặc lịch sự, chỉnh tề",
+        "e": "The hotel receptionist was polite and always well-dressed.",
+        "ev": "Nhân viên lễ tân khách sạn rất lịch sự và luôn ăn mặc chỉnh tề."
+      }
+    ]
+  },
+  {
+    "name": "Hoạt động",
+    "description": "Từ vựng các hoạt động ngoài trời, sở thích và tương tác thường ngày.",
+    "category": "Hoạt động",
+    "level": "A2",
+    "words": [
+      {
+        "w": "hiking",
+        "p": "/ˈhaɪ.kɪŋ/",
+        "pos": "noun",
+        "m": "đi bộ đường dài, leo núi",
+        "e": "We went hiking in the mountains early on Sunday morning.",
+        "ev": "Chúng tôi đã đi leo núi vào sáng sớm Chủ nhật."
+      },
+      {
+        "w": "camping",
+        "p": "/ˈkæm.pɪŋ/",
+        "pos": "noun",
+        "m": "cắm trại",
+        "e": "Our family loves going camping by the lake in autumn.",
+        "ev": "Gia đình chúng tôi rất thích đi cắm trại bên hồ vào mùa thu."
+      },
+      {
+        "w": "cycling",
+        "p": "/ˈsaɪ.klɪŋ/",
+        "pos": "noun",
+        "m": "đạp xe",
+        "e": "Cycling along the river path is my favorite weekend activity.",
+        "ev": "Đạp xe dọc theo con đường ven sông là hoạt động cuối tuần yêu thích của tôi."
+      },
+      {
+        "w": "jogging",
+        "p": "/ˈdʒɒɡ.ɪŋ/",
+        "pos": "noun",
+        "m": "chạy bộ nhẹ",
+        "e": "He goes jogging in the park for thirty minutes before breakfast.",
+        "ev": "Anh ấy chạy bộ nhẹ trong công viên ba mươi phút trước bữa sáng."
+      },
+      {
+        "w": "fishing",
+        "p": "/ˈfɪʃ.ɪŋ/",
+        "pos": "noun",
+        "m": "câu cá",
+        "e": "My dad spends peaceful Sunday afternoons fishing at the pond.",
+        "ev": "Bố tôi dành những buổi chiều Chủ nhật yên bình để câu cá ở ao."
+      },
+      {
+        "w": "gardening",
+        "p": "/ˈɡɑːr.dən.ɪŋ/",
+        "pos": "noun",
+        "m": "làm vườn",
+        "e": "Gardening helps her relax after a busy week at the office.",
+        "ev": "Làm vườn giúp cô ấy thư giãn sau một tuần bận rộn ở văn phòng."
+      },
+      {
+        "w": "picnic",
+        "p": "/ˈpɪk.nɪk/",
+        "pos": "noun",
+        "m": "buổi dã ngoại",
+        "e": "Let's pack some sandwiches and fruit for a picnic in the park.",
+        "ev": "Hãy chuẩn bị vài chiếc bánh mì kẹp và trái cây cho buổi dã ngoại trong công viên nhé."
+      },
+      {
+        "w": "sightseeing",
+        "p": "/ˈsaɪt.siː.ɪŋ/",
+        "pos": "noun",
+        "m": "tham quan ngắm cảnh",
+        "e": "We spent the whole afternoon sightseeing around the old town.",
+        "ev": "Chúng tôi đã dành cả buổi chiều để tham quan ngắm cảnh quanh khu phố cổ."
+      },
+      {
+        "w": "sunbathing",
+        "p": "/ˈsʌn.beɪ.ðɪŋ/",
+        "pos": "noun",
+        "m": "tắm nắng",
+        "e": "Many tourists were sunbathing on the sandy beach.",
+        "ev": "Nhiều du khách đang tắm nắng trên bãi cát."
+      },
+      {
+        "w": "skateboarding",
+        "p": "/ˈskeɪt.bɔːr.dɪŋ/",
+        "pos": "noun",
+        "m": "trượt ván",
+        "e": "Teenagers often practice skateboarding in the public square.",
+        "ev": "Thanh thiếu niên thường tập trượt ván ở quảng trường công cộng."
+      },
+      {
+        "w": "photography",
+        "p": "/fəˈtɒɡ.rə.fi/",
+        "pos": "noun",
+        "m": "nhiếp ảnh, chụp ảnh",
+        "e": "She took up street photography after buying her first camera.",
+        "ev": "Cô ấy bắt đầu theo đuổi nhiếp ảnh đường phố sau khi mua chiếc máy ảnh đầu tiên."
+      },
+      {
+        "w": "painting",
+        "p": "/ˈpeɪn.tɪŋ/",
+        "pos": "noun",
+        "m": "hội họa, vẽ tranh",
+        "e": "He joined a weekend watercolor painting class at the community center.",
+        "ev": "Anh ấy tham gia một lớp học vẽ tranh màu nước cuối tuần ở trung tâm cộng đồng."
+      },
+      {
+        "w": "knitting",
+        "p": "/ˈnɪt.ɪŋ/",
+        "pos": "noun",
+        "m": "đan len",
+        "e": "My grandmother enjoys knitting warm scarves for the whole family.",
+        "ev": "Bà tôi thích đan những chiếc khăn len ấm áp cho cả gia đình."
+      },
+      {
+        "w": "baking",
+        "p": "/ˈbeɪ.kɪŋ/",
+        "pos": "noun",
+        "m": "làm bánh",
+        "e": "Baking chocolate cookies together is a fun rainy-day hobby.",
+        "ev": "Cùng nhau làm bánh quy sô-cô-la là một sở thích thú vị vào ngày mưa."
+      },
+      {
+        "w": "board game",
+        "p": "/ˈbɔːrd ɡeɪm/",
+        "pos": "noun",
+        "m": "trò chơi cờ bàn",
+        "e": "We played a board game with our cousins after dinner.",
+        "ev": "Chúng tôi đã chơi một trò cờ bàn với các anh chị em họ sau bữa tối."
+      },
+      {
+        "w": "hang out",
+        "p": "/hæŋ aʊt/",
+        "pos": "phrasal verb",
+        "m": "đi chơi, tụ tập",
+        "e": "I usually hang out with my classmates at a café after school.",
+        "ev": "Tôi thường đi chơi với các bạn cùng lớp ở một quán cà phê sau giờ học."
+      },
+      {
+        "w": "get together",
+        "p": "/ɡet təˈɡeð.ər/",
+        "pos": "phrasal verb",
+        "m": "tụ họp, gặp gỡ",
+        "e": "Our old college friends get together once a month for dinner.",
+        "ev": "Nhóm bạn đại học cũ của chúng tôi gặp gỡ ăn tối mỗi tháng một lần."
+      },
+      {
+        "w": "catch up",
+        "p": "/kætʃ ʌp/",
+        "pos": "phrasal verb",
+        "m": "trò chuyện cập nhật tình hình",
+        "e": "Let's meet for coffee this Saturday so we can catch up.",
+        "ev": "Thứ Bảy này hẹn nhau đi cà phê để hàn huyên cập nhật tình hình nhé."
+      },
+      {
+        "w": "chat",
+        "p": "/tʃæt/",
+        "pos": "verb",
+        "m": "trò chuyện phiếm",
+        "e": "We sat on the balcony and chatted for hours.",
+        "ev": "Chúng tôi ngồi ngoài ban công và trò chuyện suốt hàng giờ liền."
+      },
+      {
+        "w": "volunteer",
+        "p": "/ˌvɒl.ənˈtɪər/",
+        "pos": "verb",
+        "m": "làm tình nguyện",
+        "e": "She volunteers at a local animal shelter every Sunday.",
+        "ev": "Cô ấy làm tình nguyện tại một trạm cứu hộ động vật địa phương vào mỗi Chủ nhật."
+      },
+      {
+        "w": "explore",
+        "p": "/ɪkˈsplɔːr/",
+        "pos": "verb",
+        "m": "khám phá",
+        "e": "Whenever I visit a new city, I love to explore its local markets.",
+        "ev": "Mỗi khi đến thăm một thành phố mới, tôi thích khám phá các khu chợ địa phương ở đó."
+      },
+      {
+        "w": "attend",
+        "p": "/əˈtend/",
+        "pos": "verb",
+        "m": "tham dự",
+        "e": "Over two hundred guests attended the outdoor music concert.",
+        "ev": "Hơn hai trăm vị khách đã tham dự buổi hòa nhạc ngoài trời."
+      },
+      {
+        "w": "organize",
+        "p": "/ˈɔːr.ɡə.naɪz/",
+        "pos": "verb",
+        "m": "tổ chức",
+        "e": "Our neighborhood is going to organize a clean-up day next month.",
+        "ev": "Khu phố của chúng tôi sẽ tổ chức một ngày dọn vệ sinh vào tháng tới."
+      },
+      {
+        "w": "invite",
+        "p": "/ɪnˈvaɪt/",
+        "pos": "verb",
+        "m": "mời",
+        "e": "They invited all their neighbors to the backyard barbecue.",
+        "ev": "Họ đã mời tất cả hàng xóm đến bữa tiệc nướng ngoài sân sau."
+      },
+      {
+        "w": "celebrate",
+        "p": "/ˈsel.ə.breɪt/",
+        "pos": "verb",
+        "m": "ăn mừng, kỷ niệm",
+        "e": "We went to a seafood restaurant to celebrate my sister's graduation.",
+        "ev": "Chúng tôi đã đến một nhà hàng hải sản để ăn mừng lễ tốt nghiệp của em gái tôi."
+      },
+      {
+        "w": "relax",
+        "p": "/rɪˈlæks/",
+        "pos": "verb",
+        "m": "thư giãn",
+        "e": "I like to listen to soft jazz to relax before going to bed.",
+        "ev": "Tôi thích nghe nhạc jazz nhẹ nhàng để thư giãn trước khi đi ngủ."
+      },
+      {
+        "w": "stretch",
+        "p": "/stretʃ/",
+        "pos": "verb",
+        "m": "giãn cơ, vươn vai",
+        "e": "Remember to stretch your legs before and after running.",
+        "ev": "Hãy nhớ giãn cơ chân trước và sau khi chạy bộ."
+      },
+      {
+        "w": "stroll",
+        "p": "/stroʊl/",
+        "pos": "verb",
+        "m": "đi dạo thong thả",
+        "e": "The couple strolled hand in hand along the quiet beach.",
+        "ev": "Cặp đôi tay trong tay đi dạo thong thả dọc bãi biển yên tĩnh."
+      },
+      {
+        "w": "take part in",
+        "p": "/teɪk pɑːrt ɪn/",
+        "pos": "phrasal verb",
+        "m": "tham gia vào",
+        "e": "Many students took part in the charity fun run.",
+        "ev": "Nhiều học sinh đã tham gia vào giải chạy gây quỹ từ thiện."
+      },
+      {
+        "w": "work out",
+        "p": "/wɜːrk aʊt/",
+        "pos": "phrasal verb",
+        "m": "tập thể dục, tập gym",
+        "e": "She works out at the gym four mornings a week.",
+        "ev": "Cô ấy tập gym bốn buổi sáng mỗi tuần."
+      }
+    ]
+  },
+  {
+    "name": "Mua sắm (Nâng cao)",
+    "description": "Từ vựng thương mại điện tử, bảo hành, hoàn tiền, khuyến mãi và tiêu dùng thông minh.",
+    "category": "Mua sắm",
+    "level": "B2",
+    "words": [
+      {
+        "w": "warranty",
+        "p": "/ˈwɒr.ən.ti/",
+        "pos": "noun",
+        "m": "bảo hành, giấy bảo hành",
+        "e": "The laptop comes with a two-year manufacturer's warranty covering hardware defects.",
+        "ev": "Chiếc máy tính xách tay đi kèm chế độ bảo hành hai năm của nhà sản xuất đối với lỗi phần cứng."
+      },
+      {
+        "w": "refund",
+        "p": "/ˈriː.fʌnd/",
+        "pos": "noun",
+        "m": "tiền hoàn lại, sự hoàn tiền",
+        "e": "Customers are entitled to a full refund if the item arrives damaged.",
+        "ev": "Khách hàng có quyền được hoàn tiền toàn bộ nếu sản phẩm giao đến bị hư hỏng."
+      },
+      {
+        "w": "wholesale",
+        "p": "/ˈhoʊl.seɪl/",
+        "pos": "noun",
+        "m": "bán sỉ, bán buôn",
+        "e": "Buying coffee beans at wholesale prices significantly reduced the café's operating costs.",
+        "ev": "Mua hạt cà phê với giá bán sỉ đã giúp giảm đáng kể chi phí vận hành của quán."
+      },
+      {
+        "w": "retail",
+        "p": "/ˈriː.teɪl/",
+        "pos": "noun",
+        "m": "bán lẻ",
+        "e": "Online marketplaces have transformed the traditional retail industry over the past decade.",
+        "ev": "Các sàn thương mại điện tử đã làm thay đổi ngành bán lẻ truyền thống trong thập kỷ qua."
+      },
+      {
+        "w": "installment",
+        "p": "/ɪnˈstɔːl.mənt/",
+        "pos": "noun",
+        "m": "khoản trả góp",
+        "e": "The store lets you pay for the refrigerator in twelve monthly installments with zero interest.",
+        "ev": "Cửa hàng cho phép bạn thanh toán chiếc tủ lạnh theo mười hai kỳ trả góp hằng tháng với lãi suất 0%."
+      },
+      {
+        "w": "counterfeit",
+        "p": "/ˈkaʊn.tər.fɪt/",
+        "pos": "adj",
+        "m": "giả mạo, hàng nhái",
+        "e": "Customs officers seized thousands of counterfeit designer handbags at the port.",
+        "ev": "Nhân viên hải quan đã thu giữ hàng nghìn chiếc túi xách hàng hiệu giả tại cảng."
+      },
+      {
+        "w": "boutique",
+        "p": "/buːˈtiːk/",
+        "pos": "noun",
+        "m": "cửa hàng thời trang nhỏ cao cấp",
+        "e": "She prefers shopping at independent boutiques rather than large department stores.",
+        "ev": "Cô ấy thích mua sắm ở các cửa hàng thiết kế nhỏ độc lập hơn là các trung tâm thương mại lớn."
+      },
+      {
+        "w": "voucher",
+        "p": "/ˈvaʊ.tʃər/",
+        "pos": "noun",
+        "m": "phiếu mua hàng, phiếu giảm giá",
+        "e": "I used a 20% discount voucher to save money on my skincare order.",
+        "ev": "Tôi đã sử dụng một phiếu giảm giá 20% để tiết kiệm tiền cho đơn hàng chăm sóc da."
+      },
+      {
+        "w": "impulse buy",
+        "p": "/ˈɪm.pʌls baɪ/",
+        "pos": "noun",
+        "m": "món đồ mua theo cảm hứng nhất thời",
+        "e": "Making a shopping list helps me avoid unnecessary impulse buys.",
+        "ev": "Lập danh sách mua sắm giúp tôi tránh những món đồ mua theo cảm hứng không cần thiết."
+      },
+      {
+        "w": "bargain",
+        "p": "/ˈbɑːr.ɡɪn/",
+        "pos": "verb",
+        "m": "mặc cả, thương lượng giá",
+        "e": "Tourists often bargain with local street vendors to get a better price.",
+        "ev": "Du khách thường mặc cả với những người bán hàng rong địa phương để có giá tốt hơn."
+      },
+      {
+        "w": "haggle",
+        "p": "/ˈhæɡ.əl/",
+        "pos": "verb",
+        "m": "kỳ kèo trả giá",
+        "e": "He spent ten minutes haggling over the price of an antique watch.",
+        "ev": "Anh ấy mất mười phút kỳ kèo trả giá một chiếc đồng hồ cổ."
+      },
+      {
+        "w": "clearance sale",
+        "p": "/ˈklɪə.rəns seɪl/",
+        "pos": "noun",
+        "m": "đợt bán thanh lý xả hàng",
+        "e": "Winter coats are up to 70% off during the end-of-season clearance sale.",
+        "ev": "Áo khoác mùa đông được giảm giá tới 70% trong đợt thanh lý xả hàng cuối mùa."
+      },
+      {
+        "w": "loyalty program",
+        "p": "/ˈlɔɪ.əl.ti ˈproʊ.ɡræm/",
+        "pos": "noun",
+        "m": "chương trình khách hàng thân thiết",
+        "e": "Members of the supermarket's loyalty program earn points on every purchase.",
+        "ev": "Thành viên của chương trình khách hàng thân thiết tại siêu thị sẽ tích điểm sau mỗi lần mua hàng."
+      },
+      {
+        "w": "checkout",
+        "p": "/ˈtʃek.aʊt/",
+        "pos": "noun",
+        "m": "bước thanh toán, quầy thanh toán",
+        "e": "Extra delivery charges will be calculated automatically at checkout.",
+        "ev": "Phí giao hàng bổ sung sẽ được tính tự động ở bước thanh toán."
+      },
+      {
+        "w": "shipping fee",
+        "p": "/ˈʃɪp.ɪŋ fiː/",
+        "pos": "noun",
+        "m": "phí vận chuyển",
+        "e": "Orders over fifty dollars qualify for a waived shipping fee.",
+        "ev": "Các đơn hàng trên năm mươi đô la sẽ được miễn phí vận chuyển."
+      },
+      {
+        "w": "defective",
+        "p": "/dɪˈfek.tɪv/",
+        "pos": "adj",
+        "m": "bị lỗi, khuyết tật (sản phẩm)",
+        "e": "The company recalled the batch after discovering a defective battery component.",
+        "ev": "Công ty đã thu hồi lô hàng sau khi phát hiện một linh kiện pin bị lỗi."
+      },
+      {
+        "w": "reimburse",
+        "p": "/ˌriː.ɪmˈbɜːrs/",
+        "pos": "verb",
+        "m": "hoàn trả lại chi phí",
+        "e": "The seller agreed to reimburse the return postage costs as well.",
+        "ev": "Người bán đồng ý hoàn trả luôn cả chi phí bưu điện gửi trả hàng."
+      },
+      {
+        "w": "invoice",
+        "p": "/ˈɪn.vɔɪs/",
+        "pos": "noun",
+        "m": "hóa đơn chi tiết",
+        "e": "Please keep your digital invoice in case you need warranty service later.",
+        "ev": "Vui lòng giữ hóa đơn điện tử của bạn phòng khi cần dịch vụ bảo hành sau này."
+      },
+      {
+        "w": "merchandise",
+        "p": "/ˈmɜːr.tʃən.daɪz/",
+        "pos": "noun",
+        "m": "hàng hóa thương mại",
+        "e": "All returned merchandise must be unworn and have the original tags attached.",
+        "ev": "Tất cả hàng hóa đổi trả phải chưa qua sử dụng và còn nguyên tem mác gốc."
+      },
+      {
+        "w": "vendor",
+        "p": "/ˈven.dər/",
+        "pos": "noun",
+        "m": "nhà cung cấp, người bán hàng",
+        "e": "Always check the vendor's ratings and reviews before buying electronics online.",
+        "ev": "Hãy luôn kiểm tra xếp hạng và đánh giá của người bán trước khi mua đồ điện tử trực tuyến."
+      },
+      {
+        "w": "overcharge",
+        "p": "/ˌoʊ.vərˈtʃɑːrdʒ/",
+        "pos": "verb",
+        "m": "tính giá quá cao, chặt chém",
+        "e": "I checked the receipt and realized the cashier had accidentally overcharged me.",
+        "ev": "Tôi kiểm tra hóa đơn và nhận ra thu ngân đã vô tình tính tiền thừa cho tôi."
+      },
+      {
+        "w": "price match",
+        "p": "/praɪs mætʃ/",
+        "pos": "noun",
+        "m": "chính sách khớp giá thấp nhất",
+        "e": "This electronics chain offers a price match if you find the same TV cheaper elsewhere.",
+        "ev": "Chuỗi điện máy này có chính sách khớp giá nếu bạn tìm thấy chiếc TV tương tự rẻ hơn ở nơi khác."
+      },
+      {
+        "w": "consumer rights",
+        "p": "/kənˈsuː.mər raɪts/",
+        "pos": "noun",
+        "m": "quyền lợi người tiêu dùng",
+        "e": "Strong laws protecting consumer rights help prevent misleading advertisements.",
+        "ev": "Luật pháp chặt chẽ bảo vệ quyền lợi người tiêu dùng giúp ngăn chặn quảng cáo sai sự thật."
+      },
+      {
+        "w": "exchange policy",
+        "p": "/ɪksˈtʃeɪndʒ ˈpɒl.ə.si/",
+        "pos": "noun",
+        "m": "chính sách đổi hàng",
+        "e": "Under their 30-day exchange policy, you can swap the shoes for a larger size.",
+        "ev": "Theo chính sách đổi hàng trong 30 ngày của họ, bạn có thể đổi đôi giày sang cỡ lớn hơn."
+      },
+      {
+        "w": "store credit",
+        "p": "/stɔːr ˈkred.ɪt/",
+        "pos": "noun",
+        "m": "tiền hoàn vào tài khoản mua sắm tại cửa hàng",
+        "e": "Since I lost the receipt, the shop offered me store credit instead of cash.",
+        "ev": "Vì tôi làm mất hóa đơn nên cửa hàng đề nghị hoàn tiền vào tài khoản mua sắm thay vì tiền mặt."
+      },
+      {
+        "w": "promo code",
+        "p": "/ˈproʊ.moʊ koʊd/",
+        "pos": "noun",
+        "m": "mã khuyến mãi",
+        "e": "Enter the promo code at payment to receive free express delivery.",
+        "ev": "Nhập mã khuyến mãi khi thanh toán để nhận miễn phí giao hàng hỏa tốc."
+      },
+      {
+        "w": "out of stock",
+        "p": "/aʊt əv stɒk/",
+        "pos": "phrase",
+        "m": "hết hàng",
+        "e": "The limited-edition sneakers went out of stock within minutes of launching.",
+        "ev": "Đôi giày thể thao phiên bản giới hạn đã hết hàng chỉ vài phút sau khi mở bán."
+      },
+      {
+        "w": "pre-order",
+        "p": "/ˌpriːˈɔːr.dər/",
+        "pos": "verb",
+        "m": "đặt hàng trước",
+        "e": "Fans can pre-order the new gaming console two weeks before its official release.",
+        "ev": "Người hâm mộ có thể đặt hàng trước máy chơi game mới hai tuần trước ngày phát hành chính thức."
+      },
+      {
+        "w": "track a parcel",
+        "p": "/træk ə ˈpɑːr.səl/",
+        "pos": "phrase",
+        "m": "theo dõi kiện hàng",
+        "e": "You can track your parcel in real time using the number sent to your email.",
+        "ev": "Bạn có thể theo dõi kiện hàng của mình theo thời gian thực bằng mã số được gửi qua email."
+      },
+      {
+        "w": "window shopping",
+        "p": "/ˈwɪn.doʊ ˈʃɒp.ɪŋ/",
+        "pos": "noun",
+        "m": "đi dạo ngắm đồ mà không mua",
+        "e": "We spent Saturday afternoon window shopping at the mall without spending a dime.",
+        "ev": "Chúng tôi dành chiều thứ Bảy đi ngắm đồ ở trung tâm thương mại mà không tốn một xu nào."
+      },
+      {
+        "w": "splurge",
+        "p": "/splɜːrdʒ/",
+        "pos": "verb",
+        "m": "chi tiêu mạnh tay, vung tiền",
+        "e": "After receiving her annual bonus, she decided to splurge on a luxury espresso machine.",
+        "ev": "Sau khi nhận tiền thưởng cuối năm, cô ấy quyết định chi mạnh tay mua một chiếc máy pha cà phê cao cấp."
+      },
+      {
+        "w": "frugal",
+        "p": "/ˈfruː.ɡəl/",
+        "pos": "adj",
+        "m": "tiết kiệm, chi tiêu chừng mực",
+        "e": "By living a frugal lifestyle, they managed to save enough for a house deposit.",
+        "ev": "Nhờ duy trì lối sống tiết kiệm, họ đã dành dụm đủ tiền đặt cọc mua nhà."
+      },
+      {
+        "w": "cost-effective",
+        "p": "/ˌkɒst.ɪˈfek.tɪv/",
+        "pos": "adj",
+        "m": "hiệu quả về chi phí, đáng đồng tiền",
+        "e": "Buying durable refill packs is much more cost-effective in the long run.",
+        "ev": "Mua các túi chiết nạp lại lâu dài sẽ kinh tế và hiệu quả về chi phí hơn nhiều."
+      },
+      {
+        "w": "authenticity",
+        "p": "/ˌɔː.θenˈtɪs.ə.ti/",
+        "pos": "noun",
+        "m": "tính xác thực, tính chính hãng",
+        "e": "The luxury resale platform verifies the authenticity of every watch before shipping.",
+        "ev": "Nền tảng bán lại đồ xa xỉ xác minh tính chính hãng của mọi chiếc đồng hồ trước khi giao."
+      },
+      {
+        "w": "markdown",
+        "p": "/ˈmɑːrk.daʊn/",
+        "pos": "noun",
+        "m": "mức giảm giá, sự hạ giá bán",
+        "e": "Retailers introduced steep markdowns on summer apparel to clear warehouse space.",
+        "ev": "Các nhà bán lẻ đưa ra mức giảm giá sâu cho quần áo mùa hè nhằm giải phóng không gian kho."
+      },
+      {
+        "w": "subscription",
+        "p": "/səbˈskrɪp.ʃən/",
+        "pos": "noun",
+        "m": "gói đăng ký định kỳ",
+        "e": "Remember to cancel your free trial before the monthly subscription renews automatically.",
+        "ev": "Hãy nhớ hủy bản dùng thử miễn phí trước khi gói đăng ký hằng tháng tự động gia hạn."
+      }
+    ]
+  },
+  {
+    "name": "Thể thao (Nâng cao)",
+    "description": "Từ vựng thi đấu chuyên nghiệp, chiến thuật, luật lệ và thành tích thể thao.",
+    "category": "Thể thao",
+    "level": "B2",
+    "words": [
+      {
+        "w": "tournament",
+        "p": "/ˈtʊə.nə.mənt/",
+        "pos": "noun",
+        "m": "giải đấu",
+        "e": "Sixteen national teams will compete in the regional football tournament next month.",
+        "ev": "Mười sáu đội tuyển quốc gia sẽ tranh tài tại giải đấu bóng đá khu vực vào tháng tới."
+      },
+      {
+        "w": "endurance",
+        "p": "/ɪnˈdjʊə.rəns/",
+        "pos": "noun",
+        "m": "sức bền, sự dẻo dai",
+        "e": "Completing a full marathon requires months of physical and mental endurance training.",
+        "ev": "Hoàn thành một chặng marathon đầy đủ đòi hỏi nhiều tháng rèn luyện sức bền cả về thể chất lẫn tinh thần."
+      },
+      {
+        "w": "sportsmanship",
+        "p": "/ˈspɔːrts.mən.ʃɪp/",
+        "pos": "noun",
+        "m": "tinh thần thể thao",
+        "e": "The crowd applauded his sportsmanship when he helped his injured rival stand up.",
+        "ev": "Khán giả vỗ tay tán thưởng tinh thần thể thao của anh ấy khi anh đỡ đối thủ bị chấn thương đứng dậy."
+      },
+      {
+        "w": "disqualification",
+        "p": "/dɪsˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự truất quyền thi đấu",
+        "e": "A false start in the 100-meter sprint results in immediate disqualification.",
+        "ev": "Xuất phát phạm quy trong nội dung chạy nước rút 100 mét sẽ dẫn đến việc bị truất quyền thi đấu ngay lập tức."
+      },
+      {
+        "w": "qualify",
+        "p": "/ˈkwɒl.ɪ.faɪ/",
+        "pos": "verb",
+        "m": "vượt qua vòng loại, đủ điều kiện thi đấu",
+        "e": "She swam her fastest time ever to qualify for the Olympic finals.",
+        "ev": "Cô ấy đã đạt thành tích bơi nhanh nhất từ trước đến nay để giành quyền vào chung kết Olympic."
+      },
+      {
+        "w": "opponent",
+        "p": "/əˈpoʊ.nənt/",
+        "pos": "noun",
+        "m": "đối thủ",
+        "e": "He studied videos of his opponent's matches to identify tactical weaknesses.",
+        "ev": "Anh ấy nghiên cứu băng hình các trận đấu của đối thủ để tìm ra điểm yếu chiến thuật."
+      },
+      {
+        "w": "championship",
+        "p": "/ˈtʃæm.pi.ən.ʃɪp/",
+        "pos": "noun",
+        "m": "giải vô địch, chức vô địch",
+        "e": "The club won its third consecutive national basketball championship last night.",
+        "ev": "Câu lạc bộ đã giành chức vô địch bóng rổ quốc gia lần thứ ba liên tiếp vào tối qua."
+      },
+      {
+        "w": "spectator",
+        "p": "/spekˈteɪ.tər/",
+        "pos": "noun",
+        "m": "khán giả (xem trực tiếp tại sân)",
+        "e": "Over fifty thousand spectators packed the stadium for the opening match.",
+        "ev": "Hơn năm mươi nghìn khán giả đã lấp kín sân vận động cho trận khai mạc."
+      },
+      {
+        "w": "referee",
+        "p": "/ˌref.əˈriː/",
+        "pos": "noun",
+        "m": "trọng tài",
+        "e": "The referee reviewed the video replay before awarding a penalty kick.",
+        "ev": "Trọng tài đã xem lại băng quay chậm trước khi thổi phạt đền."
+      },
+      {
+        "w": "penalty",
+        "p": "/ˈpen.əl.ti/",
+        "pos": "noun",
+        "m": "quả phạt, hình phạt",
+        "e": "The goalkeeper made a brilliant dive to save the decisive penalty.",
+        "ev": "Thủ môn đã có pha đổ người xuất sắc để cản phá quả phạt đền quyết định."
+      },
+      {
+        "w": "foul",
+        "p": "/faʊl/",
+        "pos": "noun",
+        "m": "lỗi phạm quy",
+        "e": "The defender received a yellow card for committing a reckless foul near the box.",
+        "ev": "Hậu vệ đã phải nhận thẻ vàng vì pha phạm lỗi thô bạo gần vòng cấm."
+      },
+      {
+        "w": "tactic",
+        "p": "/ˈtæk.tɪk/",
+        "pos": "noun",
+        "m": "chiến thuật",
+        "e": "Switching to a counter-attacking tactic in the second half completely changed the game.",
+        "ev": "Chuyển sang chiến thuật phòng ngự phản công trong hiệp hai đã thay đổi hoàn toàn cục diện trận đấu."
+      },
+      {
+        "w": "formation",
+        "p": "/fɔːrˈmeɪ.ʃən/",
+        "pos": "noun",
+        "m": "đội hình chiến thuật",
+        "e": "The coach deployed a defensive 5-4-1 formation to protect their slim lead.",
+        "ev": "Huấn luyện viên bố trí đội hình phòng ngự 5-4-1 để bảo toàn lợi thế dẫn bàn mong manh."
+      },
+      {
+        "w": "substitute",
+        "p": "/ˈsʌb.stɪ.tjuːt/",
+        "pos": "noun",
+        "m": "cầu thủ dự bị, người vào thay",
+        "e": "The teenage substitute scored the winning goal just minutes after coming onto the pitch.",
+        "ev": "Cầu thủ dự bị tuổi teen đã ghi bàn ấn định chiến thắng chỉ vài phút sau khi vào sân."
+      },
+      {
+        "w": "stamina",
+        "p": "/ˈstæm.ɪ.nə/",
+        "pos": "noun",
+        "m": "thể lực, sức chịu đựng",
+        "e": "Playing five sets of tennis under the midday sun tested both players' stamina.",
+        "ev": "Thi đấu năm séc quần vợt dưới nắng gắt giữa trưa đã thử thách thể lực của cả hai tay vợt."
+      },
+      {
+        "w": "agility",
+        "p": "/əˈdʒɪl.ə.ti/",
+        "pos": "noun",
+        "m": "sự nhanh nhẹn, linh hoạt",
+        "e": "Gymnasts rely on exceptional balance, flexibility, and agility.",
+        "ev": "Các vận động viên thể dục dụng cụ dựa vào khả năng giữ thăng bằng, sự dẻo dai và nhanh nhẹn vượt trội."
+      },
+      {
+        "w": "underdog",
+        "p": "/ˈʌn.dər.dɒɡ/",
+        "pos": "noun",
+        "m": "đội hoặc vận động viên cửa dưới",
+        "e": "Fans always love cheering for the underdog when they upset a top-ranked team.",
+        "ev": "Người hâm mộ luôn thích cổ vũ cho đội cửa dưới khi họ gây bất ngờ trước một đội hạt giống hàng đầu."
+      },
+      {
+        "w": "contender",
+        "p": "/kənˈten.dər/",
+        "pos": "noun",
+        "m": "ứng cử viên nặng ký",
+        "e": "With several key signings, the team is now a serious title contender.",
+        "ev": "Với nhiều bản hợp đồng chất lượng, đội bóng giờ đây là ứng cử viên nặng ký cho ngôi vô địch."
+      },
+      {
+        "w": "tiebreaker",
+        "p": "/ˈtaɪ.breɪ.kər/",
+        "pos": "noun",
+        "m": "loạt đấu phân định thắng thua",
+        "e": "After an intense deadlock, she kept her nerve to win the final-set tiebreaker.",
+        "ev": "Sau thế giằng co căng thẳng, cô ấy giữ vững bản lĩnh để thắng loạt tie-break ở séc cuối."
+      },
+      {
+        "w": "overtime",
+        "p": "/ˈoʊ.vər.taɪm/",
+        "pos": "noun",
+        "m": "hiệp phụ",
+        "e": "The basketball game went into overtime after a dramatic last-second three-pointer.",
+        "ev": "Trận bóng rổ phải bước vào hiệp phụ sau cú ném ba điểm kịch tính ở giây cuối cùng."
+      },
+      {
+        "w": "forfeit",
+        "p": "/ˈfɔːr.fɪt/",
+        "pos": "verb",
+        "m": "bỏ cuộc, chịu xử thua",
+        "e": "The team had to forfeit the match because too many players were injured.",
+        "ev": "Đội bóng buộc phải bỏ cuộc vì có quá nhiều cầu thủ bị chấn thương."
+      },
+      {
+        "w": "podium",
+        "p": "/ˈpoʊ.di.əm/",
+        "pos": "noun",
+        "m": "bục nhận huy chương",
+        "e": "Standing on the Olympic podium while the national anthem played was her lifelong dream.",
+        "ev": "Đứng trên bục nhận huy chương Olympic khi quốc ca vang lên là giấc mơ cả đời của cô ấy."
+      },
+      {
+        "w": "personal best",
+        "p": "/ˌpɜːr.sən.əl ˈbest/",
+        "pos": "noun",
+        "m": "thành tích cá nhân tốt nhất, kỷ lục cá nhân",
+        "e": "Although he finished fourth, he was thrilled to achieve a new personal best in the high jump.",
+        "ev": "Dù về đích thứ tư, anh ấy vẫn rất phấn khích khi lập kỷ lục cá nhân mới ở môn nhảy cao."
+      },
+      {
+        "w": "record-breaking",
+        "p": "/ˈrek.ərdˌbreɪ.kɪŋ/",
+        "pos": "adj",
+        "m": "phá kỷ lục",
+        "e": "The swimmer delivered a record-breaking performance in the 200-meter butterfly.",
+        "ev": "Kình ngư này đã có màn trình diễn phá kỷ lục ở nội dung 200 mét bơi bướm."
+      },
+      {
+        "w": "doping",
+        "p": "/ˈdoʊ.pɪŋ/",
+        "pos": "noun",
+        "m": "việc sử dụng chất kích thích cấm",
+        "e": "Strict random testing has been introduced to combat doping in professional cycling.",
+        "ev": "Các cuộc kiểm tra ngẫu nhiên nghiêm ngặt đã được áp dụng để chống lại doping trong môn đua xe đạp chuyên nghiệp."
+      },
+      {
+        "w": "suspension",
+        "p": "/səˈspen.ʃən/",
+        "pos": "noun",
+        "m": "án treo giò, lệnh đình chỉ thi đấu",
+        "e": "The striker was handed a three-match suspension for unsportsmanlike conduct.",
+        "ev": "Tiền đạo này đã nhận án treo giò ba trận vì hành vi phi thể thao."
+      },
+      {
+        "w": "comeback",
+        "p": "/ˈkʌm.bæk/",
+        "pos": "noun",
+        "m": "màn lội ngược dòng, sự trở lại",
+        "e": "Trailing by two goals at halftime, the home side staged an unforgettable comeback.",
+        "ev": "Bị dẫn trước hai bàn sau hiệp một, đội chủ nhà đã tạo nên màn lội ngược dòng khó quên."
+      },
+      {
+        "w": "playoff",
+        "p": "/ˈpleɪ.ɒf/",
+        "pos": "noun",
+        "m": "vòng đấu loại trực tiếp, trận tranh suất",
+        "e": "A victory this weekend will guarantee their spot in the postseason playoffs.",
+        "ev": "Một chiến thắng vào cuối tuần này sẽ đảm bảo suất tham dự vòng đấu loại trực tiếp của họ."
+      },
+      {
+        "w": "defeat",
+        "p": "/dɪˈfiːt/",
+        "pos": "verb",
+        "m": "đánh bại",
+        "e": "The reigning champion narrowly defeated the challenger in straight sets.",
+        "ev": "Nhà đương kim vô địch đã đánh bại sát nút đối thủ thách đấu chỉ sau các séc thắng trắng."
+      },
+      {
+        "w": "clinch",
+        "p": "/klɪntʃ/",
+        "pos": "verb",
+        "m": "giành chắc (chiến thắng, danh hiệu)",
+        "e": "They only need one more point to clinch the league title with two games to spare.",
+        "ev": "Họ chỉ cần thêm một điểm nữa để chắc chắn giành chức vô địch giải đấu sớm hai vòng."
+      }
+    ]
+  },
+  {
+    "name": "Thói quen",
+    "description": "Từ vựng hình thành thói quen tốt, bỏ thói quen xấu và kỷ luật cá nhân.",
+    "category": "Thói quen",
+    "level": "B1",
+    "words": [
+      {
+        "w": "routine",
+        "p": "/ruːˈtiːn/",
+        "pos": "noun",
+        "m": "thói quen sinh hoạt, lịch trình hằng ngày",
+        "e": "Having a steady morning routine helps me start the workday calmly.",
+        "ev": "Có một lịch trình buổi sáng ổn định giúp tôi bắt đầu ngày làm việc một cách bình tĩnh."
+      },
+      {
+        "w": "discipline",
+        "p": "/ˈdɪs.ə.plɪn/",
+        "pos": "noun",
+        "m": "tính kỷ luật",
+        "e": "Learning a foreign language on your own takes patience and self-discipline.",
+        "ev": "Tự học một ngoại ngữ đòi hỏi sự kiên nhẫn và tính kỷ luật bản thân."
+      },
+      {
+        "w": "consistent",
+        "p": "/kənˈsɪs.tənt/",
+        "pos": "adj",
+        "m": "kiên trì, đều đặn, nhất quán",
+        "e": "Being consistent with small daily workouts brings better results than rare intense sessions.",
+        "ev": "Duy trì đều đặn các bài tập nhỏ hằng ngày mang lại kết quả tốt hơn những buổi tập nặng thỉnh thoảng mới làm."
+      },
+      {
+        "w": "procrastination",
+        "p": "/prəˌkræs.tɪˈneɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự trì hoãn",
+        "e": "Breaking big projects into small steps is an effective way to beat procrastination.",
+        "ev": "Chia các dự án lớn thành những bước nhỏ là cách hiệu quả để đánh bại sự trì hoãn."
+      },
+      {
+        "w": "willpower",
+        "p": "/ˈwɪl.paʊ.ər/",
+        "pos": "noun",
+        "m": "ý chí, nghị lực",
+        "e": "It took tremendous willpower for him to quit smoking after ten years.",
+        "ev": "Anh ấy đã phải cần đến nghị lực rất lớn để bỏ thuốc lá sau mười năm."
+      },
+      {
+        "w": "trigger",
+        "p": "/ˈtrɪɡ.ər/",
+        "pos": "noun",
+        "m": "tác nhân kích hoạt (thói quen)",
+        "e": "Stress at work is often the main trigger that makes people reach for junk food.",
+        "ev": "Căng thẳng trong công việc thường là tác nhân chính khiến mọi người tìm đến đồ ăn vặt."
+      },
+      {
+        "w": "craving",
+        "p": "/ˈkreɪ.vɪŋ/",
+        "pos": "noun",
+        "m": "cơn thèm muốn khó cưỡng",
+        "e": "Drinking a glass of water sometimes helps reduce late-night sugar cravings.",
+        "ev": "Uống một cốc nước đôi khi giúp giảm cơn thèm đồ ngọt vào ban đêm."
+      },
+      {
+        "w": "addiction",
+        "p": "/əˈdɪk.ʃən/",
+        "pos": "noun",
+        "m": "chứng nghiện",
+        "e": "Many teenagers struggle with smartphone addiction that disrupts their sleep.",
+        "ev": "Nhiều thanh thiếu niên phải vật lộn với chứng nghiện điện thoại thông minh làm rối loạn giấc ngủ."
+      },
+      {
+        "w": "temptation",
+        "p": "/tempˈteɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự cám dỗ",
+        "e": "I keep my phone in another room while studying to avoid the temptation to check social media.",
+        "ev": "Tôi để điện thoại ở phòng khác khi học để tránh sự cám dỗ lướt mạng xã hội."
+      },
+      {
+        "w": "mindful",
+        "p": "/ˈmaɪnd.fəl/",
+        "pos": "adj",
+        "m": "tỉnh thức, chú tâm, chánh niệm",
+        "e": "Eating without watching TV encourages you to be more mindful of how much you eat.",
+        "ev": "Ăn uống mà không xem TV khuyến khích bạn chú tâm hơn vào lượng thức ăn mình nạp vào."
+      },
+      {
+        "w": "productive",
+        "p": "/prəˈdʌk.tɪv/",
+        "pos": "adj",
+        "m": "năng suất, hiệu quả",
+        "e": "I am usually most productive during the first three hours of the morning.",
+        "ev": "Tôi thường làm việc năng suất nhất trong ba giờ đầu tiên của buổi sáng."
+      },
+      {
+        "w": "punctual",
+        "p": "/ˈpʌŋk.tʃu.əl/",
+        "pos": "adj",
+        "m": "đúng giờ",
+        "e": "Being punctual shows respect for other people's time.",
+        "ev": "Đúng giờ thể hiện sự tôn trọng đối với thời gian của người khác."
+      },
+      {
+        "w": "prioritize",
+        "p": "/praɪˈɒr.ə.taɪz/",
+        "pos": "verb",
+        "m": "ưu tiên",
+        "e": "Every evening, I write down my tasks and prioritize the three most urgent ones.",
+        "ev": "Mỗi buổi tối, tôi viết ra các công việc của mình và ưu tiên ba việc khẩn cấp nhất."
+      },
+      {
+        "w": "stick to",
+        "p": "/stɪk tuː/",
+        "pos": "phrasal verb",
+        "m": "kiên trì tuân theo",
+        "e": "It is easier to stick to a budget when you review your expenses every week.",
+        "ev": "Sẽ dễ tuân theo ngân sách hơn khi bạn xem lại chi tiêu của mình hằng tuần."
+      },
+      {
+        "w": "break a habit",
+        "p": "/breɪk ə ˈhæb.ɪt/",
+        "pos": "phrase",
+        "m": "từ bỏ một thói quen xấu",
+        "e": "Replacing an old routine with a healthier action makes it easier to break a habit.",
+        "ev": "Thay thế nếp sinh hoạt cũ bằng một hành động lành mạnh hơn sẽ giúp dễ bỏ thói quen xấu hơn."
+      },
+      {
+        "w": "form a habit",
+        "p": "/fɔːrm ə ˈhæb.ɪt/",
+        "pos": "phrase",
+        "m": "hình thành một thói quen",
+        "e": "Experts say it can take more than two months to form a new daily habit.",
+        "ev": "Các chuyên gia nói rằng có thể mất hơn hai tháng để hình thành một thói quen hằng ngày mới."
+      },
+      {
+        "w": "cut down on",
+        "p": "/kʌt daʊn ɒn/",
+        "pos": "phrasal verb",
+        "m": "cắt giảm",
+        "e": "I am trying to cut down on caffeine so I can fall asleep faster.",
+        "ev": "Tôi đang cố gắng cắt giảm lượng caffeine để có thể ngủ nhanh hơn."
+      },
+      {
+        "w": "give up",
+        "p": "/ɡɪv ʌp/",
+        "pos": "phrasal verb",
+        "m": "từ bỏ hẳn",
+        "e": "She decided to give up sugary soft drinks for an entire year.",
+        "ev": "Cô ấy quyết định từ bỏ hẳn nước ngọt có đường trong suốt một năm."
+      },
+      {
+        "w": "keep track of",
+        "p": "/kiːp træk əv/",
+        "pos": "phrase",
+        "m": "theo dõi, ghi chép lại",
+        "e": "I use a simple notebook app to keep track of my daily reading pages.",
+        "ev": "Tôi dùng một ứng dụng ghi chú đơn giản để theo dõi số trang sách mình đọc mỗi ngày."
+      },
+      {
+        "w": "set a goal",
+        "p": "/set ə ɡoʊl/",
+        "pos": "phrase",
+        "m": "đặt mục tiêu",
+        "e": "Setting a realistic goal keeps you focused without feeling overwhelmed.",
+        "ev": "Đặt một mục tiêu thực tế giúp bạn tập trung mà không cảm thấy quá tải."
+      },
+      {
+        "w": "stay motivated",
+        "p": "/steɪ ˈmoʊ.tɪ.veɪ.tɪd/",
+        "pos": "phrase",
+        "m": "duy trì động lực",
+        "e": "Studying with a partner helps me stay motivated even on tiring days.",
+        "ev": "Học cùng một người bạn đồng hành giúp tôi duy trì động lực ngay cả vào những ngày mệt mỏi."
+      },
+      {
+        "w": "overcome",
+        "p": "/ˌoʊ.vərˈkʌm/",
+        "pos": "verb",
+        "m": "vượt qua",
+        "e": "With practice, he overcame his fear of speaking in front of a crowd.",
+        "ev": "Nhờ luyện tập, anh ấy đã vượt qua nỗi sợ nói trước đám đông."
+      },
+      {
+        "w": "resist",
+        "p": "/rɪˈzɪst/",
+        "pos": "verb",
+        "m": "cưỡng lại, chống lại",
+        "e": "She resisted the urge to hit the snooze button and got straight out of bed.",
+        "ev": "Cô ấy đã cưỡng lại thôi thúc bấm nút báo thức lại và bước thẳng ra khỏi giường."
+      },
+      {
+        "w": "commit",
+        "p": "/kəˈmɪt/",
+        "pos": "verb",
+        "m": "cam kết, dồn tâm sức",
+        "e": "If you commit to walking twenty minutes a day, you will notice a big difference.",
+        "ev": "Nếu bạn cam kết đi bộ hai mươi phút mỗi ngày, bạn sẽ nhận thấy sự khác biệt lớn."
+      },
+      {
+        "w": "reward",
+        "p": "/rɪˈwɔːrd/",
+        "pos": "noun",
+        "m": "phần thưởng",
+        "e": "Giving yourself a small reward after finishing a tough task reinforces good habits.",
+        "ev": "Tự thưởng cho bản thân một phần thưởng nhỏ sau khi hoàn thành việc khó giúp củng cố thói quen tốt."
+      },
+      {
+        "w": "setback",
+        "p": "/ˈset.bæk/",
+        "pos": "noun",
+        "m": "bước lùi, trở ngại tạm thời",
+        "e": "Missing one gym session is just a minor setback, not a reason to quit.",
+        "ev": "Bỏ lỡ một buổi tập gym chỉ là một trở ngại nhỏ, không phải lý do để bỏ cuộc."
+      },
+      {
+        "w": "progress",
+        "p": "/ˈprɒɡ.res/",
+        "pos": "noun",
+        "m": "sự tiến bộ",
+        "e": "Reviewing my journal each month reminds me how much progress I have made.",
+        "ev": "Xem lại nhật ký mỗi tháng nhắc tôi nhớ mình đã tiến bộ nhiều đến mức nào."
+      },
+      {
+        "w": "schedule",
+        "p": "/ˈskedʒ.uːl/",
+        "pos": "noun",
+        "m": "thời gian biểu, lịch trình",
+        "e": "A balanced weekly schedule leaves room for both work and rest.",
+        "ev": "Một thời gian biểu hằng tuần cân bằng sẽ chừa chỗ cho cả công việc lẫn nghỉ ngơi."
+      },
+      {
+        "w": "distraction",
+        "p": "/dɪˈstræk.ʃən/",
+        "pos": "noun",
+        "m": "sự xao nhãng",
+        "e": "Turning off phone notifications removes the biggest distraction while working.",
+        "ev": "Tắt thông báo điện thoại giúp loại bỏ nguồn xao nhãng lớn nhất khi làm việc."
+      },
+      {
+        "w": "self-control",
+        "p": "/ˌself.kənˈtroʊl/",
+        "pos": "noun",
+        "m": "sự tự chủ, khả năng tự kiểm soát",
+        "e": "Practicing self-control gets easier once healthy choices become automatic.",
+        "ev": "Rèn luyện sự tự chủ trở nên dễ dàng hơn khi những lựa chọn lành mạnh đã thành phản xạ tự nhiên."
+      },
+      {
+        "w": "morning person",
+        "p": "/ˈmɔːr.nɪŋ ˈpɜːr.sən/",
+        "pos": "noun",
+        "m": "người dậy sớm và tỉnh táo vào buổi sáng",
+        "e": "She became a morning person after shifting her bedtime to ten o'clock.",
+        "ev": "Cô ấy trở thành người thích dậy sớm sau khi đổi giờ đi ngủ lên mười giờ tối."
+      },
+      {
+        "w": "night owl",
+        "p": "/ˈnaɪt aʊl/",
+        "pos": "noun",
+        "m": "cú đêm, người hay thức khuya",
+        "e": "As a natural night owl, he finds it challenging to wake up at six every morning.",
+        "ev": "Là một cú đêm bẩm sinh, anh ấy thấy khá khó khăn khi phải thức dậy lúc sáu giờ mỗi sáng."
+      },
+      {
+        "w": "time management",
+        "p": "/taɪm ˈmæn.ɪdʒ.mənt/",
+        "pos": "noun",
+        "m": "quản lý thời gian",
+        "e": "Good time management allows students to finish assignments without staying up all night.",
+        "ev": "Quản lý thời gian tốt giúp sinh viên hoàn thành bài tập mà không phải thức trắng đêm."
+      }
+    ]
+  }
+]

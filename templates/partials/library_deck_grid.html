@@ -1,0 +1,17 @@
+{% if library_decks.is_empty() %}
+<div class="ff-surface p-9 text-center">
+    <p class="text-base font-bold ff-heading">Không tìm thấy bộ thẻ phù hợp</p>
+    <p class="mt-1.5 text-sm ff-body">Thử đổi từ khóa, chủ đề hoặc bậc CEFR khác.</p>
+    <button type="button"
+            onclick="resetLibraryFilters()"
+            class="mt-4 ff-pill-secondary px-5 py-2 text-xs">
+        Xóa bộ lọc
+    </button>
+</div>
+{% else %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for summary in library_decks %}
+        {% include "partials/deck_card.html" %}
+    {% endfor %}
+</div>
+{% endif %}

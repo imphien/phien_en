@@ -1,3 +1,12 @@
 /target
 .DS_Store
+.env
 phien_en_cache_snapshot*.json
+data/vocab_state.json
+data/vocab_state.json.tmp
+data/listening_lessons.json
+data/listening_lessons.json.tmp
+data/speaking_sessions.json
+data/speaking_sessions.json.tmp
+data/ai_config.json
+data/ai_config.json.tmp

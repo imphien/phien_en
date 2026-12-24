@@ -1,0 +1,1970 @@
+[
+  {
+    "name": "Ngày lễ / Kỳ nghỉ",
+    "description": "Từ vựng lễ hội, dịp kỷ niệm, nghỉ lễ và truyền thống văn hóa.",
+    "category": "Ngày lễ / Kỳ nghỉ",
+    "level": "A2",
+    "words": [
+      {
+        "w": "holiday",
+        "p": "/ˈhɑː.lə.deɪ/",
+        "pos": "noun",
+        "m": "ngày lễ, kỳ nghỉ",
+        "e": "Most shops close early on national holidays.",
+        "ev": "Hầu hết các cửa hàng đóng cửa sớm vào các ngày lễ quốc gia."
+      },
+      {
+        "w": "festival",
+        "p": "/ˈfes.tə.vəl/",
+        "pos": "noun",
+        "m": "lễ hội",
+        "e": "Our town holds a lantern festival every autumn.",
+        "ev": "Thị trấn của chúng tôi tổ chức lễ hội đèn lồng vào mỗi mùa thu."
+      },
+      {
+        "w": "celebration",
+        "p": "/ˌsel.əˈbreɪ.ʃən/",
+        "pos": "noun",
+        "m": "lễ kỷ niệm, sự ăn mừng",
+        "e": "The New Year celebration lasted until early morning.",
+        "ev": "Lễ đón năm mới kéo dài cho đến tận sáng sớm."
+      },
+      {
+        "w": "celebrate",
+        "p": "/ˈsel.ə.breɪt/",
+        "pos": "verb",
+        "m": "ăn mừng, kỷ niệm",
+        "e": "We went out for dinner to celebrate her graduation.",
+        "ev": "Chúng tôi đi ăn tối để ăn mừng lễ tốt nghiệp của cô ấy."
+      },
+      {
+        "w": "tradition",
+        "p": "/trəˈdɪʃ.ən/",
+        "pos": "noun",
+        "m": "truyền thống",
+        "e": "Giving lucky money to children is a beloved Tet tradition.",
+        "ev": "Tặng tiền lì xì cho trẻ em là một truyền thống Tết được yêu thích."
+      },
+      {
+        "w": "traditional",
+        "p": "/trəˈdɪʃ.ən.əl/",
+        "pos": "adj",
+        "m": "truyền thống, cổ truyền",
+        "e": "They wore traditional outfits during the spring festival.",
+        "ev": "Họ mặc trang phục truyền thống trong suốt lễ hội mùa xuân."
+      },
+      {
+        "w": "custom",
+        "p": "/ˈkʌs.təm/",
+        "pos": "noun",
+        "m": "phong tục, tập quán",
+        "e": "It is a local custom to clean the house before the new year.",
+        "ev": "Dọn dẹp nhà cửa trước năm mới là một phong tục địa phương."
+      },
+      {
+        "w": "fireworks",
+        "p": "/ˈfaɪər.wɜːrks/",
+        "pos": "noun",
+        "m": "pháo hoa",
+        "e": "Thousands of people gathered by the river to watch the fireworks.",
+        "ev": "Hàng nghìn người tụ tập bên sông để xem pháo hoa."
+      },
+      {
+        "w": "parade",
+        "p": "/pəˈreɪd/",
+        "pos": "noun",
+        "m": "cuộc diễu hành",
+        "e": "Colorful floats moved slowly down the street during the parade.",
+        "ev": "Những chiếc xe hoa đầy màu sắc di chuyển chậm rãi trên phố trong cuộc diễu hành."
+      },
+      {
+        "w": "lantern",
+        "p": "/ˈlæn.tərn/",
+        "pos": "noun",
+        "m": "đèn lồng",
+        "e": "Red lanterns hung along every street in the old town.",
+        "ev": "Những chiếc đèn lồng đỏ được treo dọc mọi con phố ở khu phố cổ."
+      },
+      {
+        "w": "decoration",
+        "p": "/ˌdek.əˈreɪ.ʃən/",
+        "pos": "noun",
+        "m": "đồ trang trí, sự trang trí",
+        "e": "We took down the holiday decorations at the end of January.",
+        "ev": "Chúng tôi tháo dỡ đồ trang trí ngày lễ vào cuối tháng Giêng."
+      },
+      {
+        "w": "decorate",
+        "p": "/ˈdek.ə.reɪt/",
+        "pos": "verb",
+        "m": "trang trí",
+        "e": "The children helped decorate the living room with fresh flowers.",
+        "ev": "Lũ trẻ giúp trang trí phòng khách bằng hoa tươi."
+      },
+      {
+        "w": "gift",
+        "p": "/ɡɪft/",
+        "pos": "noun",
+        "m": "món quà",
+        "e": "She wrapped each gift in shiny gold paper.",
+        "ev": "Cô ấy gói từng món quà trong giấy màu vàng bóng."
+      },
+      {
+        "w": "greeting card",
+        "p": "/ˈɡriː.tɪŋ kɑːrd/",
+        "pos": "noun",
+        "m": "thiệp chúc mừng",
+        "e": "I sent a greeting card to my grandparents for the holidays.",
+        "ev": "Tôi đã gửi một tấm thiệp chúc mừng cho ông bà nhân dịp lễ."
+      },
+      {
+        "w": "feast",
+        "p": "/fiːst/",
+        "pos": "noun",
+        "m": "bữa tiệc thịnh soạn, tiệc lớn",
+        "e": "My grandmother spent all day preparing the holiday feast.",
+        "ev": "Bà tôi đã dành cả ngày để chuẩn bị bữa tiệc ngày lễ."
+      },
+      {
+        "w": "reunion",
+        "p": "/riːˈjuːn.jən/",
+        "pos": "noun",
+        "m": "cuộc đoàn tụ, họp mặt",
+        "e": "Tet is the biggest family reunion of the year in Vietnam.",
+        "ev": "Tết là dịp đoàn tụ gia đình lớn nhất trong năm ở Việt Nam."
+      },
+      {
+        "w": "anniversary",
+        "p": "/ˌæn.əˈvɜːr.sər.i/",
+        "pos": "noun",
+        "m": "ngày kỷ niệm (hàng năm)",
+        "e": "My parents celebrated their twenty-fifth wedding anniversary in Da Nang.",
+        "ev": "Bố mẹ tôi đã kỷ niệm 25 năm ngày cưới ở Đà Nẵng."
+      },
+      {
+        "w": "carnival",
+        "p": "/ˈkɑːr.nə.vəl/",
+        "pos": "noun",
+        "m": "lễ hội hóa trang, hội chợ vui chơi",
+        "e": "Music and dancing filled the city during the summer carnival.",
+        "ev": "Âm nhạc và khiêu vũ tràn ngập thành phố trong suốt lễ hội mùa hè."
+      },
+      {
+        "w": "costume",
+        "p": "/ˈkɑːs.tuːm/",
+        "pos": "noun",
+        "m": "trang phục hóa trang",
+        "e": "The kids were excited to choose their Halloween costumes.",
+        "ev": "Lũ trẻ rất hào hứng chọn trang phục hóa trang Halloween của mình."
+      },
+      {
+        "w": "public holiday",
+        "p": "/ˌpʌb.lɪk ˈhɑː.lə.deɪ/",
+        "pos": "noun",
+        "m": "ngày nghỉ lễ chính thức",
+        "e": "Banks and government offices are closed on a public holiday.",
+        "ev": "Ngân hàng và các cơ quan nhà nước đóng cửa vào ngày nghỉ lễ chính thức."
+      },
+      {
+        "w": "vacation",
+        "p": "/veɪˈkeɪ.ʃən/",
+        "pos": "noun",
+        "m": "kỳ nghỉ, chuyến nghỉ mát",
+        "e": "We are planning a beach vacation with our friends next month.",
+        "ev": "Chúng tôi đang lên kế hoạch cho một kỳ nghỉ biển với bạn bè vào tháng tới."
+      },
+      {
+        "w": "countdown",
+        "p": "/ˈkaʊnt.daʊn/",
+        "pos": "noun",
+        "m": "sự đếm ngược",
+        "e": "Everyone joined the countdown to midnight in the main square.",
+        "ev": "Mọi người cùng tham gia đếm ngược đến nửa đêm ở quảng trường chính."
+      },
+      {
+        "w": "blessing",
+        "p": "/ˈbles.ɪŋ/",
+        "pos": "noun",
+        "m": "lời chúc phúc, phước lành",
+        "e": "People visit temples at the start of the year to pray for blessings.",
+        "ev": "Mọi người đi lễ chùa vào đầu năm để cầu chúc bình an và phước lành."
+      },
+      {
+        "w": "ceremony",
+        "p": "/ˈser.ə.moʊ.ni/",
+        "pos": "noun",
+        "m": "nghi lễ, buổi lễ",
+        "e": "The opening ceremony began with a lion dance performance.",
+        "ev": "Lễ khai mạc bắt đầu bằng màn trình diễn múa lân."
+      },
+      {
+        "w": "midnight",
+        "p": "/ˈmɪd.naɪt/",
+        "pos": "noun",
+        "m": "nửa đêm, 12 giờ đêm",
+        "e": "The bells rang out across the town at midnight.",
+        "ev": "Tiếng chuông vang lên khắp thị trấn vào lúc nửa đêm."
+      },
+      {
+        "w": "invite",
+        "p": "/ɪnˈvaɪt/",
+        "pos": "verb",
+        "m": "mời",
+        "e": "We decided to invite our neighbors over for New Year's Eve.",
+        "ev": "Chúng tôi quyết định mời hàng xóm sang nhà vào đêm giao thừa."
+      },
+      {
+        "w": "guest",
+        "p": "/ɡest/",
+        "pos": "noun",
+        "m": "khách mời",
+        "e": "Every guest received a small box of tea to take home.",
+        "ev": "Mỗi vị khách đều nhận được một hộp trà nhỏ mang về."
+      },
+      {
+        "w": "host",
+        "p": "/hoʊst/",
+        "pos": "noun",
+        "m": "chủ nhà, người tổ chức tiệc",
+        "e": "The host greeted everyone warmly at the front door.",
+        "ev": "Chủ nhà chào đón mọi người nồng nhiệt ngay trước cửa."
+      },
+      {
+        "w": "souvenir",
+        "p": "/ˌsuː.vəˈnɪr/",
+        "pos": "noun",
+        "m": "quà lưu niệm",
+        "e": "I bought a handmade mug as a souvenir from my trip.",
+        "ev": "Tôi đã mua một chiếc cốc làm thủ công làm quà lưu niệm từ chuyến đi."
+      },
+      {
+        "w": "dress up",
+        "p": "/dres ʌp/",
+        "pos": "phrasal verb",
+        "m": "ăn mặc đẹp, hóa trang",
+        "e": "We always dress up when we visit our relatives during the holidays.",
+        "ev": "Chúng tôi luôn ăn mặc đẹp khi đi thăm họ hàng vào dịp lễ."
+      }
+    ]
+  },
+  {
+    "name": "Điện thoại / Di động",
+    "description": "Từ vựng smartphone, ứng dụng, kết nối di động, gọi điện và nhắn tin.",
+    "category": "Điện thoại / Di động",
+    "level": "B1",
+    "words": [
+      {
+        "w": "smartphone",
+        "p": "/ˈsmɑːrt.foʊn/",
+        "pos": "noun",
+        "m": "điện thoại thông minh",
+        "e": "Almost everyone relies on a smartphone for daily navigation and banking.",
+        "ev": "Hầu như ai cũng dựa vào điện thoại thông minh để dẫn đường và giao dịch ngân hàng hằng ngày."
+      },
+      {
+        "w": "touchscreen",
+        "p": "/ˈtʌtʃ.skriːn/",
+        "pos": "noun",
+        "m": "màn hình cảm ứng",
+        "e": "The touchscreen stopped responding after I dropped the phone in water.",
+        "ev": "Màn hình cảm ứng ngừng phản hồi sau khi tôi làm rơi điện thoại xuống nước."
+      },
+      {
+        "w": "charger",
+        "p": "/ˈtʃɑːr.dʒər/",
+        "pos": "noun",
+        "m": "bộ sạc, cục sạc",
+        "e": "Could I borrow your phone charger for twenty minutes?",
+        "ev": "Tôi có thể mượn cục sạc điện thoại của bạn khoảng hai mươi phút được không?"
+      },
+      {
+        "w": "battery life",
+        "p": "/ˈbæt.ər.i laɪf/",
+        "pos": "noun",
+        "m": "thời lượng pin",
+        "e": "This new model has impressive battery life that lasts two full days.",
+        "ev": "Mẫu điện thoại mới này có thời lượng pin ấn tượng, dùng được trọn hai ngày."
+      },
+      {
+        "w": "power bank",
+        "p": "/ˈpaʊ.ər bæŋk/",
+        "pos": "noun",
+        "m": "sạc dự phòng",
+        "e": "Always pack a power bank when you travel for a whole day.",
+        "ev": "Hãy luôn mang theo sạc dự phòng khi bạn đi du lịch cả ngày."
+      },
+      {
+        "w": "notification",
+        "p": "/ˌnoʊ.tə.fəˈkeɪ.ʃən/",
+        "pos": "noun",
+        "m": "thông báo",
+        "e": "I turned off app notifications so I could focus on my work.",
+        "ev": "Tôi đã tắt thông báo ứng dụng để có thể tập trung vào công việc."
+      },
+      {
+        "w": "ringtone",
+        "p": "/ˈrɪŋ.toʊn/",
+        "pos": "noun",
+        "m": "nhạc chuông",
+        "e": "Her ringtone went off right in the middle of the meeting.",
+        "ev": "Nhạc chuông điện thoại của cô ấy vang lên ngay giữa cuộc họp."
+      },
+      {
+        "w": "silent mode",
+        "p": "/ˈsaɪ.lənt moʊd/",
+        "pos": "noun",
+        "m": "chế độ im lặng",
+        "e": "Please switch your phone to silent mode before the movie starts.",
+        "ev": "Vui lòng chuyển điện thoại sang chế độ im lặng trước khi bộ phim bắt đầu."
+      },
+      {
+        "w": "vibrate",
+        "p": "/ˈvaɪ.breɪt/",
+        "pos": "verb",
+        "m": "rung",
+        "e": "I felt my phone vibrate in my pocket while I was riding the bus.",
+        "ev": "Tôi cảm thấy điện thoại rung trong túi khi đang đi xe buýt."
+      },
+      {
+        "w": "airplane mode",
+        "p": "/ˈer.pleɪn moʊd/",
+        "pos": "noun",
+        "m": "chế độ máy bay",
+        "e": "Passengers must turn on airplane mode prior to takeoff.",
+        "ev": "Hành khách phải bật chế độ máy bay trước khi máy bay cất cánh."
+      },
+      {
+        "w": "signal",
+        "p": "/ˈsɪɡ.nəl/",
+        "pos": "noun",
+        "m": "tín hiệu, sóng điện thoại",
+        "e": "There is barely any phone signal inside the underground garage.",
+        "ev": "Hầu như không có sóng điện thoại bên trong hầm để xe."
+      },
+      {
+        "w": "reception",
+        "p": "/rɪˈsep.ʃən/",
+        "pos": "noun",
+        "m": "độ bắt sóng, chất lượng thu sóng",
+        "e": "Sorry, the reception is really poor up here in the mountains.",
+        "ev": "Xin lỗi, sóng ở trên núi này rất yếu."
+      },
+      {
+        "w": "hotspot",
+        "p": "/ˈhɑːt.spɑːt/",
+        "pos": "noun",
+        "m": "điểm phát Wi-Fi di động",
+        "e": "I used my phone as a hotspot to connect my laptop to the internet.",
+        "ev": "Tôi đã dùng điện thoại làm điểm phát Wi-Fi để kết nối máy tính xách tay với mạng."
+      },
+      {
+        "w": "mobile data",
+        "p": "/ˌmoʊ.bəl ˈdeɪ.tə/",
+        "pos": "noun",
+        "m": "dữ liệu di động (4G/5G)",
+        "e": "Streaming high-definition video uses up mobile data very quickly.",
+        "ev": "Xem video độ phân giải cao tiêu tốn dữ liệu di động rất nhanh."
+      },
+      {
+        "w": "roaming",
+        "p": "/ˈroʊ.mɪŋ/",
+        "pos": "noun",
+        "m": "chuyển vùng quốc tế",
+        "e": "Remember to disable data roaming abroad to avoid extra charges.",
+        "ev": "Hãy nhớ tắt chuyển vùng dữ liệu khi ra nước ngoài để tránh phí phát sinh."
+      },
+      {
+        "w": "SIM card",
+        "p": "/ˈsɪm kɑːrd/",
+        "pos": "noun",
+        "m": "thẻ SIM",
+        "e": "You can buy a local SIM card right at the airport arrival hall.",
+        "ev": "Bạn có thể mua một thẻ SIM nội địa ngay tại sảnh đến của sân bay."
+      },
+      {
+        "w": "storage",
+        "p": "/ˈstɔːr.ɪdʒ/",
+        "pos": "noun",
+        "m": "dung lượng lưu trữ, bộ nhớ",
+        "e": "My phone ran out of storage because of all the videos I recorded.",
+        "ev": "Điện thoại của tôi hết bộ nhớ vì quá nhiều video tôi đã quay."
+      },
+      {
+        "w": "update",
+        "p": "/ʌpˈdeɪt/",
+        "pos": "verb",
+        "m": "cập nhật",
+        "e": "You should update your operating system regularly for better security.",
+        "ev": "Bạn nên cập nhật hệ điều hành thường xuyên để bảo mật tốt hơn."
+      },
+      {
+        "w": "install",
+        "p": "/ɪnˈstɔːl/",
+        "pos": "verb",
+        "m": "cài đặt (ứng dụng)",
+        "e": "It only takes a minute to install the banking app from the store.",
+        "ev": "Chỉ mất một phút để cài đặt ứng dụng ngân hàng từ kho ứng dụng."
+      },
+      {
+        "w": "uninstall",
+        "p": "/ˌʌn.ɪnˈstɔːl/",
+        "pos": "verb",
+        "m": "gỡ cài đặt",
+        "e": "I decided to uninstall games I no longer play to free up space.",
+        "ev": "Tôi quyết định gỡ cài đặt những trò chơi không còn chơi nữa để giải phóng dung lượng."
+      },
+      {
+        "w": "backup",
+        "p": "/ˈbæk.ʌp/",
+        "pos": "noun",
+        "m": "bản sao lưu",
+        "e": "Make a cloud backup of your photos before resetting your phone.",
+        "ev": "Hãy tạo một bản sao lưu ảnh lên đám mây trước khi đặt lại điện thoại."
+      },
+      {
+        "w": "sync",
+        "p": "/sɪŋk/",
+        "pos": "verb",
+        "m": "đồng bộ hóa",
+        "e": "My calendar automatically syncs across my phone and tablet.",
+        "ev": "Lịch của tôi tự động đồng bộ hóa giữa điện thoại và máy tính bảng."
+      },
+      {
+        "w": "unlock",
+        "p": "/ʌnˈlɑːk/",
+        "pos": "verb",
+        "m": "mở khóa",
+        "e": "You can unlock the screen instantly using facial recognition.",
+        "ev": "Bạn có thể mở khóa màn hình ngay lập tức bằng nhận diện khuôn mặt."
+      },
+      {
+        "w": "passcode",
+        "p": "/ˈpæs.koʊd/",
+        "pos": "noun",
+        "m": "mật mã, mã khóa máy",
+        "e": "Never share your six-digit passcode with anyone.",
+        "ev": "Đừng bao giờ chia sẻ mật mã sáu chữ số của bạn với bất kỳ ai."
+      },
+      {
+        "w": "fingerprint",
+        "p": "/ˈfɪŋ.ɡər.prɪnt/",
+        "pos": "noun",
+        "m": "dấu vân tay",
+        "e": "The sensor reads your fingerprint to confirm mobile payments.",
+        "ev": "Cảm biến đọc dấu vân tay của bạn để xác nhận các thanh toán di động."
+      },
+      {
+        "w": "screenshot",
+        "p": "/ˈskriːn.ʃɑːt/",
+        "pos": "noun",
+        "m": "ảnh chụp màn hình",
+        "e": "Take a screenshot of the ticket confirmation just in case.",
+        "ev": "Hãy chụp ảnh màn hình xác nhận vé để phòng hờ."
+      },
+      {
+        "w": "wallpaper",
+        "p": "/ˈwɔːl.peɪ.pər/",
+        "pos": "noun",
+        "m": "hình nền",
+        "e": "She set a photo of her dog as her lock-screen wallpaper.",
+        "ev": "Cô ấy đặt ảnh chú chó của mình làm hình nền màn hình khóa."
+      },
+      {
+        "w": "brightness",
+        "p": "/ˈbraɪt.nəs/",
+        "pos": "noun",
+        "m": "độ sáng màn hình",
+        "e": "Lowering the screen brightness helps conserve battery power.",
+        "ev": "Giảm độ sáng màn hình giúp tiết kiệm pin."
+      },
+      {
+        "w": "voicemail",
+        "p": "/ˈvɔɪs.meɪl/",
+        "pos": "noun",
+        "m": "thư thoại",
+        "e": "He didn't answer, so I left a short voicemail asking him to call back.",
+        "ev": "Anh ấy không nghe máy nên tôi để lại một tin nhắn thoại ngắn nhờ anh gọi lại."
+      },
+      {
+        "w": "missed call",
+        "p": "/ˌmɪst ˈkɔːl/",
+        "pos": "noun",
+        "m": "cuộc gọi nhỡ",
+        "e": "I had three missed calls from the delivery driver while I was in the shower.",
+        "ev": "Tôi có ba cuộc gọi nhỡ từ tài xế giao hàng trong lúc đang tắm."
+      },
+      {
+        "w": "dial",
+        "p": "/ˈdaɪ.əl/",
+        "pos": "verb",
+        "m": "quay số, bấm số gọi",
+        "e": "Make sure you dial the country code before the phone number.",
+        "ev": "Hãy chắc chắn bạn bấm mã quốc gia trước số điện thoại."
+      },
+      {
+        "w": "hang up",
+        "p": "/hæŋ ʌp/",
+        "pos": "phrasal verb",
+        "m": "cúp máy, kết thúc cuộc gọi",
+        "e": "Wait, don't hang up yet—I have one more question.",
+        "ev": "Khoan đã, đừng cúp máy vội—tôi còn một câu hỏi nữa."
+      },
+      {
+        "w": "pick up",
+        "p": "/pɪk ʌp/",
+        "pos": "phrasal verb",
+        "m": "nhấc máy, nghe điện thoại",
+        "e": "I tried calling her twice, but she didn't pick up.",
+        "ev": "Tôi đã thử gọi cho cô ấy hai lần nhưng cô ấy không nghe máy."
+      },
+      {
+        "w": "call back",
+        "p": "/kɔːl bæk/",
+        "pos": "phrasal verb",
+        "m": "gọi lại",
+        "e": "I'm driving right now; can I call you back in ten minutes?",
+        "ev": "Tôi đang lái xe bây giờ; tôi có thể gọi lại cho bạn sau mười phút được không?"
+      },
+      {
+        "w": "put on hold",
+        "p": "/pʊt ɑːn hoʊld/",
+        "pos": "phrase",
+        "m": "giữ máy, để cuộc gọi chờ",
+        "e": "Customer service put me on hold for nearly twenty minutes.",
+        "ev": "Bộ phận chăm sóc khách hàng đã để tôi giữ máy gần hai mươi phút."
+      },
+      {
+        "w": "speakerphone",
+        "p": "/ˈspiː.kər.foʊn/",
+        "pos": "noun",
+        "m": "loa ngoài (khi gọi điện)",
+        "e": "Let me put you on speakerphone so everyone in the room can hear.",
+        "ev": "Để tôi bật loa ngoài để mọi người trong phòng đều có thể nghe thấy."
+      },
+      {
+        "w": "earpiece",
+        "p": "/ˈɪr.piːs/",
+        "pos": "noun",
+        "m": "loa thoại, tai nghe một bên",
+        "e": "The sound from the earpiece was muffled because of dust.",
+        "ev": "Âm thanh từ loa thoại bị nghẹt do bụi bẩn."
+      },
+      {
+        "w": "headset",
+        "p": "/ˈhed.set/",
+        "pos": "noun",
+        "m": "tai nghe có micrô",
+        "e": "She wears a wireless headset for hands-free calls at the office.",
+        "ev": "Cô ấy đeo tai nghe không dây có micrô để gọi rảnh tay ở văn phòng."
+      },
+      {
+        "w": "text message",
+        "p": "/ˈtekst ˌmes.ɪdʒ/",
+        "pos": "noun",
+        "m": "tin nhắn văn bản",
+        "e": "Send me a text message as soon as you arrive at the station.",
+        "ev": "Hãy gửi cho tôi một tin nhắn văn bản ngay khi bạn đến nhà ga."
+      },
+      {
+        "w": "voice message",
+        "p": "/ˈvɔɪs ˌmes.ɪdʒ/",
+        "pos": "noun",
+        "m": "tin nhắn thoại",
+        "e": "It is faster to record a voice message than to type while walking.",
+        "ev": "Ghi âm tin nhắn thoại nhanh hơn là gõ phím khi đang đi bộ."
+      },
+      {
+        "w": "emoji",
+        "p": "/ɪˈmoʊ.dʒi/",
+        "pos": "noun",
+        "m": "biểu tượng cảm xúc",
+        "e": "Adding a smiling emoji makes a short reply feel friendlier.",
+        "ev": "Thêm một biểu tượng mặt cười giúp câu trả lời ngắn trở nên thân thiện hơn."
+      },
+      {
+        "w": "contact list",
+        "p": "/ˈkɑːn.tækt lɪst/",
+        "pos": "noun",
+        "m": "danh bạ điện thoại",
+        "e": "I accidentally deleted my manager's number from my contact list.",
+        "ev": "Tôi lỡ tay xóa mất số của quản lý khỏi danh bạ điện thoại."
+      },
+      {
+        "w": "group chat",
+        "p": "/ˈɡruːp tʃæt/",
+        "pos": "noun",
+        "m": "nhóm trò chuyện",
+        "e": "We organized the weekend hiking trip in our family group chat.",
+        "ev": "Chúng tôi đã lên kế hoạch chuyến đi leo núi cuối tuần trong nhóm chat gia đình."
+      },
+      {
+        "w": "video call",
+        "p": "/ˈvɪd.i.oʊ kɔːl/",
+        "pos": "noun",
+        "m": "cuộc gọi video",
+        "e": "He makes a video call to his parents every Sunday evening.",
+        "ev": "Anh ấy gọi video cho bố mẹ vào mỗi tối Chủ nhật."
+      },
+      {
+        "w": "mute",
+        "p": "/mjuːt/",
+        "pos": "verb",
+        "m": "tắt tiếng, tắt thông báo",
+        "e": "I had to mute the group chat because it was buzzing all night.",
+        "ev": "Tôi phải tắt thông báo nhóm chat vì nó rung suốt cả đêm."
+      },
+      {
+        "w": "forward",
+        "p": "/ˈfɔːr.wərd/",
+        "pos": "verb",
+        "m": "chuyển tiếp (tin nhắn)",
+        "e": "Could you forward that address to me on the messaging app?",
+        "ev": "Bạn có thể chuyển tiếp địa chỉ đó cho tôi qua ứng dụng nhắn tin không?"
+      },
+      {
+        "w": "block",
+        "p": "/blɑːk/",
+        "pos": "verb",
+        "m": "chặn (số điện thoại, tài khoản)",
+        "e": "I had to block that number because they kept calling to sell insurance.",
+        "ev": "Tôi phải chặn số đó vì họ cứ gọi liên tục để chào bán bảo hiểm."
+      },
+      {
+        "w": "spam",
+        "p": "/spæm/",
+        "pos": "noun",
+        "m": "tin nhắn rác, cuộc gọi rác",
+        "e": "My phone automatically filters suspected spam calls.",
+        "ev": "Điện thoại của tôi tự động lọc các cuộc gọi nghi là cuộc gọi rác."
+      },
+      {
+        "w": "run out of battery",
+        "p": "/rʌn aʊt əv ˈbæt.ər.i/",
+        "pos": "phrase",
+        "m": "hết pin",
+        "e": "My phone is about to run out of battery, so I'll text you later.",
+        "ev": "Điện thoại của tôi sắp hết pin rồi, nên tôi sẽ nhắn tin cho bạn sau."
+      }
+    ]
+  },
+  {
+    "name": "Cảm xúc (Nâng cao)",
+    "description": "Từ vựng sắc thái cảm xúc sâu sắc, tinh tế dùng trong giao tiếp và viết nâng cao.",
+    "category": "Cảm xúc",
+    "level": "C1",
+    "words": [
+      {
+        "w": "ambivalent",
+        "p": "/æmˈbɪv.ə.lənt/",
+        "pos": "adj",
+        "m": "mâu thuẫn nội tâm, vừa muốn vừa không",
+        "e": "She felt ambivalent about moving abroad—excited for the career boost yet sad to leave home.",
+        "ev": "Cô ấy cảm thấy đầy mâu thuẫn về việc ra nước ngoài—hào hứng với bước tiến sự nghiệp nhưng lại buồn khi phải xa nhà."
+      },
+      {
+        "w": "euphoric",
+        "p": "/juːˈfɔːr.ɪk/",
+        "pos": "adj",
+        "m": "lâng lâng hạnh phúc, phấn khích tột độ",
+        "e": "The team was euphoric after winning the championship in the final seconds.",
+        "ev": "Cả đội phấn khích tột độ sau khi giành chức vô địch ở những giây cuối cùng."
+      },
+      {
+        "w": "melancholy",
+        "p": "/ˈmel.ən.kɑː.li/",
+        "pos": "noun",
+        "m": "nỗi u sầu, tâm trạng buồn man mác",
+        "e": "A quiet sense of melancholy settled over him as he walked through his old neighborhood.",
+        "ev": "Một nỗi buồn man mác lặng lẽ bao trùm lấy anh khi anh đi dạo qua khu phố cũ."
+      },
+      {
+        "w": "apprehensive",
+        "p": "/ˌæp.rəˈhen.sɪv/",
+        "pos": "adj",
+        "m": "lo âu, e ngại về điều sắp xảy ra",
+        "e": "Many residents grew apprehensive as the storm drew closer to the coast.",
+        "ev": "Nhiều người dân trở nên lo âu khi cơn bão tiến gần hơn đến bờ biển."
+      },
+      {
+        "w": "empathetic",
+        "p": "/ˌem.pəˈθet.ɪk/",
+        "pos": "adj",
+        "m": "thấu cảm, đồng cảm sâu sắc",
+        "e": "An empathetic leader listens carefully before offering solutions.",
+        "ev": "Một nhà lãnh đạo biết thấu cảm sẽ lắng nghe kỹ lưỡng trước khi đưa ra giải pháp."
+      },
+      {
+        "w": "exasperated",
+        "p": "/ɪɡˈzæs.pə.reɪ.tɪd/",
+        "pos": "adj",
+        "m": "bực bội cùng cực, mất kiên nhẫn",
+        "e": "He looked exasperated after explaining the same instruction three times.",
+        "ev": "Anh ấy trông vô cùng bực bội sau khi phải giải thích cùng một hướng dẫn đến ba lần."
+      },
+      {
+        "w": "nostalgic",
+        "p": "/nɑːˈstæl.dʒɪk/",
+        "pos": "adj",
+        "m": "hoài niệm, luyến tiếc quá khứ",
+        "e": "Hearing that old song made everyone feel deeply nostalgic about their school days.",
+        "ev": "Nghe lại bài hát cũ đó khiến ai nấy đều dâng trào nỗi hoài niệm về thời đi học."
+      },
+      {
+        "w": "elated",
+        "p": "/ɪˈleɪ.tɪd/",
+        "pos": "adj",
+        "m": "hân hoan, vui sướng rạng rỡ",
+        "e": "She was elated to learn that her research paper had been accepted for publication.",
+        "ev": "Cô ấy vô cùng hân hoan khi biết bài nghiên cứu của mình đã được chấp nhận đăng tải."
+      },
+      {
+        "w": "despondent",
+        "p": "/dɪˈspɑːn.dənt/",
+        "pos": "adj",
+        "m": "chán nản, tuyệt vọng, suy sụp tinh thần",
+        "e": "After months of unsuccessful job applications, he began to feel despondent.",
+        "ev": "Sau nhiều tháng nộp đơn xin việc không thành công, anh ấy bắt đầu cảm thấy chán nản, tuyệt vọng."
+      },
+      {
+        "w": "resentful",
+        "p": "/rɪˈzent.fəl/",
+        "pos": "adj",
+        "m": "oán giận, bất mãn",
+        "e": "She became resentful when her colleague took credit for her hard work.",
+        "ev": "Cô ấy trở nên bất mãn khi đồng nghiệp nhận hết công lao từ sự vất vả của mình."
+      },
+      {
+        "w": "indignant",
+        "p": "/ɪnˈdɪɡ.nənt/",
+        "pos": "adj",
+        "m": "phẫn nộ, bất bình (trước sự bất công)",
+        "e": "Customers were indignant about the sudden fee increase without prior notice.",
+        "ev": "Khách hàng tỏ ra phẫn nộ trước việc tăng phí đột ngột mà không báo trước."
+      },
+      {
+        "w": "complacent",
+        "p": "/kəmˈpleɪ.sənt/",
+        "pos": "adj",
+        "m": "tự mãn, chủ quan",
+        "e": "We cannot afford to grow complacent just because sales were strong last quarter.",
+        "ev": "Chúng ta không thể tự mãn chỉ vì doanh số quý trước tăng trưởng tốt."
+      },
+      {
+        "w": "bewildered",
+        "p": "/bɪˈwɪl.dərd/",
+        "pos": "adj",
+        "m": "hoang mang, bối rối tột độ",
+        "e": "The tourists stood bewildered in the middle of the massive subway interchange.",
+        "ev": "Các du khách đứng hoang mang giữa nhà ga trung chuyển tàu điện ngầm khổng lồ."
+      },
+      {
+        "w": "mortified",
+        "p": "/ˈmɔːr.tə.faɪd/",
+        "pos": "adj",
+        "m": "xấu hổ ê chề, ngượng chín mặt",
+        "e": "I was utterly mortified when I accidentally called the client by the wrong name.",
+        "ev": "Tôi xấu hổ ê chề khi lỡ gọi nhầm tên vị khách hàng."
+      },
+      {
+        "w": "wistful",
+        "p": "/ˈwɪst.fəl/",
+        "pos": "adj",
+        "m": "bâng khuâng, đượm buồn luyến tiếc",
+        "e": "She gave a wistful smile as she packed away her childhood books.",
+        "ev": "Cô ấy mỉm cười bâng khuâng khi cất gọn những cuốn sách thời thơ ấu."
+      },
+      {
+        "w": "serene",
+        "p": "/səˈriːn/",
+        "pos": "adj",
+        "m": "thanh thản, bình yên, điềm tĩnh",
+        "e": "Watching the mist rise over the lake left me feeling completely serene.",
+        "ev": "Ngắm màn sương bốc lên trên mặt hồ khiến tôi cảm thấy hoàn toàn thanh thản."
+      },
+      {
+        "w": "jubilant",
+        "p": "/ˈdʒuː.bə.lənt/",
+        "pos": "adj",
+        "m": "hò reo vui mừng, hân hoan chiến thắng",
+        "e": "Jubilant crowds poured into the streets to celebrate the historic victory.",
+        "ev": "Đám đông hân hoan đổ ra đường để ăn mừng chiến thắng lịch sử."
+      },
+      {
+        "w": "apathetic",
+        "p": "/ˌæp.əˈθet.ɪk/",
+        "pos": "adj",
+        "m": "thờ ơ, lãnh đạm, vô cảm",
+        "e": "Low voter turnout suggested that younger citizens had grown apathetic toward local politics.",
+        "ev": "Tỷ lệ cử tri đi bầu thấp cho thấy người trẻ đã trở nên thờ ơ với chính trị địa phương."
+      },
+      {
+        "w": "vindictive",
+        "p": "/vɪnˈdɪk.tɪv/",
+        "pos": "adj",
+        "m": "thù dai, có tính trả thù",
+        "e": "Spreading rumors after a breakup is immature and vindictive.",
+        "ev": "Tung tin đồn sau khi chia tay là hành động thiếu chín chắn và mang tính trả đũa."
+      },
+      {
+        "w": "remorseful",
+        "p": "/rɪˈmɔːrs.fəl/",
+        "pos": "adj",
+        "m": "hối hận, ăn năn day dứt",
+        "e": "He sounded genuinely remorseful for speaking so harshly during the argument.",
+        "ev": "Anh ấy nghe có vẻ thực sự ăn năn vì đã nói những lời quá gay gắt trong cuộc tranh cãi."
+      },
+      {
+        "w": "contemptuous",
+        "p": "/kənˈtemp.tʃu.əs/",
+        "pos": "adj",
+        "m": "khinh miệt, coi thường",
+        "e": "The critic dismissed the sequel with a contemptuous remark.",
+        "ev": "Nhà phê bình gạt bỏ phần phim tiếp theo bằng một nhận xét đầy khinh miệt."
+      },
+      {
+        "w": "ecstatic",
+        "p": "/ɪkˈstæt.ɪk/",
+        "pos": "adj",
+        "m": "ngây ngất, sung sướng vỡ òa",
+        "e": "My sister was ecstatic when she received a full scholarship to Oxford.",
+        "ev": "Em gái tôi sung sướng vỡ òa khi nhận được học bổng toàn phần của Oxford."
+      },
+      {
+        "w": "anguished",
+        "p": "/ˈæŋ.ɡwɪʃt/",
+        "pos": "adj",
+        "m": "đau đớn quằn quại, thống khổ",
+        "e": "The film portrayed the anguished silence of families awaiting news.",
+        "ev": "Bộ phim khắc họa sự im lặng thống khổ của những gia đình đang chờ tin tức."
+      },
+      {
+        "w": "dismayed",
+        "p": "/dɪsˈmeɪd/",
+        "pos": "adj",
+        "m": "thất vọng nặng nề, bàng hoàng",
+        "e": "Environmentalists were dismayed by the decision to approve logging in the reserve.",
+        "ev": "Các nhà môi trường học bàng hoàng và thất vọng trước quyết định cho phép khai thác gỗ trong khu bảo tồn."
+      },
+      {
+        "w": "flustered",
+        "p": "/ˈflʌs.tərd/",
+        "pos": "adj",
+        "m": "luống cuống, mất bình tĩnh",
+        "e": "The presenter got slightly flustered when the projector suddenly froze.",
+        "ev": "Người thuyết trình hơi luống cuống khi máy chiếu đột nhiên bị đứng hình."
+      },
+      {
+        "w": "petrified",
+        "p": "/ˈpet.rə.faɪd/",
+        "pos": "adj",
+        "m": "sợ chết khiếp, cứng đờ vì sợ",
+        "e": "She has been petrified of heights ever since she was a child.",
+        "ev": "Cô ấy sợ độ cao đến chết khiếp từ khi còn nhỏ."
+      },
+      {
+        "w": "somber",
+        "p": "/ˈsɑːm.bər/",
+        "pos": "adj",
+        "m": "u ám, trầm lắng, nghiêm trang buồn bã",
+        "e": "The mood in the hall turned somber during the moment of silence.",
+        "ev": "Không khí trong hội trường trở nên trầm lắng trong phút mặc niệm."
+      },
+      {
+        "w": "buoyant",
+        "p": "/ˈbɔɪ.ənt/",
+        "pos": "adj",
+        "m": "phấn chấn, lạc quan, tươi vui",
+        "e": "Despite the long flight, she arrived in a remarkably buoyant mood.",
+        "ev": "Dù trải qua chuyến bay dài, cô ấy vẫn đến nơi với tâm trạng vô cùng phấn chấn."
+      },
+      {
+        "w": "distraught",
+        "p": "/dɪˈstrɔːt/",
+        "pos": "adj",
+        "m": "rối bời, đau khổ tột độ, quẫn trí",
+        "e": "The parents were distraught until their missing child was found safe.",
+        "ev": "Hai bậc phụ huynh đau khổ rối bời cho đến khi đứa con đi lạc được tìm thấy an toàn."
+      },
+      {
+        "w": "nonchalant",
+        "p": "/ˌnɑːn.ʃəˈlɑːnt/",
+        "pos": "adj",
+        "m": "thản nhiên, bình thản như không",
+        "e": "He tried to appear nonchalant, even though he was nervously awaiting the results.",
+        "ev": "Anh ấy cố tỏ ra thản nhiên dù trong lòng đang hồi hộp chờ đợi kết quả."
+      },
+      {
+        "w": "pensive",
+        "p": "/ˈpen.sɪv/",
+        "pos": "adj",
+        "m": "trầm ngâm, đăm chiêu suy tư",
+        "e": "She sat by the window in a pensive mood, staring out at the rain.",
+        "ev": "Cô ấy ngồi bên cửa sổ với vẻ trầm ngâm, nhìn đăm chiêu ra màn mưa."
+      },
+      {
+        "w": "sheepish",
+        "p": "/ˈʃiː.pɪʃ/",
+        "pos": "adj",
+        "m": "ngượng ngùng, bẽn lẽn (vì mắc lỗi)",
+        "e": "He gave a sheepish grin when he realized he had locked his keys inside the car.",
+        "ev": "Anh ấy cười ngượng ngùng khi nhận ra mình đã khóa luôn chìa khóa ở trong xe."
+      },
+      {
+        "w": "sullen",
+        "p": "/ˈsʌl.ən/",
+        "pos": "adj",
+        "m": "hậm hực, ủ dột, lầm lì khó chịu",
+        "e": "The teenager remained sullen throughout dinner after being grounded.",
+        "ev": "Cậu thiếu niên giữ vẻ mặt lầm lì khó chịu suốt bữa tối sau khi bị phạt cấm túc."
+      },
+      {
+        "w": "awe-struck",
+        "p": "/ˈɔː.strʌk/",
+        "pos": "adj",
+        "m": "kinh ngạc đầy ngưỡng mộ, choáng ngợp",
+        "e": "Visitors stood awe-struck beneath the soaring cathedral ceiling.",
+        "ev": "Du khách đứng choáng ngợp đầy ngưỡng mộ bên dưới mái vòm cao vút của nhà thờ."
+      },
+      {
+        "w": "trepidation",
+        "p": "/ˌtrep.əˈdeɪ.ʃən/",
+        "pos": "noun",
+        "m": "nỗi lo sợ, sự hồi hộp run sợ",
+        "e": "She stepped onto the stage with a mixture of excitement and trepidation.",
+        "ev": "Cô ấy bước lên sân khấu với cảm giác pha trộn giữa sự hào hứng và nỗi hồi hộp lo sợ."
+      },
+      {
+        "w": "solace",
+        "p": "/ˈsɑː.ləs/",
+        "pos": "noun",
+        "m": "sự an ủi, niềm khuây khỏa",
+        "e": "During difficult times, he found solace in classical music and long walks.",
+        "ev": "Trong những giai đoạn khó khăn, anh tìm thấy sự an ủi trong nhạc cổ điển và những chuyến đi bộ dài."
+      }
+    ]
+  },
+  {
+    "name": "Từ chỉ số lượng",
+    "description": "Các lượng từ, cụm từ diễn đạt số lượng, tỷ lệ và mức độ trong tiếng Anh.",
+    "category": "Từ chỉ số lượng",
+    "level": "B1",
+    "words": [
+      {
+        "w": "several",
+        "p": "/ˈsev.ər.əl/",
+        "pos": "adj",
+        "m": "một vài, một số",
+        "e": "We visited several local museums during our stay in Hue.",
+        "ev": "Chúng tôi đã ghé thăm một vài bảo tàng địa phương trong thời gian ở Huế."
+      },
+      {
+        "w": "plenty of",
+        "p": "/ˈplen.ti əv/",
+        "pos": "phrase",
+        "m": "rất nhiều, dư dả",
+        "e": "Don't rush—we still have plenty of time before the train leaves.",
+        "ev": "Đừng vội—chúng ta vẫn còn rất nhiều thời gian trước khi tàu chạy."
+      },
+      {
+        "w": "a handful of",
+        "p": "/ə ˈhænd.fʊl əv/",
+        "pos": "phrase",
+        "m": "một nhúm, một số ít",
+        "e": "Only a handful of students knew the answer to the bonus question.",
+        "ev": "Chỉ có một số ít sinh viên biết câu trả lời cho câu hỏi thưởng."
+      },
+      {
+        "w": "numerous",
+        "p": "/ˈnuː.mə.rəs/",
+        "pos": "adj",
+        "m": "rất nhiều, đông đảo",
+        "e": "She has won numerous awards for her documentary films.",
+        "ev": "Cô ấy đã giành được rất nhiều giải thưởng cho các bộ phim tài liệu của mình."
+      },
+      {
+        "w": "scarce",
+        "p": "/skers/",
+        "pos": "adj",
+        "m": "khan hiếm, ít ỏi",
+        "e": "Fresh water becomes scarce in the region during the dry season.",
+        "ev": "Nước ngọt trở nên khan hiếm trong khu vực vào mùa khô."
+      },
+      {
+        "w": "abundant",
+        "p": "/əˈbʌn.dənt/",
+        "pos": "adj",
+        "m": "dồi dào, phong phú",
+        "e": "Tropical fruit is abundant in southern Vietnam all year round.",
+        "ev": "Trái cây nhiệt đới dồi dào ở miền Nam Việt Nam quanh năm."
+      },
+      {
+        "w": "majority",
+        "p": "/məˈdʒɔːr.ə.ti/",
+        "pos": "noun",
+        "m": "phần lớn, đa số",
+        "e": "The majority of employees prefer flexible working hours.",
+        "ev": "Phần lớn nhân viên thích giờ làm việc linh hoạt."
+      },
+      {
+        "w": "minority",
+        "p": "/maɪˈnɔːr.ə.ti/",
+        "pos": "noun",
+        "m": "thiểu số, phần nhỏ",
+        "e": "Only a small minority of respondents disagreed with the proposal.",
+        "ev": "Chỉ một thiểu số nhỏ người tham gia khảo sát không đồng tình với đề xuất."
+      },
+      {
+        "w": "dozens of",
+        "p": "/ˈdʌz.ənz əv/",
+        "pos": "phrase",
+        "m": "hàng tá, rất nhiều",
+        "e": "Dozens of volunteers showed up early to clean the beach.",
+        "ev": "Hàng chục tình nguyện viên đã có mặt từ sớm để dọn dẹp bãi biển."
+      },
+      {
+        "w": "a fraction of",
+        "p": "/ə ˈfræk.ʃən əv/",
+        "pos": "phrase",
+        "m": "một phần rất nhỏ của",
+        "e": "Online courses cost only a fraction of traditional tuition fees.",
+        "ev": "Các khóa học trực tuyến chỉ tốn một phần rất nhỏ so với học phí truyền thống."
+      },
+      {
+        "w": "a great deal of",
+        "p": "/ə ɡreɪt diːl əv/",
+        "pos": "phrase",
+        "m": "rất nhiều (dùng với danh từ không đếm được)",
+        "e": "Organizing an international conference takes a great deal of effort.",
+        "ev": "Tổ chức một hội nghị quốc tế đòi hỏi rất nhiều công sức."
+      },
+      {
+        "w": "a couple of",
+        "p": "/ə ˈkʌp.əl əv/",
+        "pos": "phrase",
+        "m": "một vài, đôi ba",
+        "e": "I'll be back in a couple of hours after finishing my errands.",
+        "ev": "Tôi sẽ quay lại sau vài tiếng nữa khi làm xong các việc vặt."
+      },
+      {
+        "w": "a large number of",
+        "p": "/ə lɑːrdʒ ˈnʌm.bər əv/",
+        "pos": "phrase",
+        "m": "một số lượng lớn",
+        "e": "A large number of commuters switch to the metro during rush hour.",
+        "ev": "Một số lượng lớn người đi làm chuyển sang đi tàu điện ngầm vào giờ cao điểm."
+      },
+      {
+        "w": "a wide range of",
+        "p": "/ə waɪd reɪndʒ əv/",
+        "pos": "phrase",
+        "m": "nhiều loại đa dạng, phạm vi rộng",
+        "e": "The bookstore stocks a wide range of foreign magazines.",
+        "ev": "Hiệu sách bày bán rất nhiều loại tạp chí nước ngoài đa dạng."
+      },
+      {
+        "w": "sufficient",
+        "p": "/səˈfɪʃ.ənt/",
+        "pos": "adj",
+        "m": "đủ, đầy đủ",
+        "e": "Make sure you have sufficient evidence before drawing a conclusion.",
+        "ev": "Hãy chắc chắn bạn có đủ bằng chứng trước khi đưa ra kết luận."
+      },
+      {
+        "w": "adequate",
+        "p": "/ˈæd.ə.kwət/",
+        "pos": "adj",
+        "m": "đủ dùng, thỏa đáng",
+        "e": "The hotel room was small, yet adequate for a two-night stay.",
+        "ev": "Phòng khách sạn khá nhỏ nhưng đủ dùng cho kỳ nghỉ hai đêm."
+      },
+      {
+        "w": "excessive",
+        "p": "/ekˈses.ɪv/",
+        "pos": "adj",
+        "m": "quá mức, thừa thãi",
+        "e": "Excessive screen time before bed can disrupt your sleep.",
+        "ev": "Sử dụng màn hình quá mức trước khi ngủ có thể làm gián đoạn giấc ngủ của bạn."
+      },
+      {
+        "w": "minimal",
+        "p": "/ˈmɪn.ə.məl/",
+        "pos": "adj",
+        "m": "tối thiểu, rất ít",
+        "e": "The storm caused minimal damage to the newly built bridge.",
+        "ev": "Cơn bão chỉ gây thiệt hại tối thiểu cho cây cầu mới xây."
+      },
+      {
+        "w": "portion",
+        "p": "/ˈpɔːr.ʃən/",
+        "pos": "noun",
+        "m": "phần, khẩu phần",
+        "e": "A significant portion of the budget goes toward public healthcare.",
+        "ev": "Một phần đáng kể của ngân sách được dành cho y tế công cộng."
+      },
+      {
+        "w": "proportion",
+        "p": "/prəˈpɔːr.ʃən/",
+        "pos": "noun",
+        "m": "tỷ lệ, phần tương quan",
+        "e": "The proportion of households using solar energy has doubled.",
+        "ev": "Tỷ lệ các hộ gia đình sử dụng năng lượng mặt trời đã tăng gấp đôi."
+      },
+      {
+        "w": "percentage",
+        "p": "/pərˈsen.tɪdʒ/",
+        "pos": "noun",
+        "m": "tỷ lệ phần trăm",
+        "e": "What percentage of your monthly income do you set aside for savings?",
+        "ev": "Bạn dành bao nhiêu phần trăm thu nhập hằng tháng để tiết kiệm?"
+      },
+      {
+        "w": "bulk",
+        "p": "/bʌlk/",
+        "pos": "noun",
+        "m": "phần lớn, số lượng lớn",
+        "e": "Restaurants often buy rice and cooking oil in bulk to save money.",
+        "ev": "Các nhà hàng thường mua gạo và dầu ăn với số lượng lớn để tiết kiệm chi phí."
+      },
+      {
+        "w": "shortage",
+        "p": "/ˈʃɔːr.tɪdʒ/",
+        "pos": "noun",
+        "m": "sự thiếu hụt",
+        "e": "Many hospitals are currently facing a shortage of experienced nurses.",
+        "ev": "Nhiều bệnh viện hiện đang đối mặt với tình trạng thiếu hụt điều dưỡng có kinh nghiệm."
+      },
+      {
+        "w": "surplus",
+        "p": "/ˈsɜːr.plʌs/",
+        "pos": "noun",
+        "m": "lượng dư thừa, thặng dư",
+        "e": "The charity distributed surplus food from supermarkets to local shelters.",
+        "ev": "Tổ chức từ thiện đã phân phát thực phẩm dư thừa từ các siêu thị đến những nhà tạm trú địa phương."
+      },
+      {
+        "w": "loads of",
+        "p": "/loʊdz əv/",
+        "pos": "phrase",
+        "m": "hàng đống, cực kỳ nhiều (thân mật)",
+        "e": "We took loads of photos on our road trip through the highlands.",
+        "ev": "Chúng tôi đã chụp hàng đống ảnh trong chuyến đi phượt qua vùng cao nguyên."
+      },
+      {
+        "w": "scores of",
+        "p": "/skɔːrz əv/",
+        "pos": "phrase",
+        "m": "hàng chục, vô số",
+        "e": "Scores of fans waited outside the stadium hoping for autographs.",
+        "ev": "Hàng chục người hâm mộ chờ bên ngoài sân vận động với hy vọng xin được chữ ký."
+      },
+      {
+        "w": "a trace of",
+        "p": "/ə treɪs əv/",
+        "pos": "phrase",
+        "m": "một chút xíu, một dấu vết nhỏ của",
+        "e": "She spoke fluent English with barely a trace of an accent.",
+        "ev": "Cô ấy nói tiếng Anh trôi chảy và hầu như không có chút giọng địa phương nào."
+      },
+      {
+        "w": "hardly any",
+        "p": "/ˈhɑːrd.li ˈen.i/",
+        "pos": "phrase",
+        "m": "hầu như không có",
+        "e": "There was hardly any traffic on the highway early Sunday morning.",
+        "ev": "Hầu như không có xe cộ nào trên đường cao tốc vào sáng sớm Chủ nhật."
+      },
+      {
+        "w": "roughly",
+        "p": "/ˈrʌf.li/",
+        "pos": "adv",
+        "m": "khoảng chừng, đại khái",
+        "e": "The flight from Hanoi to Ho Chi Minh City takes roughly two hours.",
+        "ev": "Chuyến bay từ Hà Nội vào Thành phố Hồ Chí Minh mất khoảng chừng hai tiếng."
+      },
+      {
+        "w": "approximately",
+        "p": "/əˈprɑːk.sə.mət.li/",
+        "pos": "adv",
+        "m": "xấp xỉ, khoảng",
+        "e": "Approximately three hundred guests attended the charity gala.",
+        "ev": "Xấp xỉ ba trăm vị khách đã tham dự đêm tiệc từ thiện."
+      }
+    ]
+  },
+  {
+    "name": "Thời tiết (Nâng cao)",
+    "description": "Từ vựng khí tượng, hiện tượng thời tiết cực đoan và dự báo chuyên sâu.",
+    "category": "Thời tiết",
+    "level": "B2",
+    "words": [
+      {
+        "w": "precipitation",
+        "p": "/prɪˌsɪp.əˈteɪ.ʃən/",
+        "pos": "noun",
+        "m": "lượng mưa, giáng thủy (mưa, tuyết, mưa đá)",
+        "e": "Annual precipitation in the coastal provinces peaks between September and November.",
+        "ev": "Lượng mưa hằng năm ở các tỉnh ven biển đạt đỉnh từ tháng 9 đến tháng 11."
+      },
+      {
+        "w": "heatwave",
+        "p": "/ˈhiːt.weɪv/",
+        "pos": "noun",
+        "m": "đợt nắng nóng kéo dài",
+        "e": "Electricity demand surged across the city during the week-long heatwave.",
+        "ev": "Nhu cầu tiêu thụ điện tăng vọt khắp thành phố trong đợt nắng nóng kéo dài cả tuần."
+      },
+      {
+        "w": "monsoon",
+        "p": "/mɑːnˈsuːn/",
+        "pos": "noun",
+        "m": "gió mùa, mùa mưa gió mùa",
+        "e": "Farmers depend heavily on the summer monsoon to irrigate their rice fields.",
+        "ev": "Nông dân phụ thuộc rất lớn vào gió mùa mùa hè để tưới tiêu cho ruộng lúa."
+      },
+      {
+        "w": "torrential",
+        "p": "/təˈren.ʃəl/",
+        "pos": "adj",
+        "m": "xối xả, như trút nước (mưa)",
+        "e": "Torrential rain forced organizers to postpone the outdoor concert.",
+        "ev": "Cơn mưa như trút nước đã buộc ban tổ chức phải hoãn buổi hòa nhạc ngoài trời."
+      },
+      {
+        "w": "overcast",
+        "p": "/ˌoʊ.vərˈkæst/",
+        "pos": "adj",
+        "m": "u ám, nhiều mây che phủ",
+        "e": "The sky stayed overcast all afternoon, though it never actually rained.",
+        "ev": "Bầu trời u ám nhiều mây suốt cả buổi chiều dù thực tế không hề đổ mưa."
+      },
+      {
+        "w": "blizzard",
+        "p": "/ˈblɪz.ərd/",
+        "pos": "noun",
+        "m": "bão tuyết dữ dội",
+        "e": "A fierce blizzard shut down regional airports and blocked mountain passes.",
+        "ev": "Một trận bão tuyết dữ dội đã làm đóng cửa các sân bay khu vực và phong tỏa các đèo núi."
+      },
+      {
+        "w": "drizzle",
+        "p": "/ˈdrɪz.əl/",
+        "pos": "noun",
+        "m": "mưa phùn, mưa bụi",
+        "e": "A fine drizzle covered the streets of Hanoi throughout the spring morning.",
+        "ev": "Một lớp mưa phùn nhẹ phủ khắp các con phố Hà Nội suốt buổi sáng mùa xuân."
+      },
+      {
+        "w": "humidity",
+        "p": "/hjuːˈmɪd.ə.ti/",
+        "pos": "noun",
+        "m": "độ ẩm không khí",
+        "e": "High humidity makes a thirty-degree afternoon feel much hotter than it is.",
+        "ev": "Độ ẩm cao khiến một buổi chiều 30 độ C có cảm giác nóng hơn thực tế rất nhiều."
+      },
+      {
+        "w": "barometric",
+        "p": "/ˌbær.əˈmet.rɪk/",
+        "pos": "adj",
+        "m": "thuộc khí áp, áp suất khí quyển",
+        "e": "A rapid drop in barometric pressure usually signals an approaching storm.",
+        "ev": "Sự sụt giảm nhanh chóng của áp suất khí quyển thường báo hiệu một cơn bão đang đến gần."
+      },
+      {
+        "w": "cyclone",
+        "p": "/ˈsaɪ.kloʊn/",
+        "pos": "noun",
+        "m": "xoáy thuận nhiệt đới, lốc xoáy lớn",
+        "e": "Emergency crews prepared shelters before the tropical cyclone made landfall.",
+        "ev": "Lực lượng cứu hộ đã chuẩn bị nơi trú ẩn trước khi cơn xoáy thuận nhiệt đới đổ bộ vào đất liền."
+      },
+      {
+        "w": "drought",
+        "p": "/draʊt/",
+        "pos": "noun",
+        "m": "hạn hán",
+        "e": "A prolonged drought severely reduced harvests across the Mekong Delta.",
+        "ev": "Đợt hạn hán kéo dài đã làm giảm nghiêm trọng sản lượng thu hoạch khắp Đồng bằng sông Cửu Long."
+      },
+      {
+        "w": "hailstorm",
+        "p": "/ˈheɪl.stɔːrm/",
+        "pos": "noun",
+        "m": "trận mưa đá",
+        "e": "The sudden hailstorm shattered greenhouse roofs and damaged young orchards.",
+        "ev": "Trận mưa đá bất ngờ đã làm vỡ mái nhà kính và hư hại các vườn cây ăn quả non."
+      },
+      {
+        "w": "sleet",
+        "p": "/sliːt/",
+        "pos": "noun",
+        "m": "mưa tuyết (mưa lẫn tuyết tan)",
+        "e": "Driving became hazardous as rain turned into freezing sleet at dusk.",
+        "ev": "Việc lái xe trở nên nguy hiểm khi cơn mưa chuyển thành mưa tuyết lạnh cóng lúc chạng vạng."
+      },
+      {
+        "w": "gust",
+        "p": "/ɡʌst/",
+        "pos": "noun",
+        "m": "cơn gió giật mạnh",
+        "e": "A sudden gust of wind blew my umbrella inside out.",
+        "ev": "Một cơn gió giật mạnh bất ngờ đã thổi lật ngược chiếc ô của tôi."
+      },
+      {
+        "w": "gale",
+        "p": "/ɡeɪl/",
+        "pos": "noun",
+        "m": "gió lớn, cuồng phong",
+        "e": "Fishing boats returned to harbor ahead of the coastal gale warning.",
+        "ev": "Các tàu đánh cá quay về cảng trước cảnh báo gió lớn ven biển."
+      },
+      {
+        "w": "downpour",
+        "p": "/ˈdaʊn.pɔːr/",
+        "pos": "noun",
+        "m": "trận mưa rào xối xả",
+        "e": "We took shelter under a café awning during the afternoon downpour.",
+        "ev": "Chúng tôi trú tạm dưới mái hiên một quán cà phê trong trận mưa rào xối xả buổi chiều."
+      },
+      {
+        "w": "frostbite",
+        "p": "/ˈfrɑːst.baɪt/",
+        "pos": "noun",
+        "m": "chứng tê cóng, bỏng lạnh",
+        "e": "Mountaineers wear insulated gloves to protect their fingers from frostbite.",
+        "ev": "Người leo núi đeo găng tay cách nhiệt để bảo vệ ngón tay khỏi bị bỏng lạnh."
+      },
+      {
+        "w": "permafrost",
+        "p": "/ˈpɜːr.mə.frɑːst/",
+        "pos": "noun",
+        "m": "tầng đất đóng băng vĩnh cửu",
+        "e": "Rising Arctic temperatures are accelerating the thawing of permafrost.",
+        "ev": "Nhiệt độ Bắc Cực tăng cao đang đẩy nhanh quá trình tan chảy của tầng đất đóng băng vĩnh cửu."
+      },
+      {
+        "w": "sweltering",
+        "p": "/ˈswel.tər.ɪŋ/",
+        "pos": "adj",
+        "m": "oi bức, nóng như đổ lửa",
+        "e": "Commuters sought shade at bus stops during the sweltering June heat.",
+        "ev": "Người đi làm tìm bóng râm tại các trạm xe buýt giữa cái nóng oi bức của tháng Sáu."
+      },
+      {
+        "w": "frigid",
+        "p": "/ˈfrɪdʒ.ɪd/",
+        "pos": "adj",
+        "m": "lạnh buốt, giá rét cắt da",
+        "e": "Frigid winds swept down from the northern mountains overnight.",
+        "ev": "Những cơn gió lạnh buốt tràn xuống từ vùng núi phía bắc suốt đêm."
+      },
+      {
+        "w": "muggy",
+        "p": "/ˈmʌɡ.i/",
+        "pos": "adj",
+        "m": "oi ả, ẩm ướt ngột ngạt",
+        "e": "The air felt unusually muggy right before the thunderstorm broke.",
+        "ev": "Không khí có cảm giác oi ả ngột ngạt khác thường ngay trước khi cơn giông ập đến."
+      },
+      {
+        "w": "blistering",
+        "p": "/ˈblɪs.tər.ɪŋ/",
+        "pos": "adj",
+        "m": "nóng bỏng rát, gay gắt",
+        "e": "Construction crews adjusted their shifts to avoid the blistering midday sun.",
+        "ev": "Các đội thi công điều chỉnh ca làm việc để tránh cái nắng giữa trưa gay gắt."
+      },
+      {
+        "w": "arid",
+        "p": "/ˈær.ɪd/",
+        "pos": "adj",
+        "m": "khô cằn",
+        "e": "Only drought-resistant plants thrive in such an arid climate.",
+        "ev": "Chỉ những loài cây chịu hạn mới phát triển mạnh trong khí hậu khô cằn như vậy."
+      },
+      {
+        "w": "temperate",
+        "p": "/ˈtem.pər.ət/",
+        "pos": "adj",
+        "m": "ôn hòa, thuộc vùng ôn đới",
+        "e": "Dalat enjoys a mild, temperate climate thanks to its high elevation.",
+        "ev": "Đà Lạt có khí hậu ôn hòa mát mẻ nhờ độ cao lớn."
+      },
+      {
+        "w": "visibility",
+        "p": "/ˌvɪz.əˈbɪl.ə.ti/",
+        "pos": "noun",
+        "m": "tầm nhìn xa",
+        "e": "Dense fog reduced visibility on the expressway to less than fifty meters.",
+        "ev": "Sương mù dày đặc làm giảm tầm nhìn trên đường cao tốc xuống dưới năm mươi mét."
+      },
+      {
+        "w": "cold front",
+        "p": "/ˈkoʊld frʌnt/",
+        "pos": "noun",
+        "m": "frông lạnh, đợt không khí lạnh tràn về",
+        "e": "Forecasters expect a strong cold front to lower temperatures by ten degrees tonight.",
+        "ev": "Các chuyên gia dự báo một đợt không khí lạnh mạnh sẽ làm nhiệt độ giảm 10 độ tối nay."
+      },
+      {
+        "w": "low pressure",
+        "p": "/ˌloʊ ˈpreʃ.ər/",
+        "pos": "noun",
+        "m": "vùng áp thấp",
+        "e": "A deep low pressure system over the East Sea may intensify into a storm.",
+        "ev": "Một vùng áp thấp sâu trên Biển Đông có thể mạnh lên thành bão."
+      },
+      {
+        "w": "flash flood",
+        "p": "/ˈflæʃ flʌd/",
+        "pos": "noun",
+        "m": "lũ quét",
+        "e": "Authorities warned highland villages about the risk of flash floods after heavy rain.",
+        "ev": "Chính quyền cảnh báo các bản làng vùng cao về nguy cơ lũ quét sau mưa lớn."
+      },
+      {
+        "w": "storm surge",
+        "p": "/ˈstɔːrm sɜːrdʒ/",
+        "pos": "noun",
+        "m": "nước biển dâng do bão",
+        "e": "A two-meter storm surge flooded low-lying coastal roads.",
+        "ev": "Đợt nước biển dâng cao hai mét do bão đã làm ngập các tuyến đường ven biển trũng thấp."
+      },
+      {
+        "w": "wind chill",
+        "p": "/ˈwɪnd tʃɪl/",
+        "pos": "noun",
+        "m": "độ lạnh cảm nhận do gió",
+        "e": "Although the thermometer read two degrees, the wind chill made it feel below freezing.",
+        "ev": "Dù nhiệt kế chỉ 2 độ C, độ lạnh do gió khiến cảm giác như dưới mức đóng băng."
+      },
+      {
+        "w": "dew point",
+        "p": "/ˈduː pɔɪnt/",
+        "pos": "noun",
+        "m": "điểm sương (nhiệt độ hơi nước ngưng tụ)",
+        "e": "When the air temperature drops to the dew point, fog or dew begins to form.",
+        "ev": "Khi nhiệt độ không khí giảm xuống điểm sương, sương mù hoặc sương đọng bắt đầu hình thành."
+      },
+      {
+        "w": "meteorology",
+        "p": "/ˌmiː.ti.əˈrɑː.lə.dʒi/",
+        "pos": "noun",
+        "m": "khí tượng học",
+        "e": "Advances in satellite technology have transformed modern meteorology.",
+        "ev": "Những tiến bộ trong công nghệ vệ tinh đã thay đổi hoàn toàn ngành khí tượng học hiện đại."
+      },
+      {
+        "w": "squall",
+        "p": "/skwɔːl/",
+        "pos": "noun",
+        "m": "cơn giông gió mạnh bất chợt",
+        "e": "Sailors lowered the sails quickly as a dark squall raced across the bay.",
+        "ev": "Các thủy thủ nhanh chóng hạ buồm khi một cơn giông đen kịt quét nhanh qua vịnh."
+      },
+      {
+        "w": "thaw",
+        "p": "/θɔː/",
+        "pos": "verb",
+        "m": "tan băng, tan tuyết",
+        "e": "Rivers swell every April when snow in the upper valleys begins to thaw.",
+        "ev": "Các con sông dâng cao vào mỗi tháng Tư khi tuyết ở các thung lũng thượng nguồn bắt đầu tan."
+      }
+    ]
+  },
+  {
+    "name": "Tiếng Anh học thuật (IELTS)",
+    "description": "Từ vựng học thuật nâng cao dùng cho luận văn, đọc hiểu sâu và IELTS.",
+    "category": "Học thuật",
+    "level": "C1",
+    "words": [
+      {
+        "w": "hypothesis",
+        "p": "/haɪˈpɑː.θə.sɪs/",
+        "pos": "noun",
+        "m": "giả thuyết nghiên cứu",
+        "e": "The laboratory results strongly supported the researchers' initial hypothesis.",
+        "ev": "Kết quả phòng thí nghiệm ủng hộ mạnh mẽ giả thuyết ban đầu của các nhà nghiên cứu."
+      },
+      {
+        "w": "empirical",
+        "p": "/ɪmˈpɪr.ɪ.kəl/",
+        "pos": "adj",
+        "m": "thực nghiệm, dựa trên quan sát thực tế",
+        "e": "Policy reforms should be grounded in empirical evidence rather than assumptions.",
+        "ev": "Các cải cách chính sách nên dựa trên bằng chứng thực nghiệm thay vì những giả định."
+      },
+      {
+        "w": "methodology",
+        "p": "/ˌmeθ.əˈdɑː.lə.dʒi/",
+        "pos": "noun",
+        "m": "phương pháp luận, hệ thống phương pháp",
+        "e": "The thesis clearly outlines the qualitative methodology used to interview participants.",
+        "ev": "Luận văn trình bày rõ ràng phương pháp luận định tính được sử dụng để phỏng vấn người tham gia."
+      },
+      {
+        "w": "corroborate",
+        "p": "/kəˈrɑː.bə.reɪt/",
+        "pos": "verb",
+        "m": "củng cố, xác thực (bằng chứng, luận điểm)",
+        "e": "Independent studies later corroborated the findings of the original clinical trial.",
+        "ev": "Các nghiên cứu độc lập sau đó đã xác thực những phát hiện của thử nghiệm lâm sàng ban đầu."
+      },
+      {
+        "w": "substantiate",
+        "p": "/səbˈstæn.ʃi.eɪt/",
+        "pos": "verb",
+        "m": "chứng minh có cơ sở, đưa bằng chứng xác thực",
+        "e": "Writers must substantiate every major claim with credible academic sources.",
+        "ev": "Người viết phải chứng minh mọi luận điểm chính bằng các nguồn học thuật đáng tin cậy."
+      },
+      {
+        "w": "discrepancy",
+        "p": "/dɪˈskrep.ən.si/",
+        "pos": "noun",
+        "m": "sự khác biệt, sự sai lệch không nhất quán",
+        "e": "Auditors noticed a sharp discrepancy between the reported figures and actual output.",
+        "ev": "Kiểm toán viên nhận thấy sự sai lệch rõ rệt giữa số liệu báo cáo và sản lượng thực tế."
+      },
+      {
+        "w": "paradigm",
+        "p": "/ˈpær.ə.daɪm/",
+        "pos": "noun",
+        "m": "hệ mẫu, mô hình tư duy chủ đạo",
+        "e": "Artificial intelligence is creating a new paradigm in medical diagnostics.",
+        "ev": "Trí tuệ nhân tạo đang tạo ra một mô hình mới trong chẩn đoán y khoa."
+      },
+      {
+        "w": "synthesize",
+        "p": "/ˈsɪn.θə.saɪz/",
+        "pos": "verb",
+        "m": "tổng hợp (thông tin, ý tưởng thành một thể thống nhất)",
+        "e": "A strong literature review synthesizes perspectives from multiple disciplines.",
+        "ev": "Một phần tổng quan tài liệu tốt sẽ tổng hợp quan điểm từ nhiều lĩnh vực khác nhau."
+      },
+      {
+        "w": "extrapolate",
+        "p": "/ɪkˈstræp.ə.leɪt/",
+        "pos": "verb",
+        "m": "ngoại suy, suy rộng từ dữ liệu hiện có",
+        "e": "Economists cautioned against extrapolating long-term trends from a single quarter.",
+        "ev": "Các nhà kinh tế cảnh báo không nên suy rộng xu hướng dài hạn chỉ từ một quý duy nhất."
+      },
+      {
+        "w": "mitigate",
+        "p": "/ˈmɪt.ə.ɡeɪt/",
+        "pos": "verb",
+        "m": "giảm nhẹ, giảm thiểu (tác hại, rủi ro)",
+        "e": "Urban green spaces help mitigate the effects of rising city temperatures.",
+        "ev": "Không gian xanh đô thị giúp giảm thiểu tác động của nhiệt độ thành phố ngày càng tăng."
+      },
+      {
+        "w": "exacerbate",
+        "p": "/ɪɡˈzæs.ər.beɪt/",
+        "pos": "verb",
+        "m": "làm trầm trọng thêm",
+        "e": "Unregulated urban sprawl can exacerbate traffic congestion and air pollution.",
+        "ev": "Sự mở rộng đô thị thiếu kiểm soát có thể làm trầm trọng thêm tình trạng ùn tắc giao thông và ô nhiễm không khí."
+      },
+      {
+        "w": "ubiquitous",
+        "p": "/juːˈbɪk.wə.təs/",
+        "pos": "adj",
+        "m": "phổ biến khắp nơi, hiện diện ở mọi nơi",
+        "e": "Contactless payment systems have become ubiquitous across major Asian cities.",
+        "ev": "Hệ thống thanh toán không tiếp xúc đã trở nên phổ biến khắp nơi tại các thành phố lớn ở châu Á."
+      },
+      {
+        "w": "unprecedented",
+        "p": "/ʌnˈpres.ə.den.tɪd/",
+        "pos": "adj",
+        "m": "chưa từng có tiền lệ",
+        "e": "The study documented an unprecedented rate of glacier retreat over the past decade.",
+        "ev": "Nghiên cứu ghi nhận tốc độ tan lùi chưa từng có tiền lệ của các sông băng trong thập kỷ qua."
+      },
+      {
+        "w": "inherent",
+        "p": "/ɪnˈhɪr.ənt/",
+        "pos": "adj",
+        "m": "vốn có, cố hữu, nội tại",
+        "e": "Every statistical model carries inherent limitations that must be acknowledged.",
+        "ev": "Mọi mô hình thống kê đều mang những hạn chế cố hữu cần được thừa nhận."
+      },
+      {
+        "w": "prevalent",
+        "p": "/ˈprev.əl.ənt/",
+        "pos": "adj",
+        "m": "thịnh hành, phổ biến rộng rãi",
+        "e": "Sleep disorders are increasingly prevalent among high-school students.",
+        "ev": "Rối loạn giấc ngủ ngày càng phổ biến trong giới học sinh trung học."
+      },
+      {
+        "w": "correlation",
+        "p": "/ˌkɔːr.əˈleɪ.ʃən/",
+        "pos": "noun",
+        "m": "mối tương quan",
+        "e": "The survey revealed a positive correlation between reading habits and vocabulary size.",
+        "ev": "Cuộc khảo sát cho thấy mối tương quan thuận giữa thói quen đọc sách và vốn từ vựng."
+      },
+      {
+        "w": "causation",
+        "p": "/kɔːˈzeɪ.ʃən/",
+        "pos": "noun",
+        "m": "quan hệ nhân quả",
+        "e": "Students of statistics quickly learn that correlation does not imply causation.",
+        "ev": "Sinh viên ngành thống kê sớm học được rằng tương quan không đồng nghĩa với quan hệ nhân quả."
+      },
+      {
+        "w": "anomaly",
+        "p": "/əˈnɑː.mə.li/",
+        "pos": "noun",
+        "m": "sự bất thường, điểm dị biệt",
+        "e": "Scientists investigated the temperature anomaly recorded in the Pacific Ocean.",
+        "ev": "Các nhà khoa học đã điều tra sự bất thường về nhiệt độ được ghi nhận ở Thái Bình Dương."
+      },
+      {
+        "w": "conjecture",
+        "p": "/kənˈdʒek.tʃər/",
+        "pos": "noun",
+        "m": "sự phỏng đoán (chưa có đủ bằng chứng)",
+        "e": "Without archaeological artifacts, theories about the ancient script remain mere conjecture.",
+        "ev": "Nếu không có hiện vật khảo cổ, các giả thuyết về chữ viết cổ đại vẫn chỉ là sự phỏng đoán."
+      },
+      {
+        "w": "nuanced",
+        "p": "/ˈnuː.ɑːnst/",
+        "pos": "adj",
+        "m": "tinh tế, có nhiều sắc thái sâu sắc",
+        "e": "The essay presents a nuanced argument that weighs both economic and social factors.",
+        "ev": "Bài luận đưa ra một lập luận sâu sắc, tinh tế, cân nhắc cả yếu tố kinh tế lẫn xã hội."
+      },
+      {
+        "w": "rigorous",
+        "p": "/ˈrɪɡ.ər.əs/",
+        "pos": "adj",
+        "m": "nghiêm ngặt, chặt chẽ, khắt khe",
+        "e": "Every vaccine must undergo rigorous clinical testing prior to approval.",
+        "ev": "Mỗi loại vắc-xin đều phải trải qua quá trình thử nghiệm lâm sàng nghiêm ngặt trước khi được phê duyệt."
+      },
+      {
+        "w": "plausible",
+        "p": "/ˈplɔː.zə.bəl/",
+        "pos": "adj",
+        "m": "hợp lý, có vẻ đáng tin",
+        "e": "Climate shifts offer the most plausible explanation for the city's sudden abandonment.",
+        "ev": "Biến đổi khí hậu đưa ra lời giải thích hợp lý nhất cho việc thành phố bị bỏ hoang đột ngột."
+      },
+      {
+        "w": "refute",
+        "p": "/rɪˈfjuːt/",
+        "pos": "verb",
+        "m": "bác bỏ (luận điểm, lý thuyết bằng lý lẽ)",
+        "e": "New genetic data refuted earlier assumptions about human migration routes.",
+        "ev": "Dữ liệu di truyền mới đã bác bỏ những giả định trước đây về các tuyến đường di cư của loài người."
+      },
+      {
+        "w": "articulate",
+        "p": "/ɑːrˈtɪk.jə.leɪt/",
+        "pos": "verb",
+        "m": "diễn đạt rõ ràng, trình bày mạch lạc",
+        "e": "Strong candidates can articulate complex ideas concisely under exam pressure.",
+        "ev": "Những thí sinh giỏi có thể diễn đạt các ý tưởng phức tạp một cách súc tích dưới áp lực thi cử."
+      },
+      {
+        "w": "scrutinize",
+        "p": "/ˈskruː.tə.naɪz/",
+        "pos": "verb",
+        "m": "xem xét kỹ lưỡng, soi xét tỉ mỉ",
+        "e": "Peer reviewers scrutinize the dataset to detect any methodological flaws.",
+        "ev": "Các nhà phản biện xem xét kỹ lưỡng bộ dữ liệu để phát hiện mọi sai sót về phương pháp."
+      },
+      {
+        "w": "underpinning",
+        "p": "/ˌʌn.dərˈpɪn.ɪŋ/",
+        "pos": "noun",
+        "m": "nền tảng, cơ sở lý thuyết nâng đỡ",
+        "e": "The chapter examines the philosophical underpinnings of modern copyright law.",
+        "ev": "Chương sách phân tích những nền tảng triết học của luật bản quyền hiện đại."
+      },
+      {
+        "w": "ramification",
+        "p": "/ˌræm.ə.fəˈkeɪ.ʃən/",
+        "pos": "noun",
+        "m": "hệ lụy, hậu quả sâu rộng",
+        "e": "Lawmakers must consider the ethical ramifications of widespread biometric surveillance.",
+        "ev": "Các nhà lập pháp phải cân nhắc những hệ lụy đạo đức của việc giám sát sinh trắc học rộng rãi."
+      },
+      {
+        "w": "trajectory",
+        "p": "/trəˈdʒek.tər.i/",
+        "pos": "noun",
+        "m": "quỹ đạo, chiều hướng phát triển",
+        "e": "Public investment in education can alter a country's economic trajectory.",
+        "ev": "Đầu tư công vào giáo dục có thể làm thay đổi quỹ đạo phát triển kinh tế của một quốc gia."
+      },
+      {
+        "w": "viable",
+        "p": "/ˈvaɪ.ə.bəl/",
+        "pos": "adj",
+        "m": "khả thi, có thể thực hiện và duy trì lâu dài",
+        "e": "Offshore wind farms have emerged as a commercially viable energy source.",
+        "ev": "Các trang trại điện gió ngoài khơi đã nổi lên như một nguồn năng lượng khả thi về mặt thương mại."
+      },
+      {
+        "w": "catalyst",
+        "p": "/ˈkæt.əl.ɪst/",
+        "pos": "noun",
+        "m": "chất xúc tác, động lực thúc đẩy thay đổi",
+        "e": "Remote work acted as a catalyst for the digital transformation of small enterprises.",
+        "ev": "Làm việc từ xa đã đóng vai trò chất xúc tác cho quá trình chuyển đổi số của các doanh nghiệp nhỏ."
+      }
+    ]
+  },
+  {
+    "name": "Kinh doanh & Lãnh đạo",
+    "description": "Từ vựng chiến lược, quản trị, đàm phán và ra quyết định cấp cao.",
+    "category": "Kinh doanh",
+    "level": "C1",
+    "words": [
+      {
+        "w": "stakeholder",
+        "p": "/ˈsteɪkˌhoʊl.dər/",
+        "pos": "noun",
+        "m": "bên liên quan (nhà đầu tư, nhân viên, khách hàng...)",
+        "e": "Executives briefed all key stakeholders before announcing the expansion plan.",
+        "ev": "Ban điều hành đã thông báo cho tất cả các bên liên quan chủ chốt trước khi công bố kế hoạch mở rộng."
+      },
+      {
+        "w": "acquisition",
+        "p": "/ˌæk.wəˈzɪʃ.ən/",
+        "pos": "noun",
+        "m": "thương vụ mua lại, thâu tóm doanh nghiệp",
+        "e": "The acquisition of the logistics startup strengthened their regional supply chain.",
+        "ev": "Thương vụ mua lại công ty khởi nghiệp logistics đã củng cố chuỗi cung ứng khu vực của họ."
+      },
+      {
+        "w": "synergy",
+        "p": "/ˈsɪn.ər.dʒi/",
+        "pos": "noun",
+        "m": "sức mạnh cộng hưởng, hiệu quả hợp lực",
+        "e": "The merger was designed to create synergy between hardware engineering and cloud services.",
+        "ev": "Vụ sáp nhập được thiết kế nhằm tạo ra sức mạnh cộng hưởng giữa kỹ thuật phần cứng và dịch vụ đám mây."
+      },
+      {
+        "w": "leverage",
+        "p": "/ˈlev.ər.ɪdʒ/",
+        "pos": "verb",
+        "m": "tận dụng tối đa (lợi thế, nguồn lực)",
+        "e": "The brand leveraged its loyal community to enter three new international markets.",
+        "ev": "Thương hiệu đã tận dụng tối đa cộng đồng khách hàng trung thành để thâm nhập ba thị trường quốc tế mới."
+      },
+      {
+        "w": "delegate",
+        "p": "/ˈdel.ə.ɡeɪt/",
+        "pos": "verb",
+        "m": "ủy quyền, giao phó nhiệm vụ",
+        "e": "Effective directors know how to delegate operational tasks without micromanaging.",
+        "ev": "Những giám đốc hiệu quả biết cách ủy quyền các công việc vận hành mà không quản lý vi mô."
+      },
+      {
+        "w": "accountability",
+        "p": "/əˌkaʊn.təˈbɪl.ə.ti/",
+        "pos": "noun",
+        "m": "trách nhiệm giải trình, tinh thần chịu trách nhiệm",
+        "e": "Clear performance metrics foster transparency and accountability across departments.",
+        "ev": "Các chỉ số đánh giá hiệu suất rõ ràng thúc đẩy tính minh bạch và trách nhiệm giải trình giữa các phòng ban."
+      },
+      {
+        "w": "governance",
+        "p": "/ˈɡʌv.ər.nəns/",
+        "pos": "noun",
+        "m": "quản trị (doanh nghiệp, tổ chức)",
+        "e": "Strong corporate governance builds long-term confidence among institutional investors.",
+        "ev": "Quản trị doanh nghiệp vững mạnh tạo dựng niềm tin dài hạn cho các nhà đầu tư tổ chức."
+      },
+      {
+        "w": "scalability",
+        "p": "/ˌskeɪ.ləˈbɪl.ə.ti/",
+        "pos": "noun",
+        "m": "khả năng mở rộng quy mô",
+        "e": "Venture capitalists closely evaluate the scalability of a software business model.",
+        "ev": "Các nhà đầu tư mạo hiểm đánh giá rất kỹ khả năng mở rộng quy mô của một mô hình kinh doanh phần mềm."
+      },
+      {
+        "w": "benchmark",
+        "p": "/ˈbentʃ.mɑːrk/",
+        "pos": "noun",
+        "m": "chuẩn mực đối chiếu, tiêu chuẩn tham chiếu",
+        "e": "Their customer retention rate has become the industry benchmark.",
+        "ev": "Tỷ lệ giữ chân khách hàng của họ đã trở thành chuẩn mực của toàn ngành."
+      },
+      {
+        "w": "divest",
+        "p": "/daɪˈvest/",
+        "pos": "verb",
+        "m": "thoái vốn, bán bớt mảng kinh doanh",
+        "e": "The group chose to divest its non-core retail assets to focus on renewable energy.",
+        "ev": "Tập đoàn đã chọn thoái vốn khỏi các tài sản bán lẻ ngoài cốt lõi để tập trung vào năng lượng tái tạo."
+      },
+      {
+        "w": "restructure",
+        "p": "/ˌriːˈstrʌk.tʃər/",
+        "pos": "verb",
+        "m": "tái cơ cấu, cơ cấu lại",
+        "e": "Management had to restructure the regional divisions after the market downturn.",
+        "ev": "Ban lãnh đạo phải tái cơ cấu các bộ phận khu vực sau đợt suy thoái thị trường."
+      },
+      {
+        "w": "streamline",
+        "p": "/ˈstriːm.laɪn/",
+        "pos": "verb",
+        "m": "tinh giản, tối ưu hóa quy trình",
+        "e": "Automating invoice approvals helped streamline our procurement workflow.",
+        "ev": "Tự động hóa khâu duyệt hóa đơn đã giúp tinh giản quy trình thu mua của chúng tôi."
+      },
+      {
+        "w": "acumen",
+        "p": "/ˈæk.jə.mən/",
+        "pos": "noun",
+        "m": "sự nhạy bén, óc phán đoán sắc sảo",
+        "e": "Her sharp financial acumen guided the company safely through volatile markets.",
+        "ev": "Sự nhạy bén tài chính sắc sảo của bà đã dẫn dắt công ty vượt qua thị trường biến động một cách an toàn."
+      },
+      {
+        "w": "consensus",
+        "p": "/kənˈsen.səs/",
+        "pos": "noun",
+        "m": "sự đồng thuận",
+        "e": "After hours of debate, the board finally reached a consensus on the pricing strategy.",
+        "ev": "Sau nhiều giờ tranh luận, hội đồng quản trị cuối cùng đã đạt được sự đồng thuận về chiến lược giá."
+      },
+      {
+        "w": "spearhead",
+        "p": "/ˈspɪr.hed/",
+        "pos": "verb",
+        "m": "dẫn đầu, tiên phong dẫn dắt (dự án, chiến dịch)",
+        "e": "She was appointed to spearhead the firm's sustainability initiative in Southeast Asia.",
+        "ev": "Cô ấy được bổ nhiệm để dẫn dắt sáng kiến phát triển bền vững của công ty tại Đông Nam Á."
+      },
+      {
+        "w": "pivot",
+        "p": "/ˈpɪv.ət/",
+        "pos": "verb",
+        "m": "chuyển hướng chiến lược",
+        "e": "When consumer habits shifted, the startup quickly pivoted to a subscription model.",
+        "ev": "Khi thói quen người tiêu dùng thay đổi, công ty khởi nghiệp nhanh chóng chuyển hướng sang mô hình thuê bao."
+      },
+      {
+        "w": "fiduciary",
+        "p": "/fɪˈduː.ʃer.i/",
+        "pos": "adj",
+        "m": "thuộc trách nhiệm ủy thác, tín thác",
+        "e": "Board members have a fiduciary duty to act in the best interest of shareholders.",
+        "ev": "Các thành viên hội đồng quản trị có nghĩa vụ ủy thác phải hành động vì lợi ích cao nhất của cổ đông."
+      },
+      {
+        "w": "solvency",
+        "p": "/ˈsɑːl.vən.si/",
+        "pos": "noun",
+        "m": "khả năng thanh toán (nợ dài hạn)",
+        "e": "Regulators routinely audit banks to ensure their long-term solvency.",
+        "ev": "Cơ quan quản lý thường xuyên kiểm toán các ngân hàng để đảm bảo khả năng thanh toán dài hạn của họ."
+      },
+      {
+        "w": "conglomerate",
+        "p": "/kənˈɡlɑː.mə.rət/",
+        "pos": "noun",
+        "m": "tập đoàn đa ngành",
+        "e": "The conglomerate operates across telecommunications, real estate, and healthcare.",
+        "ev": "Tập đoàn đa ngành này hoạt động trên các lĩnh vực viễn thông, bất động sản và chăm sóc sức khỏe."
+      },
+      {
+        "w": "monopoly",
+        "p": "/məˈnɑː.pəl.i/",
+        "pos": "noun",
+        "m": "sự độc quyền",
+        "e": "Antitrust laws prevent any single corporation from establishing a market monopoly.",
+        "ev": "Luật chống độc quyền ngăn chặn bất kỳ tập đoàn đơn lẻ nào thiết lập thế độc quyền trên thị trường."
+      },
+      {
+        "w": "arbitration",
+        "p": "/ˌɑːr.bəˈtreɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự phân xử bằng trọng tài (thương mại)",
+        "e": "Both parties agreed to settle the contract dispute through international arbitration.",
+        "ev": "Cả hai bên đều đồng ý giải quyết tranh chấp hợp đồng thông qua trọng tài quốc tế."
+      },
+      {
+        "w": "concession",
+        "p": "/kənˈseʃ.ən/",
+        "pos": "noun",
+        "m": "sự nhượng bộ (trong đàm phán)",
+        "e": "We offered a slight concession on delivery timelines in exchange for better payment terms.",
+        "ev": "Chúng tôi đã nhượng bộ đôi chút về tiến độ giao hàng để đổi lấy điều khoản thanh toán tốt hơn."
+      },
+      {
+        "w": "contingency",
+        "p": "/kənˈtɪn.dʒən.si/",
+        "pos": "noun",
+        "m": "phương án dự phòng, tình huống bất ngờ",
+        "e": "Every global supply chain needs a robust contingency plan for port disruptions.",
+        "ev": "Mọi chuỗi cung ứng toàn cầu đều cần một kế hoạch dự phòng vững chắc cho các sự cố gián đoạn cảng biển."
+      },
+      {
+        "w": "mandate",
+        "p": "/ˈmæn.deɪt/",
+        "pos": "noun",
+        "m": "thẩm quyền được giao, nhiệm vụ trọng tâm",
+        "e": "The incoming CEO received a clear mandate to restore profitability within two years.",
+        "ev": "Tân giám đốc điều hành nhận được nhiệm vụ rõ ràng là khôi phục lợi nhuận trong vòng hai năm."
+      },
+      {
+        "w": "oversight",
+        "p": "/ˈoʊ.vər.saɪt/",
+        "pos": "noun",
+        "m": "sự giám sát, quản lý kiểm tra",
+        "e": "Independent audit committees provide critical financial oversight.",
+        "ev": "Các ủy ban kiểm toán độc lập thực hiện vai trò giám sát tài chính hết sức quan trọng."
+      },
+      {
+        "w": "alignment",
+        "p": "/əˈlaɪn.mənt/",
+        "pos": "noun",
+        "m": "sự thống nhất mục tiêu, đồng bộ chiến lược",
+        "e": "Quarterly town halls keep engineering and marketing teams in strategic alignment.",
+        "ev": "Các buổi họp toàn thể hằng quý giúp đội ngũ kỹ thuật và tiếp thị luôn đồng bộ về chiến lược."
+      },
+      {
+        "w": "turnaround",
+        "p": "/ˈtɜːrn.ə.raʊnd/",
+        "pos": "noun",
+        "m": "cuộc lội ngược dòng, sự vực dậy doanh nghiệp",
+        "e": "She was praised for leading a remarkable turnaround at the struggling manufacturer.",
+        "ev": "Bà được ca ngợi vì đã dẫn dắt cuộc vực dậy ngoạn mục tại nhà sản xuất đang gặp khó khăn đó."
+      },
+      {
+        "w": "valuation",
+        "p": "/ˌvæl.juˈeɪ.ʃən/",
+        "pos": "noun",
+        "m": "định giá (doanh nghiệp, tài sản)",
+        "e": "Following the latest funding round, the fintech company reached a billion-dollar valuation.",
+        "ev": "Sau vòng gọi vốn mới nhất, công ty công nghệ tài chính này đã đạt mức định giá một tỷ đô la."
+      },
+      {
+        "w": "bottleneck",
+        "p": "/ˈbɑːt.əl.nek/",
+        "pos": "noun",
+        "m": "nút thắt cổ chai, điểm nghẽn quy trình",
+        "e": "Manual quality checks were identified as the main bottleneck delaying shipments.",
+        "ev": "Việc kiểm tra chất lượng thủ công được xác định là điểm nghẽn chính làm chậm trễ các lô hàng."
+      },
+      {
+        "w": "succession",
+        "p": "/səkˈseʃ.ən/",
+        "pos": "noun",
+        "m": "sự kế nhiệm, kế hoạch chuyển giao lãnh đạo",
+        "e": "Thoughtful succession planning ensures smooth leadership transitions when founders retire.",
+        "ev": "Lập kế hoạch kế nhiệm chu đáo giúp quá trình chuyển giao lãnh đạo diễn ra suôn sẻ khi các nhà sáng lập nghỉ hưu."
+      }
+    ]
+  }
+]

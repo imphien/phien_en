@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ session.topic_name }} — Luyện nói{% endblock %}
+
+{% block content %}
+<div class="flex flex-col h-[calc(100vh-7.5rem)] md:h-[calc(100vh-5rem)]">
+    <!-- Top Header -->
+    <header class="mb-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+            <a href="/speaking" class="ff-pill-secondary px-3.5 py-2 text-xs shrink-0">
+                &larr; Luyện nói
+            </a>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    {% if !session.level.is_empty() %}
+                    <span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold {{ session.level_badge_class() }}">
+                        {{ session.level }}
+                    </span>
+                    {% endif %}
+                    {% if !session.topic_en.is_empty() %}
+                    <span class="text-xs font-semibold ff-muted">{{ session.topic_en }}</span>
+                    {% endif %}
+                </div>
+                <h1 class="text-lg sm:text-xl font-extrabold ff-heading truncate">{{ session.topic_name }}</h1>
+            </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 rounded-full bg-white border px-3.5 py-1.5 text-xs font-semibold ff-body cursor-pointer select-none" style="border-color: var(--ff-border);">
+            <input id="speaking-auto-tts" type="checkbox" checked class="accent-[#0a3d3b] rounded" />
+            <span>Tự đọc câu giáo viên</span>
+        </label>
+    </header>
+
+    <!-- Scrollable Chat Thread -->
+    <section id="speaking-chat-thread"
+             class="flex-1 overflow-y-auto space-y-5 pr-1 pb-4">
+    </section>
+
+    <!-- Error Toast -->
+    <div id="speaking-error-box" class="hidden mb-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700 shrink-0"></div>
+
+    <!-- Bottom Voice-First + Typing Input Dock -->
+    <footer class="ff-surface p-3.5 sm:p-4 shrink-0 shadow-[0_-6px_24px_-16px_rgba(10,61,59,0.12)]">
+        <div class="flex items-center gap-3">
+            <!-- Record Button -->
+            <button type="button"
+                    id="speaking-mic-btn"
+                    onclick="SpeakingApp.toggleRecord()"
+                    title="Nhấn để nói (Space)"
+                    class="h-12 w-12 rounded-full bg-[#ea580c] hover:bg-[#c2410c] text-white flex items-center justify-center shadow-sm transition cursor-pointer shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                </svg>
+            </button>
+
+            <!-- Text Input -->
+            <div class="flex-1 min-w-0">
+                <div id="speaking-mic-status" class="hidden text-xs font-bold text-rose-600 mb-1"></div>
+                <input id="speaking-text-input"
+                       type="text"
+                       autocomplete="off"
+                       placeholder="Bấm micro để nói hoặc gõ câu tiếng Anh của bạn..."
+                       onkeydown="if(event.key === 'Enter'){ event.preventDefault(); SpeakingApp.sendText(); }"
+                       class="ff-input w-full px-4 py-2.5 text-sm font-medium rounded-full" />
+            </div>
+
+            <!-- Send Pill -->
+            <button type="button"
+                    id="speaking-send-btn"
+                    onclick="SpeakingApp.sendText()"
+                    class="ff-pill-primary px-5 py-2.5 text-sm shrink-0">
+                Gửi
+            </button>
+        </div>
+    </footer>
+</div>
+
+<script id="speaking-boot-data" type="application/json">
+{
+    "sessionId": "{{ session.id }}",
+    "messages": {{ messages_json|safe }}
+}
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/speaking.js"></script>
+{% endblock %}

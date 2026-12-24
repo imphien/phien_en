@@ -88,7 +88,7 @@ pub async fn reset_cache(State(state): State<AppState>) -> impl IntoResponse {
     HtmlTemplate(CachePanelTemplate {
         active_nav: "cache",
         stats,
-        flash_message: "Đã khôi phục RAM Cache về 3 bộ từ vựng mẫu ban đầu.".to_string(),
+        flash_message: "Đã khôi phục thư viện từ vựng mẫu ban đầu.".to_string(),
         flash_is_error: false,
     })
 }

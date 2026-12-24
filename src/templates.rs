@@ -2,8 +2,12 @@ use askama::Template;
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 
-use crate::domain::models::{CacheStats, Card, DashboardStats, DeckSummary};
+use crate::domain::models::{
+    CacheStats, Card, DashboardStats, Deck, DeckSummary, ReviewOverviewStats, ReviewWordItem,
+};
 use crate::domain::srs::IntervalPreview;
+use crate::listening::ListeningLesson;
+use crate::speaking::{SpeakingSession, SpeakingTopic};
 
 pub struct HtmlTemplate<T>(pub T);
 
@@ -21,10 +25,19 @@ impl<T: Template> IntoResponse for HtmlTemplate<T> {
 }
 
 #[derive(Debug, Clone)]
+pub struct MaskedExample {
+    pub before: String,
+    pub mask: String,
+    pub after: String,
+}
+
+#[derive(Debug, Clone)]
 pub struct StudyCardView {
     pub card: Card,
     pub deck_name: String,
     pub preview: IntervalPreview,
+    pub masked_example: MaskedExample,
+    pub initial_mask: String,
 }
 
 #[derive(Template)]
@@ -32,13 +45,33 @@ pub struct StudyCardView {
 pub struct DashboardTemplate {
     pub active_nav: &'static str,
     pub stats: DashboardStats,
-    pub decks: Vec<DeckSummary>,
+    pub review_stats: ReviewOverviewStats,
+    pub my_decks: Vec<DeckSummary>,
+    pub library_decks: Vec<DeckSummary>,
+    pub categories: Vec<String>,
+    pub filter_q: String,
+    pub filter_category: String,
+    pub filter_level: String,
 }
 
 #[derive(Template)]
-#[template(path = "partials/deck_card.html")]
-pub struct DeckCardPartial {
+#[template(path = "partials/my_decks_section.html")]
+pub struct MyDecksSectionPartial {
+    pub my_decks: Vec<DeckSummary>,
+}
+
+#[derive(Template)]
+#[template(path = "partials/library_deck_grid.html")]
+pub struct LibraryDeckGridPartial {
+    pub library_decks: Vec<DeckSummary>,
+}
+
+#[derive(Template)]
+#[template(path = "partials/toggle_save_response.html")]
+pub struct ToggleSaveResponsePartial {
     pub summary: DeckSummary,
+    pub my_decks: Vec<DeckSummary>,
+    pub from_my: bool,
 }
 
 #[derive(Template)]
@@ -78,9 +111,12 @@ pub struct StudyPageTemplate {
     pub cram: bool,
     pub reviewed_count: usize,
     pub remaining_count: usize,
+    pub total_in_session: usize,
     pub total_cards_in_scope: usize,
+    pub completed_runs: u32,
     pub seen_ids: String,
     pub current_card: Option<StudyCardView>,
+    pub my_custom_decks: Vec<Deck>,
     pub last_feedback: String,
 }
 
@@ -91,8 +127,10 @@ pub struct StudyCardPartial {
     pub cram: bool,
     pub reviewed_count: usize,
     pub remaining_count: usize,
+    pub total_in_session: usize,
     pub seen_ids: String,
     pub card: StudyCardView,
+    pub my_custom_decks: Vec<Deck>,
     pub last_feedback: String,
 }
 
@@ -104,7 +142,31 @@ pub struct StudyDonePartial {
     pub cram: bool,
     pub reviewed_count: usize,
     pub total_cards_in_scope: usize,
+    pub completed_runs: u32,
     pub last_feedback: String,
+}
+
+#[derive(Template)]
+#[template(path = "partials/add_to_my_deck_result.html")]
+pub struct AddToMyDeckResultPartial {
+    pub message: String,
+    pub added: bool,
+}
+
+#[derive(Template)]
+#[template(path = "review.html")]
+pub struct ReviewHubTemplate {
+    pub active_nav: &'static str,
+    pub stats: ReviewOverviewStats,
+    pub words: Vec<ReviewWordItem>,
+    pub active_filter: String,
+}
+
+#[derive(Template)]
+#[template(path = "partials/review_word_list.html")]
+pub struct ReviewWordListPartial {
+    pub words: Vec<ReviewWordItem>,
+    pub active_filter: String,
 }
 
 #[derive(Template)]
@@ -114,4 +176,44 @@ pub struct CachePanelTemplate {
     pub stats: CacheStats,
     pub flash_message: String,
     pub flash_is_error: bool,
+}
+
+#[derive(Template)]
+#[template(path = "listening_hub.html")]
+pub struct ListeningHubTemplate {
+    pub active_nav: &'static str,
+    pub lessons: Vec<ListeningLesson>,
+    pub filter_q: String,
+    pub filter_level: String,
+    pub error_message: String,
+    pub prefill_url: String,
+    pub prefill_title: String,
+    pub show_manual_box: bool,
+}
+
+#[derive(Template)]
+#[template(path = "listening_lesson.html")]
+pub struct ListeningLessonTemplate {
+    pub active_nav: &'static str,
+    pub lesson: ListeningLesson,
+    pub initial_mode: String,
+    pub segments_json: String,
+    pub completed_json: String,
+    pub ai_configured: bool,
+}
+
+#[derive(Template)]
+#[template(path = "speaking_hub.html")]
+pub struct SpeakingHubTemplate {
+    pub active_nav: &'static str,
+    pub topics: Vec<SpeakingTopic>,
+    pub sessions: Vec<SpeakingSession>,
+}
+
+#[derive(Template)]
+#[template(path = "speaking_room.html")]
+pub struct SpeakingRoomTemplate {
+    pub active_nav: &'static str,
+    pub session: SpeakingSession,
+    pub messages_json: String,
 }

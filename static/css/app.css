@@ -1,33 +1,343 @@
-.kbd-chip {
+:root {
+    --ff-bg: #faf9f6;
+    --ff-surface: #ffffff;
+    --ff-teal-dark: #0a3d3b;
+    --ff-teal-dark-hover: #0f4f4c;
+    --ff-mint: #1eb8a6;
+    --ff-mint-soft: #eaf6f4;
+    --ff-mint-border: #cdeae5;
+    --ff-border: #e5ebe9;
+    --ff-text: #0a3d3b;
+    --ff-text-body: #4b5a59;
+    --ff-text-muted: #7d8c8b;
+}
+
+html,
+body {
+    background-color: var(--ff-bg);
+    color: var(--ff-text);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ff-heading {
+    color: var(--ff-teal-dark);
+    letter-spacing: -0.03em;
+}
+
+.ff-body {
+    color: var(--ff-text-body);
+}
+
+.ff-muted {
+    color: var(--ff-text-muted);
+}
+
+/* Sidebar */
+.ff-sidebar {
+    background-color: var(--ff-surface);
+    border-color: var(--ff-border);
+}
+
+.ff-nav-item {
+    position: relative;
+    color: var(--ff-text-body);
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ff-nav-item:hover {
+    background-color: var(--ff-bg);
+    color: var(--ff-teal-dark);
+}
+
+.ff-nav-active {
+    background-color: var(--ff-mint-soft);
+    color: var(--ff-teal-dark);
+    font-weight: 700;
+}
+
+.ff-nav-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3.5px;
+    height: 22px;
+    border-radius: 999px;
+    background-color: var(--ff-mint);
+}
+
+/* Cards & Surfaces */
+.ff-surface {
+    background-color: var(--ff-surface);
+    border: 1px solid var(--ff-border);
+    border-radius: 1.5rem;
+}
+
+.ff-card {
+    background-color: var(--ff-surface);
+    border: 1.5px solid var(--ff-border);
+    border-radius: 1.5rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.ff-card:hover {
+    border-color: var(--ff-mint);
+    box-shadow: 0 12px 28px -12px rgba(10, 61, 59, 0.12);
+    transform: translateY(-1px);
+}
+
+.ff-mint-panel {
+    background-color: var(--ff-mint-soft);
+    border: 1px solid var(--ff-mint-border);
+    border-radius: 1.25rem;
+}
+
+.ff-banner {
+    background: linear-gradient(125deg, #073332 0%, #0a3d3b 62%, #0e4a47 100%);
+    border-radius: 1.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Pill Buttons (ForumFlash signature) */
+.ff-pill-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.375rem;
-    border: 1px solid #cbd5e1;
-    background-color: #ffffff;
-    padding: 0.1rem 0.4rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.7rem;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    background-color: var(--ff-teal-dark);
+    color: #ffffff;
     font-weight: 600;
-    color: #475569;
-    box-shadow: 0 1px 0 #cbd5e1;
+    transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
 }
 
+.ff-pill-primary:hover {
+    background-color: var(--ff-teal-dark-hover);
+    box-shadow: 0 6px 16px -6px rgba(10, 61, 59, 0.35);
+}
+
+.ff-pill-primary:active {
+    transform: scale(0.98);
+}
+
+.ff-pill-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    background-color: var(--ff-surface);
+    border: 1px solid var(--ff-border);
+    color: var(--ff-teal-dark);
+    font-weight: 600;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.ff-pill-secondary:hover {
+    border-color: var(--ff-mint);
+    background-color: var(--ff-mint-soft);
+}
+
+.ff-pill-muted {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    background-color: #f1f4f3;
+    border: 1px solid transparent;
+    color: var(--ff-text-body);
+    font-weight: 600;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ff-pill-muted:hover {
+    background-color: #e6ecea;
+    color: var(--ff-teal-dark);
+}
+
+.ff-level-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    border: 1px solid var(--ff-border);
+    background-color: var(--ff-surface);
+    color: var(--ff-text-body);
+    transition: all 140ms ease;
+    cursor: pointer;
+}
+
+.ff-level-pill:hover {
+    border-color: var(--ff-mint);
+    color: var(--ff-teal-dark);
+}
+
+.ff-level-pill-active {
+    background-color: var(--ff-teal-dark);
+    border-color: var(--ff-teal-dark);
+    color: #ffffff;
+}
+
+.ff-level-pill-active:hover {
+    background-color: var(--ff-teal-dark-hover);
+    border-color: var(--ff-teal-dark-hover);
+    color: #ffffff;
+}
+
+/* Inputs */
+.ff-input {
+    background-color: var(--ff-surface);
+    border: 1.5px solid var(--ff-border);
+    color: var(--ff-teal-dark);
+    border-radius: 0.875rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ff-input::placeholder {
+    color: #9aa7a5;
+}
+
+.ff-input:focus {
+    outline: none;
+    border-color: var(--ff-mint);
+    box-shadow: 0 0 0 3px rgba(30, 184, 166, 0.14);
+}
+
+/* Tactile SRS Rating Cards (matching screenshot 2) */
 .rating-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.15rem;
-    border-width: 1px;
-    border-radius: 0.875rem;
-    padding: 0.75rem 0.5rem;
+    gap: 0.25rem;
+    border-width: 1.5px;
+    border-bottom-width: 4px;
+    border-radius: 1rem;
+    padding: 0.9rem 0.5rem;
     font-size: 0.875rem;
-    transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease;
+    transition: transform 110ms ease, background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+}
+
+.rating-btn:hover {
+    transform: translateY(-1px);
 }
 
 .rating-btn:active {
-    transform: scale(0.97);
+    transform: translateY(1px);
+    border-bottom-width: 2px;
+}
+
+.rating-card-again {
+    background-color: #fff5f5;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+.rating-card-again:hover {
+    background-color: #fee2e2;
+}
+
+.rating-card-hard {
+    background-color: #fffbeb;
+    border-color: #fcd34d;
+    color: #9a3412;
+}
+.rating-card-hard:hover {
+    background-color: #fef3c7;
+}
+
+.rating-card-good {
+    background-color: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+.rating-card-good:hover {
+    background-color: #dcfce7;
+}
+
+.rating-card-easy {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+.rating-card-easy:hover {
+    background-color: #dbeafe;
+}
+
+.hint-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    background-color: #fef3c7;
+    border: 1.5px solid #f59e0b;
+    border-bottom-width: 3px;
+    color: #78350f;
+    font-weight: 700;
+    transition: transform 110ms ease, background-color 140ms ease;
+    cursor: pointer;
+}
+
+.hint-btn:hover {
+    background-color: #fde68a;
+}
+
+.hint-btn:active {
+    transform: translateY(1px);
+}
+
+.quiz-btn-unknown {
+    background-color: #c84b3e;
+    border-bottom: 3px solid #a3382d;
+    color: #ffffff;
+    font-weight: 700;
+    transition: background-color 140ms ease, transform 110ms ease;
+}
+
+.quiz-btn-unknown:hover {
+    background-color: #b53f33;
+}
+
+.quiz-btn-unknown:active {
+    transform: translateY(1px);
+}
+
+.quiz-btn-check {
+    background-color: #1eb8a6;
+    border-bottom: 3px solid #159485;
+    color: #ffffff;
+    font-weight: 700;
+    transition: background-color 140ms ease, transform 110ms ease;
+}
+
+.quiz-btn-check:hover {
+    background-color: #17a393;
+}
+
+.quiz-btn-check:active {
+    transform: translateY(1px);
+}
+
+@keyframes micPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    }
+}
+
+.mic-listening {
+    background-color: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+    animation: micPulse 1.3s infinite;
 }
 
 @keyframes cardFadeSlide {
@@ -48,4 +358,99 @@
 .htmx-swapping {
     opacity: 0;
     transition: opacity 150ms ease-out;
+}
+
+/* Dictation Word Chips (matching user screenshot) */
+.dict-word-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.55rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid #dce5e3;
+    background-color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ff-teal-dark);
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.dict-word-matched {
+    border-color: var(--ff-mint);
+    background-color: #eaf6f4;
+    color: var(--ff-teal-dark);
+    letter-spacing: 0;
+}
+
+.dict-word-revealed {
+    border-color: #f59e0b;
+    background-color: #fffbeb;
+    color: #92400e;
+    letter-spacing: 0;
+}
+
+.dict-btn-reveal {
+    width: 100%;
+    border-radius: 1rem;
+    background-color: #fef9e7;
+    border: 2px solid #f5c842;
+    border-bottom-width: 4px;
+    color: #9a5410;
+    font-weight: 800;
+    padding: 0.9rem 1.25rem;
+    transition: background-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+}
+
+.dict-btn-reveal:hover {
+    background-color: #fef0c7;
+}
+
+.dict-btn-reveal:active {
+    transform: translateY(1px);
+    border-bottom-width: 2px;
+}
+
+.dict-btn-next {
+    width: 100%;
+    border-radius: 1rem;
+    background-color: var(--ff-teal-dark);
+    border: 2px solid var(--ff-teal-dark);
+    border-bottom: 4px solid #052221;
+    color: #ffffff;
+    font-weight: 800;
+    padding: 0.95rem 1.25rem;
+    transition: background-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+}
+
+.dict-btn-next:hover {
+    background-color: var(--ff-teal-dark-hover);
+}
+
+.dict-btn-next:active {
+    transform: translateY(1px);
+    border-bottom-width: 2px;
+}
+
+.nav-action-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 1.25rem;
+    border-width: 1.5px;
+    border-bottom-width: 4px;
+    padding: 0.95rem 1rem;
+    font-weight: 800;
+    font-size: 0.875rem;
+    transition: transform 110ms ease, background-color 140ms ease;
+    cursor: pointer;
+}
+
+.nav-action-card:active {
+    transform: translateY(1px);
+    border-bottom-width: 2px;
 }

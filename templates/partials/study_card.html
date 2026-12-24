@@ -1,111 +1,191 @@
-<div class="study-card-enter" data-study-card="true">
+<div class="study-card-enter"
+     data-study-card="true"
+     data-target-word="{{ card.card.word }}">
     {% if !last_feedback.is_empty() %}
-    <div class="mb-4 rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-2.5 text-xs font-medium text-indigo-800 flex items-center justify-between">
-        <span>{{ last_feedback }}</span>
-        <span class="text-indigo-500">Đã ôn: {{ reviewed_count }}</span>
+    <div class="mb-4 ff-mint-panel px-4 py-2.5 text-xs font-semibold text-[#0a3d3b]">
+        {{ last_feedback }}
     </div>
     {% endif %}
 
-    <!-- Progress Header -->
-    <div class="mb-4 flex items-center justify-between text-xs text-slate-500">
-        <span>Bộ từ: <strong class="text-slate-700">{{ card.deck_name }}</strong></span>
-        <span>Còn lại: <strong class="text-indigo-600">{{ remaining_count }}</strong> thẻ · Đã ôn phiên này: <strong>{{ reviewed_count }}</strong></span>
+    <!-- Sequential Progress Counter -->
+    <div class="mb-2 flex items-center justify-between text-xs font-semibold ff-muted px-1">
+        <span>{{ card.deck_name }}</span>
+        <span>Từ {{ reviewed_count + 1 }} / {{ total_in_session }}</span>
     </div>
+    {% if total_in_session > 0 %}
+    <div class="mb-4 h-1.5 w-full rounded-full bg-[#e3ece9] overflow-hidden">
+        <div class="h-full rounded-full transition-all"
+             style="width: {{ (reviewed_count * 100) / total_in_session }}%; background-color: var(--ff-mint);"></div>
+    </div>
+    {% endif %}
 
-    <!-- Flashcard Surface -->
-    <div class="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <!-- Front Section -->
-        <div class="p-8 sm:p-10 text-center">
-            <div class="flex items-center justify-center gap-2 mb-5">
-                <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset {{ card.card.srs.status.badge_class() }}">
-                    {{ card.card.srs.status.label_vi() }}
-                </span>
-                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-                    {{ card.card.part_of_speech }}
+    <!-- Main Study Card -->
+    <div class="ff-surface overflow-hidden shadow-[0_10px_30px_-15px_rgba(10,61,59,0.12)]">
+        <!-- Prompt Area: Vietnamese Meaning + Masked Example -->
+        <div class="px-6 py-8 sm:px-10 sm:py-10 text-center">
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <h2 class="text-2xl sm:text-3xl font-extrabold ff-heading">
+                    {{ card.card.meaning }}
+                </h2>
+                <span class="rounded-full border border-[#dce7e4] bg-[#faf9f6] px-3 py-0.5 text-xs font-semibold ff-body">
+                    {{ card.card.pos_label_vi() }}
                 </span>
             </div>
 
-            <h2 id="study-word" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-                {{ card.card.word }}
-            </h2>
-
-            {% if !card.card.phonetic.is_empty() %}
-            <p class="mt-3 font-mono text-base text-slate-500">{{ card.card.phonetic }}</p>
+            {% if !card.card.notes.is_empty() %}
+            <div class="mt-4">
+                <div class="text-xs font-semibold ff-muted mb-1">Ghi chú</div>
+                <p class="text-sm ff-body max-w-lg mx-auto">{{ card.card.notes }}</p>
+            </div>
             {% endif %}
 
-            <div class="mt-6 flex items-center justify-center gap-2.5">
-                <button type="button"
-                        id="speak-word-btn"
-                        data-word="{{ card.card.word }}"
-                        onclick="speakWord(this.dataset.word, 'en-US')"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition">
-                    <span>🔊</span> Nghe US <kbd class="kbd-chip ml-1">A</kbd>
-                </button>
-                <button type="button"
-                        data-word="{{ card.card.word }}"
-                        onclick="speakWord(this.dataset.word, 'en-GB')"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition">
-                    <span>🔊</span> Nghe UK
-                </button>
-            </div>
-        </div>
-
-        <!-- Reveal Trigger -->
-        <div id="reveal-wrapper" class="border-t border-slate-100 bg-slate-50/70 p-5 text-center">
-            <button type="button"
-                    id="reveal-btn"
-                    onclick="revealAnswer()"
-                    class="w-full sm:w-auto rounded-2xl bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-600 active:scale-[0.99] transition">
-                Hiện đáp án <span class="ml-1.5 text-xs font-normal text-slate-300">(Space)</span>
-            </button>
-        </div>
-
-        <!-- Back / Answer Section -->
-        <div id="card-answer" class="hidden border-t border-slate-200 bg-slate-50/60 p-6 sm:p-8">
-            <div class="text-center">
-                <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Nghĩa tiếng Việt</div>
-                <div class="mt-1.5 text-2xl font-bold text-slate-900">{{ card.card.meaning }}</div>
-            </div>
-
             {% if !card.card.example.is_empty() %}
-            <div class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-4">
+            <div id="prompt-masked-example" class="mt-5 max-w-lg mx-auto">
+                <div class="text-xs font-semibold ff-muted mb-1">Ví dụ</div>
+                <p class="text-sm sm:text-base italic font-medium text-[#0a3d3b]">
+                    {{ card.masked_example.before }}{% if !card.masked_example.mask.is_empty() %}<span class="not-italic font-extrabold text-rose-500 tracking-wider">{{ card.masked_example.mask }}</span>{{ card.masked_example.after }}{% endif %}
+                </p>
+                {% if !card.card.example_translation.is_empty() %}
+                <p class="mt-1 text-sm ff-body">{{ card.card.example_translation }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Typing Quiz Controls (stays visible on wrong answers so user can retry multiple times) -->
+            <div id="quiz-controls" class="mt-7 max-w-md mx-auto space-y-3.5">
+                <div class="flex items-center justify-center gap-3">
+                    <div id="hint-mask-box"
+                         class="rounded-2xl border-2 border-dashed border-[#cbd8d5] bg-[#f7faf9] px-5 py-2 font-mono text-base font-bold tracking-[0.2em] text-[#4b5a59]">
+                        {{ card.initial_mask }}
+                    </div>
+
+                    <button type="button"
+                            id="hint-btn"
+                            onclick="revealHintLetter()"
+                            class="hint-btn px-4 py-2 text-xs">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                        </svg>
+                        <span>Gợi ý</span>
+                    </button>
+                </div>
+
+                <div>
+                    <input id="study-answer-input"
+                           type="text"
+                           autocomplete="off"
+                           autocapitalize="off"
+                           spellcheck="false"
+                           placeholder="Nhập từ tiếng Anh..."
+                           onkeydown="if(event.key === 'Enter'){ event.preventDefault(); checkTypedAnswer(); }"
+                           class="ff-input w-full px-4 py-3 text-center text-base font-semibold" />
+                    <div id="quiz-inline-error" class="hidden mt-2 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-semibold text-rose-700"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button"
+                            onclick="markDontKnow()"
+                            class="quiz-btn-unknown rounded-2xl px-4 py-3 text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                        <span>KHÔNG BIẾT</span>
+                    </button>
+
+                    <button type="button"
+                            onclick="checkTypedAnswer()"
+                            class="quiz-btn-check rounded-2xl px-4 py-3 text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                        <span>KIỂM TRA ĐÁP ÁN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revealed Answer + Pronunciation Check + SRS Rating Bar -->
+        <div id="card-answer" class="hidden border-t bg-[#f7fbfa] px-6 py-7 sm:px-10 sm:py-8" style="border-color: var(--ff-mint-border);">
+            <div id="quiz-result-banner" class="hidden mb-5 rounded-2xl px-4 py-2.5 text-center text-sm font-bold"></div>
+
+            <!-- Revealed English Word + IPA + Listen + Pronunciation Check -->
+            <div class="text-center">
+                <h3 id="study-word" class="text-3xl sm:text-4xl font-extrabold ff-heading">
+                    {{ card.card.word }}
+                </h3>
+                {% if !card.card.phonetic.is_empty() %}
+                <p class="mt-1.5 font-mono text-sm ff-muted">{{ card.card.phonetic }}</p>
+                {% endif %}
+
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <button type="button"
+                            id="speak-word-btn"
+                            data-word="{{ card.card.word }}"
+                            onclick="speakWord(this.dataset.word, 'en-US')"
+                            class="ff-pill-secondary px-4 py-1.5 text-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                        </svg>
+                        <span>Nghe US</span>
+                    </button>
+
+                    <button type="button"
+                            data-word="{{ card.card.word }}"
+                            onclick="speakWord(this.dataset.word, 'en-GB')"
+                            class="ff-pill-secondary px-4 py-1.5 text-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                        </svg>
+                        <span>Nghe UK</span>
+                    </button>
+
+                    <button type="button"
+                            id="pronunciation-btn"
+                            onclick="togglePronunciationCheck()"
+                            class="ff-pill-primary px-4 py-1.5 text-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                        </svg>
+                        <span id="pronunciation-btn-label">Kiểm tra phát âm</span>
+                    </button>
+                </div>
+
+                <div id="pronunciation-result" class="hidden mt-4 max-w-md mx-auto rounded-2xl border px-4 py-3 text-xs"></div>
+            </div>
+
+            <!-- Full Unmasked Example -->
+            {% if !card.card.example.is_empty() %}
+            <div class="mt-5 rounded-2xl bg-white border p-4 max-w-lg mx-auto" style="border-color: var(--ff-mint-border);">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <p class="text-sm font-medium text-slate-800">"{{ card.card.example }}"</p>
+                        <p class="text-sm font-semibold text-[#0a3d3b]">{{ card.card.example }}</p>
                         {% if !card.card.example_translation.is_empty() %}
-                        <p class="mt-1 text-xs text-slate-500">{{ card.card.example_translation }}</p>
+                        <p class="mt-1 text-xs ff-body">{{ card.card.example_translation }}</p>
                         {% endif %}
                     </div>
                     <button type="button"
                             data-word="{{ card.card.example }}"
                             onclick="speakWord(this.dataset.word)"
-                            class="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 hover:border-indigo-300 hover:text-indigo-600 transition"
+                            class="ff-pill-secondary shrink-0 h-8 w-8 p-0"
                             title="Nghe câu ví dụ">
-                        🔊
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                        </svg>
                     </button>
                 </div>
             </div>
             {% endif %}
 
-            {% if !card.card.notes.is_empty() %}
-            <div class="mt-3 rounded-xl bg-amber-50/80 border border-amber-200/70 px-4 py-2.5 text-xs text-amber-900">
-                <strong>Ghi chú:</strong> {{ card.card.notes }}
-            </div>
-            {% endif %}
-
-            <!-- 4 SRS Rating Buttons -->
-            <form id="srs-rating-form" class="mt-6">
+            <!-- 4 Tactile SRS Rating Buttons + Thành thạo & Thêm vào bộ từ của tôi -->
+            <form id="srs-rating-form" class="mt-7">
                 <input type="hidden" name="card_id" value="{{ card.card.id }}" />
                 <input type="hidden" name="deck_id" value="{{ deck_id_str }}" />
                 <input type="hidden" name="cram" value="{{ cram }}" />
                 <input type="hidden" name="reviewed_count" value="{{ reviewed_count }}" />
                 <input type="hidden" name="seen_ids" value="{{ seen_ids }}" />
 
-                <div class="text-center text-xs font-medium text-slate-500 mb-3">
-                    Bạn nhớ từ này ở mức nào?
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <button type="button"
                             data-rating-key="1"
                             hx-post="/study/review"
@@ -113,10 +193,9 @@
                             hx-vals='{"rating":"again"}'
                             hx-target="#study-stage"
                             hx-swap="innerHTML"
-                            class="rating-btn border-rose-200 bg-white hover:border-rose-400 hover:bg-rose-50 text-rose-700">
-                        <span class="text-xs opacity-70">[1]</span>
-                        <span class="font-bold">Quên</span>
-                        <span class="text-[11px] text-rose-500">{{ card.preview.again }}</span>
+                            class="rating-btn rating-card-again">
+                        <span class="font-extrabold tracking-wide text-sm">HỌC LẠI</span>
+                        <span class="text-xs font-medium opacity-85">{{ card.preview.again }}</span>
                     </button>
 
                     <button type="button"
@@ -126,10 +205,9 @@
                             hx-vals='{"rating":"hard"}'
                             hx-target="#study-stage"
                             hx-swap="innerHTML"
-                            class="rating-btn border-amber-200 bg-white hover:border-amber-400 hover:bg-amber-50 text-amber-700">
-                        <span class="text-xs opacity-70">[2]</span>
-                        <span class="font-bold">Khó</span>
-                        <span class="text-[11px] text-amber-600">{{ card.preview.hard }}</span>
+                            class="rating-btn rating-card-hard">
+                        <span class="font-extrabold tracking-wide text-sm">KHÓ</span>
+                        <span class="text-xs font-medium opacity-85">{{ card.preview.hard }}</span>
                     </button>
 
                     <button type="button"
@@ -139,10 +217,9 @@
                             hx-vals='{"rating":"good"}'
                             hx-target="#study-stage"
                             hx-swap="innerHTML"
-                            class="rating-btn border-indigo-200 bg-white hover:border-indigo-400 hover:bg-indigo-50 text-indigo-700">
-                        <span class="text-xs opacity-70">[3]</span>
-                        <span class="font-bold">Nhớ tốt</span>
-                        <span class="text-[11px] text-indigo-600">{{ card.preview.good }}</span>
+                            class="rating-btn rating-card-good">
+                        <span class="font-extrabold tracking-wide text-sm">TỐT</span>
+                        <span class="text-xs font-medium opacity-85">{{ card.preview.good }}</span>
                     </button>
 
                     <button type="button"
@@ -152,13 +229,72 @@
                             hx-vals='{"rating":"easy"}'
                             hx-target="#study-stage"
                             hx-swap="innerHTML"
-                            class="rating-btn border-emerald-200 bg-white hover:border-emerald-400 hover:bg-emerald-50 text-emerald-700">
-                        <span class="text-xs opacity-70">[4]</span>
-                        <span class="font-bold">Rất dễ</span>
-                        <span class="text-[11px] text-emerald-600">{{ card.preview.easy }}</span>
+                            class="rating-btn rating-card-easy">
+                        <span class="font-extrabold tracking-wide text-sm">DỄ</span>
+                        <span class="text-xs font-medium opacity-85">{{ card.preview.easy }}</span>
                     </button>
                 </div>
+
+                <!-- Quick Actions Row: Thành thạo | Thêm vào bộ của tôi -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-4">
+                    <button type="button"
+                            hx-post="/study/review"
+                            hx-include="#srs-rating-form"
+                            hx-vals='{"rating":"master"}'
+                            hx-target="#study-stage"
+                            hx-swap="innerHTML"
+                            class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-[#6d28d9] hover:bg-[#f5f3ff] transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <span>Thành thạo</span>
+                    </button>
+
+                    {% if my_custom_decks.is_empty() %}
+                    <button type="button"
+                            hx-post="/study/cards/{{ card.card.id }}/add-to-my-deck"
+                            hx-target="#save-card-feedback"
+                            hx-swap="innerHTML"
+                            class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-[#0a3d3b] hover:bg-[#eaf6f4] transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                        </svg>
+                        <span>Thêm vào bộ của tôi</span>
+                    </button>
+                    {% else %}
+                    <button type="button"
+                            onclick="document.getElementById('save-to-deck-picker').classList.toggle('hidden')"
+                            class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold text-[#0a3d3b] hover:bg-[#eaf6f4] transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                        </svg>
+                        <span>Thêm vào bộ của tôi</span>
+                    </button>
+                    {% endif %}
+                </div>
             </form>
+
+            <!-- Optional Deck Picker (when user already has custom decks) -->
+            {% if !my_custom_decks.is_empty() %}
+            <form id="save-to-deck-picker"
+                  hx-post="/study/cards/{{ card.card.id }}/add-to-my-deck"
+                  hx-target="#save-card-feedback"
+                  hx-swap="innerHTML"
+                  hx-on::after-request="if(event.detail.successful){ this.classList.add('hidden'); }"
+                  class="hidden mt-3 flex flex-wrap items-center justify-center gap-2">
+                <select name="target_deck_id" class="ff-input px-3.5 py-1.5 text-xs rounded-full font-medium">
+                    <option value="">Từ vựng đã lưu (mặc định)</option>
+                    {% for deck in my_custom_decks %}
+                    <option value="{{ deck.id }}">{{ deck.name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="ff-pill-primary px-4 py-1.5 text-xs">
+                    Lưu từ này
+                </button>
+            </form>
+            {% endif %}
+
+            <div id="save-card-feedback" class="mt-2.5 flex justify-center"></div>
         </div>
     </div>
 </div>

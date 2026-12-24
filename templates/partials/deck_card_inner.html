@@ -1,0 +1,77 @@
+<div>
+    <!-- Soft Mint Top Summary Block -->
+    <div class="ff-mint-panel px-4 py-3 mb-4">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+                {% if !summary.deck.level.is_empty() %}
+                <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold {{ summary.deck.level_badge_class() }}">
+                    {{ summary.deck.level }}
+                </span>
+                {% endif %}
+                {% if !summary.deck.category.is_empty() %}
+                <span class="truncate text-xs font-semibold text-[#0a3d3b]">
+                    {{ summary.deck.category }}
+                </span>
+                {% endif %}
+            </div>
+            <span class="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#0a3d3b]">
+                {{ summary.progress_percent }}%
+            </span>
+        </div>
+
+        <div class="mt-2.5 h-1.5 w-full rounded-full bg-[#d3ebe7] overflow-hidden">
+            <div class="h-full rounded-full transition-all"
+                 style="width: {{ summary.progress_percent }}%; background-color: var(--ff-mint);"></div>
+        </div>
+    </div>
+
+    <a href="/decks/{{ summary.deck.id }}" class="block text-lg font-extrabold ff-heading leading-snug group-hover:text-[#0f5c58] transition">
+        {{ summary.deck.name }}
+    </a>
+
+    {% if !summary.deck.description.is_empty() %}
+    <p class="mt-1.5 text-sm ff-body leading-relaxed line-clamp-2">{{ summary.deck.description }}</p>
+    {% endif %}
+
+    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium ff-muted">
+        <span>{{ summary.total_cards }} từ</span>
+        {% if summary.deck.completed_runs > 0 %}
+        <span>·</span>
+        <span class="text-[#0a3d3b] font-semibold">Đã ôn {{ summary.deck.completed_runs }} lần</span>
+        {% endif %}
+        {% if summary.due_cards > 0 %}
+        <span>·</span>
+        <span class="text-[#b45309] font-semibold">{{ summary.due_cards }} đến hạn</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="pt-3.5 border-t flex items-center justify-between gap-2" style="border-color: var(--ff-border);">
+    <div class="flex items-center gap-2">
+        <a href="/decks/{{ summary.deck.id }}/study"
+           class="ff-pill-primary px-4 py-1.5 text-xs">
+            Ôn ngay
+        </a>
+
+        <button type="button"
+                hx-post="/decks/{{ summary.deck.id }}/save"
+                hx-target="#library-deck-{{ summary.deck.id }}"
+                hx-swap="outerHTML"
+                class="{% if summary.deck.is_saved %}ff-pill-muted text-[#0a3d3b]{% else %}ff-pill-secondary{% endif %} px-3.5 py-1.5 text-xs">
+            {% if summary.deck.is_saved %}
+                ✓ Đã lưu
+            {% else %}
+                + Lưu
+            {% endif %}
+        </button>
+    </div>
+
+    <a href="/decks/{{ summary.deck.id }}"
+       class="inline-flex items-center justify-center h-8 w-8 rounded-full transition group-hover:translate-x-0.5"
+       style="color: var(--ff-mint);"
+       title="Mở bộ thẻ">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+        </svg>
+    </a>
+</div>

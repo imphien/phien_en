@@ -1,55 +1,55 @@
-<tr id="card-{{ card.id }}" class="bg-indigo-50/40">
+<tr id="card-{{ card.id }}" class="bg-[#f4faf9]">
     <td colspan="4" class="px-5 py-4">
         <form hx-put="/cards/{{ card.id }}"
               hx-target="closest tr"
               hx-swap="outerHTML"
-              class="grid grid-cols-1 md:grid-cols-12 gap-3">
-            <div class="md:col-span-3">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Từ tiếng Anh *</label>
+              class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-3">
+                <label class="block text-xs font-semibold ff-body mb-1">Từ tiếng Anh *</label>
                 <input type="text" name="word" value="{{ card.word }}" required
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                       class="ff-input w-full px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-2">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Phiên âm</label>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold ff-body mb-1">Phiên âm</label>
                 <input type="text" name="phonetic" value="{{ card.phonetic }}"
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-mono" />
+                       class="ff-input w-full px-3 py-2 text-sm font-mono" />
             </div>
-            <div class="md:col-span-2">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Từ loại</label>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold ff-body mb-1">Từ loại</label>
                 <input type="text" name="part_of_speech" value="{{ card.part_of_speech }}"
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                       class="ff-input w-full px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-5">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Nghĩa tiếng Việt *</label>
+            <div class="sm:col-span-5">
+                <label class="block text-xs font-semibold ff-body mb-1">Nghĩa *</label>
                 <input type="text" name="meaning" value="{{ card.meaning }}" required
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                       class="ff-input w-full px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-5">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Ví dụ (EN)</label>
+            <div class="sm:col-span-5">
+                <label class="block text-xs font-semibold ff-body mb-1">Ví dụ</label>
                 <input type="text" name="example" value="{{ card.example }}"
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                       class="ff-input w-full px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-4">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Dịch ví dụ (VI)</label>
+            <div class="sm:col-span-4">
+                <label class="block text-xs font-semibold ff-body mb-1">Dịch ví dụ</label>
                 <input type="text" name="example_translation" value="{{ card.example_translation }}"
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                       class="ff-input w-full px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-3">
-                <label class="block text-[11px] font-medium text-slate-600 mb-1">Ghi chú</label>
+            <div class="sm:col-span-3">
+                <label class="block text-xs font-semibold ff-body mb-1">Ghi chú</label>
                 <input type="text" name="notes" value="{{ card.notes }}"
-                       class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm" />
+                       class="ff-input w-full px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-12 flex items-center justify-end gap-2 pt-1">
+            <div class="sm:col-span-12 flex items-center justify-end gap-2 pt-1">
                 <button type="button"
                         hx-get="/cards/{{ card.id }}"
                         hx-target="closest tr"
                         hx-swap="outerHTML"
-                        class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                        class="ff-pill-secondary px-4 py-1.5 text-xs">
                     Hủy
                 </button>
                 <button type="submit"
-                        class="rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">
-                    Lưu thay đổi
+                        class="ff-pill-primary px-5 py-1.5 text-xs">
+                    Lưu
                 </button>
             </div>
         </form>

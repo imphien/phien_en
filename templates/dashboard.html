@@ -1,123 +1,273 @@
 {% extends "base.html" %}
 
-{% block title %}Tổng quan — phien_en{% endblock %}
+{% block title %}Từ vựng — phien_en{% endblock %}
 
 {% block content %}
-<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-    <div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Học từ vựng mỗi ngày
+<!-- ForumFlash-style Deep Forest Banner -->
+<section class="ff-banner px-7 py-8 sm:px-10 sm:py-9 mb-10 text-white">
+    <svg class="pointer-events-none hidden sm:block absolute right-0 top-0 h-full w-80 opacity-90" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+        <path d="M24 148C86 108 134 156 196 112C242 79 278 46 332 54" stroke="#F6B21A" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+        <circle cx="256" cy="56" r="18" fill="#1EB8A6" opacity="0.22" />
+        <circle cx="290" cy="148" r="28" fill="#F6B21A" opacity="0.16" />
+        <circle cx="192" cy="52" r="7" fill="#F6B21A" opacity="0.7" />
+        <circle cx="222" cy="158" r="9" fill="#1EB8A6" opacity="0.45" />
+        <rect x="210" y="84" width="66" height="44" rx="12" transform="rotate(-7 210 84)" fill="#FAF9F6" opacity="0.96" />
+        <text x="225" y="109" transform="rotate(-7 210 84)" fill="#0A3D3B" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">Aa</text>
+        <rect x="134" y="126" width="76" height="36" rx="10" transform="rotate(6 134 126)" fill="#FAF9F6" opacity="0.92" />
+        <text x="152" y="149" transform="rotate(6 134 126)" fill="#0A3D3B" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">A1–C1</text>
+    </svg>
+
+    <div class="relative z-10 max-w-xl">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Học từ vựng,<br />
+            <span style="color: var(--ff-mint);">nhớ lâu mỗi ngày.</span>
         </h1>
-        <p class="mt-1 text-sm text-slate-600">
-            Ôn tập thông minh với thuật toán lặp lại ngắt quãng SM-2 — phản hồi tức thì từ RAM Cache.
-        </p>
-    </div>
 
-    <div class="flex flex-wrap items-center gap-3">
-        {% if stats.due_today > 0 %}
-        <a href="/study"
-           class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 active:scale-[0.99] transition">
-            <span>Bắt đầu ôn tập</span>
-            <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs">{{ stats.due_today }} thẻ</span>
+        <div class="mt-7 flex flex-wrap items-center gap-y-4">
+            <div class="pr-6 sm:pr-8">
+                <div class="text-2xl sm:text-3xl font-extrabold leading-none">{{ stats.total_decks }}</div>
+                <div class="mt-1.5 text-xs text-white/75 font-medium">bộ thẻ</div>
+            </div>
+
+            <div class="border-l border-white/20 px-6 sm:px-8">
+                <div class="text-2xl sm:text-3xl font-extrabold leading-none">{{ stats.total_cards }}</div>
+                <div class="mt-1.5 text-xs text-white/75 font-medium">từ vựng</div>
+            </div>
+
+            <div class="border-l border-white/20 pl-6 sm:pl-8">
+                <div class="text-2xl sm:text-3xl font-extrabold leading-none">{{ stats.mastered_cards }}</div>
+                <div class="mt-1.5 text-xs text-white/75 font-medium">từ đã thành thạo</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BLOCK 1: ÔN TẬP & THỐNG KÊ ==================== -->
+<section id="review-section" class="mb-12">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+            <h2 class="text-2xl font-extrabold ff-heading">Ôn tập từ vựng</h2>
+            <p class="mt-0.5 text-sm ff-body">Các từ chưa thành thạo sẽ tự động xuất hiện đúng theo thời gian hẹn ôn</p>
+        </div>
+
+        <a href="/review" class="ff-pill-secondary px-5 py-2 text-sm">
+            Xem các từ cần ôn{% if review_stats.due_now + review_stats.upcoming_review > 0 %} ({{ review_stats.due_now + review_stats.upcoming_review }}){% endif %}
         </a>
-        {% else %}
-        <a href="/study?cram=1"
-           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition">
-            <span>Luyện tập tự do</span>
-        </a>
-        {% endif %}
+    </div>
+
+    <!-- Stats + 4-Column Status Chart -->
+    <div class="ff-surface p-6 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left: Thống kê học tập -->
+            <div class="lg:col-span-6 space-y-5">
+                <h3 class="text-base font-extrabold ff-heading">Thống kê học tập</h3>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#faf9f6] border px-4 py-3" style="border-color: var(--ff-border);">
+                        <div class="h-9 w-9 rounded-full bg-[#eaf6f4] text-[#0a3d3b] flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-medium ff-muted">Đã học</div>
+                            <div class="text-xl font-extrabold ff-heading">{{ review_stats.studied_cards }}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#fff8ed] border border-[#f8dfba] px-4 py-3">
+                        <div class="h-9 w-9 rounded-full bg-[#fef3c7] text-[#b45309] flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-medium text-[#92400e]">Đến hạn</div>
+                            <div class="text-xl font-extrabold text-[#b45309]">{{ review_stats.due_now }}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#faf9f6] border px-4 py-3" style="border-color: var(--ff-border);">
+                        <div class="h-9 w-9 rounded-full bg-[#e8f0fe] text-[#1d4ed8] flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-medium ff-muted">Lần ôn tập</div>
+                            <div class="text-xl font-extrabold ff-heading">{{ review_stats.total_reviews }}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-[#faf9f6] border px-4 py-3" style="border-color: var(--ff-border);">
+                        <div class="h-9 w-9 rounded-full bg-[#dff5ee] text-[#0e6b5c] flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-medium ff-muted">Độ chính xác</div>
+                            <div class="text-xl font-extrabold text-[#0e6b5c]">{{ review_stats.accuracy_overall }}%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    {% if review_stats.due_now > 0 %}
+                    <a href="/study" class="ff-pill-primary flex-1 py-2.5 px-6 text-sm">
+                        <span>ÔN TẬP NGAY</span>
+                        <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-extrabold">{{ review_stats.due_now }}</span>
+                    </a>
+                    {% else %}
+                    <span class="ff-pill-muted flex-1 py-2.5 px-6 text-sm cursor-default">
+                        Chưa có từ đến hạn ngay (0)
+                    </span>
+                    {% endif %}
+
+                    {% if review_stats.upcoming_review > 0 %}
+                    <a href="/study?cram=1" class="ff-pill-secondary py-2.5 px-5 text-xs">
+                        Ôn sớm ({{ review_stats.due_now + review_stats.upcoming_review }})
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right: Trạng thái từ vựng (clicking any column opens /review filtered to that status) -->
+            <div class="lg:col-span-6 lg:border-l lg:pl-8" style="border-color: var(--ff-border);">
+                <h3 class="text-base font-extrabold ff-heading mb-4">Trạng thái từ vựng</h3>
+
+                <div class="grid grid-cols-4 gap-3 items-end h-40 pt-3">
+                    <a href="/review?filter=learning"
+                       class="group flex flex-col items-center justify-end h-full">
+                        <div class="w-full rounded-t-xl bg-[#1eb8a6] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                             style="height: {{ review_stats.bar_height(review_stats.learning_cards) }}%; min-height: 2rem;">
+                            {{ review_stats.learning_cards }}
+                        </div>
+                        <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Đang học</span>
+                    </a>
+
+                    <a href="/review?filter=review"
+                       class="group flex flex-col items-center justify-end h-full">
+                        <div class="w-full rounded-t-xl bg-[#2563eb] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                             style="height: {{ review_stats.bar_height(review_stats.review_cards) }}%; min-height: 2rem;">
+                            {{ review_stats.review_cards }}
+                        </div>
+                        <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Đang ôn tập</span>
+                    </a>
+
+                    <a href="/review?filter=mastered"
+                       class="group flex flex-col items-center justify-end h-full">
+                        <div class="w-full rounded-t-xl bg-[#0a3d3b] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                             style="height: {{ review_stats.bar_height(review_stats.mastered_cards) }}%; min-height: 2rem;">
+                            {{ review_stats.mastered_cards }}
+                        </div>
+                        <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Thành thạo</span>
+                    </a>
+
+                    <a href="/review?filter=all_studied"
+                       class="group flex flex-col items-center justify-end h-full">
+                        <div class="w-full rounded-t-xl bg-[#e05252] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                             style="height: {{ review_stats.bar_height(review_stats.studied_cards) }}%; min-height: 2rem;">
+                            {{ review_stats.studied_cards }}
+                        </div>
+                        <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Tổng đã học</span>
+                    </a>
+                </div>
+
+                <p class="mt-3 text-center text-xs ff-muted">Bấm vào một cột để xem danh sách từ</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Summary Stats -->
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Cần ôn hôm nay</div>
-        <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-3xl font-bold text-indigo-600">{{ stats.due_today }}</span>
-            <span class="text-xs text-slate-500">/ {{ stats.total_cards }} từ</span>
-        </div>
-    </div>
-
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Đã ôn hôm nay</div>
-        <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-3xl font-bold text-slate-900">{{ stats.reviewed_today }}</span>
-            <span class="text-xs text-emerald-600 font-medium">{{ stats.accuracy_today }}% nhớ tốt</span>
-        </div>
-    </div>
-
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Từ đã thuộc</div>
-        <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-3xl font-bold text-emerald-600">{{ stats.mastered_cards }}</span>
-            <span class="text-xs text-slate-500">chu kỳ &ge; 21 ngày</span>
-        </div>
-    </div>
-
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Chuỗi ngày học</div>
-        <div class="mt-2 flex items-baseline gap-2">
-            <span class="text-3xl font-bold text-amber-500">{{ stats.streak_days }}</span>
-            <span class="text-xs text-slate-500">ngày liên tiếp</span>
-        </div>
-    </div>
+<!-- ==================== BLOCK 2: BỘ THẺ CỦA TÔI ==================== -->
+<section class="mb-12">
+    {% include "partials/my_decks_section.html" %}
 </section>
 
-<!-- Decks Header & Quick Create -->
-<section class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-    <h2 class="text-lg font-semibold text-slate-900">
-        Bộ từ vựng của bạn <span class="text-sm font-normal text-slate-500">({{ stats.total_decks }} bộ)</span>
-    </h2>
-    <button type="button"
-            onclick="document.getElementById('new-deck-panel').classList.toggle('hidden')"
-            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
-        <span>+ Tạo bộ từ mới</span>
-    </button>
-</section>
+<!-- ==================== BLOCK 3: THƯ VIỆN BỘ THẺ ==================== -->
+<section>
+    <div class="mb-5">
+        <h2 class="text-2xl font-extrabold ff-heading">Thư viện bộ thẻ</h2>
+        <p class="mt-0.5 text-sm ff-body">Phân loại theo chủ đề và trình độ từ A1 đến C1</p>
+    </div>
 
-<div id="new-deck-panel" class="hidden mb-6 rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
-    <h3 class="text-sm font-semibold text-slate-900 mb-3">Tạo bộ từ mới trong RAM Cache</h3>
-    <form hx-post="/decks"
-          hx-target="#deck-grid"
-          hx-swap="beforeend"
-          hx-on::after-request="if(event.detail.successful){ this.reset(); document.getElementById('new-deck-panel').classList.add('hidden'); }"
-          class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-        <div class="md:col-span-4">
-            <label class="block text-xs font-medium text-slate-600 mb-1">Tên bộ từ *</label>
-            <input type="text" name="name" required placeholder="VD: Tiếng Anh phỏng vấn"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100" />
-        </div>
-        <div class="md:col-span-5">
-            <label class="block text-xs font-medium text-slate-600 mb-1">Mô tả ngắn</label>
-            <input type="text" name="description" placeholder="Chủ đề, mục tiêu ghi nhớ..."
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100" />
-        </div>
-        <div class="md:col-span-2">
-            <label class="block text-xs font-medium text-slate-600 mb-1">Màu chủ đạo</label>
-            <select name="accent_color"
-                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none">
-                <option value="indigo">Indigo</option>
-                <option value="emerald">Emerald</option>
-                <option value="amber">Amber</option>
-                <option value="sky">Sky</option>
-                <option value="violet">Violet</option>
-                <option value="rose">Rose</option>
-            </select>
-        </div>
-        <div class="md:col-span-1">
-            <button type="submit"
-                    class="w-full rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition">
-                Tạo
-            </button>
-        </div>
-    </form>
-</div>
+    <!-- Filter Bar (Search + Category + CEFR Level Pills) -->
+    <div class="ff-surface p-4 sm:p-5 mb-6 space-y-4">
+        <form id="library-filter-form"
+              hx-get="/decks/filter"
+              hx-target="#library-deck-grid"
+              hx-swap="innerHTML"
+              hx-trigger="change, keyup changed delay:180ms from:#library-search-input, search from:#library-search-input"
+              class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-8">
+                    <input id="library-search-input"
+                           type="search"
+                           name="q"
+                           value="{{ filter_q }}"
+                           placeholder="Tìm tên bộ thẻ, chủ đề hoặc từ vựng..."
+                           class="ff-input w-full px-4 py-2.5 text-sm rounded-full" />
+                </div>
 
-<!-- Deck Grid -->
-<section id="deck-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    {% for summary in decks %}
-        {% include "partials/deck_card.html" %}
-    {% endfor %}
+                <div class="sm:col-span-4">
+                    <select id="library-category-select"
+                            name="category"
+                            class="ff-input w-full px-4 py-2.5 text-sm rounded-full font-medium">
+                        <option value="" {% if filter_category == "" %}selected{% endif %}>Tất cả chủ đề</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat }}" {% if filter_category == cat.as_str() %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- CEFR Level Pills -->
+            <input id="library-level-input" type="hidden" name="level" value="{{ filter_level }}" />
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold ff-muted mr-1">Trình độ:</span>
+                <button type="button"
+                        data-level-pill=""
+                        onclick="selectLevelFilter(this, '')"
+                        class="ff-level-pill {% if filter_level == "" %}ff-level-pill-active{% endif %}">
+                    Tất cả
+                </button>
+                <button type="button"
+                        data-level-pill="A1"
+                        onclick="selectLevelFilter(this, 'A1')"
+                        class="ff-level-pill {% if filter_level == "A1" %}ff-level-pill-active{% endif %}">
+                    A1
+                </button>
+                <button type="button"
+                        data-level-pill="A2"
+                        onclick="selectLevelFilter(this, 'A2')"
+                        class="ff-level-pill {% if filter_level == "A2" %}ff-level-pill-active{% endif %}">
+                    A2
+                </button>
+                <button type="button"
+                        data-level-pill="B1"
+                        onclick="selectLevelFilter(this, 'B1')"
+                        class="ff-level-pill {% if filter_level == "B1" %}ff-level-pill-active{% endif %}">
+                    B1
+                </button>
+                <button type="button"
+                        data-level-pill="B2"
+                        onclick="selectLevelFilter(this, 'B2')"
+                        class="ff-level-pill {% if filter_level == "B2" %}ff-level-pill-active{% endif %}">
+                    B2
+                </button>
+                <button type="button"
+                        data-level-pill="C1"
+                        onclick="selectLevelFilter(this, 'C1')"
+                        class="ff-level-pill {% if filter_level == "C1" %}ff-level-pill-active{% endif %}">
+                    C1
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="library-deck-grid">
+        {% include "partials/library_deck_grid.html" %}
+    </div>
 </section>
 {% endblock %}

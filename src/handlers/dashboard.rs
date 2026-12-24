@@ -1,14 +1,26 @@
-use axum::extract::{Form, Path, State};
-use axum::http::StatusCode;
+use axum::extract::{Form, Path, Query, State};
 use axum::response::IntoResponse;
 use chrono::Utc;
 use serde::Deserialize;
 use uuid::Uuid;
 
 use crate::app::AppState;
-use crate::domain::models::CreateDeckInput;
+use crate::domain::models::{CreateDeckInput, DeckFilter};
 use crate::error::AppError;
-use crate::templates::{DashboardTemplate, DeckCardPartial, HtmlTemplate};
+use crate::templates::{
+    DashboardTemplate, HtmlTemplate, LibraryDeckGridPartial, MyDecksSectionPartial,
+    ToggleSaveResponsePartial,
+};
+
+#[derive(Debug, Default, Deserialize)]
+pub struct DeckFilterQuery {
+    #[serde(default)]
+    pub q: String,
+    #[serde(default)]
+    pub category: String,
+    #[serde(default)]
+    pub level: String,
+}
 
 #[derive(Debug, Deserialize)]
 pub struct CreateDeckForm {
@@ -17,37 +29,100 @@ pub struct CreateDeckForm {
     pub description: String,
     #[serde(default)]
     pub accent_color: String,
+    #[serde(default)]
+    pub category: String,
+    #[serde(default)]
+    pub level: String,
 }
 
-pub async fn index(State(state): State<AppState>) -> impl IntoResponse {
+#[derive(Debug, Default, Deserialize)]
+pub struct ToggleSaveQuery {
+    #[serde(default)]
+    pub from: String,
+}
+
+pub async fn index(
+    State(state): State<AppState>,
+    Query(query): Query<DeckFilterQuery>,
+) -> impl IntoResponse {
     let now = Utc::now();
     let stats = state.repo.dashboard_stats(now);
-    let decks = state.repo.list_deck_summaries(now);
+    let review_stats = state.repo.review_overview_stats(now);
+    let my_decks = state.repo.list_my_decks(now);
+    let filter = DeckFilter {
+        query: query.q.clone(),
+        category: query.category.clone(),
+        level: query.level.clone(),
+    };
+    let library_decks = state.repo.list_library_decks(&filter, now);
+    let categories = state.repo.list_categories();
 
     HtmlTemplate(DashboardTemplate {
         active_nav: "dashboard",
         stats,
-        decks,
+        review_stats,
+        my_decks,
+        library_decks,
+        categories,
+        filter_q: query.q,
+        filter_category: query.category,
+        filter_level: query.level.to_ascii_uppercase(),
     })
+}
+
+pub async fn filter_library_decks(
+    State(state): State<AppState>,
+    Query(query): Query<DeckFilterQuery>,
+) -> impl IntoResponse {
+    let now = Utc::now();
+    let filter = DeckFilter {
+        query: query.q,
+        category: query.category,
+        level: query.level,
+    };
+    let library_decks = state.repo.list_library_decks(&filter, now);
+
+    HtmlTemplate(LibraryDeckGridPartial { library_decks })
 }
 
 pub async fn create_deck(
     State(state): State<AppState>,
     Form(form): Form<CreateDeckForm>,
 ) -> Result<impl IntoResponse, AppError> {
-    let summary = state.repo.create_deck(CreateDeckInput {
+    state.repo.create_deck(CreateDeckInput {
         name: form.name,
         description: form.description,
         accent_color: form.accent_color,
+        category: form.category,
+        level: form.level,
     })?;
 
-    Ok(HtmlTemplate(DeckCardPartial { summary }))
+    let my_decks = state.repo.list_my_decks(Utc::now());
+    Ok(HtmlTemplate(MyDecksSectionPartial { my_decks }))
 }
 
 pub async fn delete_deck(
     State(state): State<AppState>,
     Path(deck_id): Path<Uuid>,
-) -> Result<StatusCode, AppError> {
+) -> Result<impl IntoResponse, AppError> {
     state.repo.delete_deck(deck_id)?;
-    Ok(StatusCode::OK)
+    let my_decks = state.repo.list_my_decks(Utc::now());
+    Ok(HtmlTemplate(MyDecksSectionPartial { my_decks }))
+}
+
+pub async fn toggle_save_deck(
+    State(state): State<AppState>,
+    Path(deck_id): Path<Uuid>,
+    Query(query): Query<ToggleSaveQuery>,
+) -> Result<impl IntoResponse, AppError> {
+    let now = Utc::now();
+    let summary = state.repo.toggle_save_deck(deck_id, now)?;
+    let my_decks = state.repo.list_my_decks(now);
+    let from_my = query.from == "my";
+
+    Ok(HtmlTemplate(ToggleSaveResponsePartial {
+        summary,
+        my_decks,
+        from_my,
+    }))
 }

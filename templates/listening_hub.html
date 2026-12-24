@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Luyện nghe — phien_en{% endblock %}
+
+{% block content %}
+<header class="mb-7">
+    <h1 class="text-2xl sm:text-3xl font-extrabold ff-heading">Luyện nghe &amp; Shadowing</h1>
+    <p class="mt-1 text-sm ff-body">Nghe chép chính tả từng câu từ video YouTube và luyện nói có AI phân tích lỗi phát âm.</p>
+</header>
+
+{% if !error_message.is_empty() %}
+<div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">
+    {{ error_message }}
+</div>
+{% endif %}
+
+<!-- Create Lesson from YouTube URL Card (inspired by Screenshot 1) -->
+<section class="ff-surface p-6 sm:p-7 mb-10">
+    <div class="flex items-center gap-3 mb-4">
+        <div class="h-10 w-10 rounded-2xl bg-[#dc2626] text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+        </div>
+        <div>
+            <h2 class="text-lg font-extrabold ff-heading">Tạo bài học từ video YouTube</h2>
+            <p class="text-xs ff-body">Dán link video tiếng Anh — hệ thống tự tách phụ đề theo từng câu để nghe chép chính tả &amp; shadowing.</p>
+        </div>
+    </div>
+
+    <form method="post" action="/listening/create" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-7">
+                <input type="url"
+                       name="youtube_url"
+                       required
+                       value="{{ prefill_url }}"
+                       placeholder="Dán link YouTube vào đây... (https://www.youtube.com/watch?v=...)"
+                       class="ff-input w-full px-4 py-3 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <select name="level" class="ff-input w-full px-3.5 py-3 text-sm font-semibold">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1" selected>B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                </select>
+            </div>
+            <div class="sm:col-span-3">
+                <button type="submit" class="ff-pill-primary w-full py-3 px-5 text-sm">
+                    Tạo bài học
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <button type="button"
+                    onclick="document.getElementById('manual-transcript-box').classList.toggle('hidden')"
+                    class="font-semibold text-[#0a3d3b] hover:underline cursor-pointer">
+                + Tự dán phụ đề (SRT / VTT / từng câu) nếu video không có phụ đề tự động
+            </button>
+        </div>
+
+        <div id="manual-transcript-box" class="{% if !show_manual_box %}hidden{% endif %} pt-2 space-y-3 border-t" style="border-color: var(--ff-border);">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold ff-body mb-1">Tiêu đề (tùy chọn)</label>
+                    <input type="text" name="title" value="{{ prefill_title }}" placeholder="Tự lấy từ YouTube nếu để trống"
+                           class="ff-input w-full px-3.5 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold ff-body mb-1">Chủ đề (tùy chọn)</label>
+                    <input type="text" name="topic" placeholder="VD: Podcast, Phim, TED..."
+                           class="ff-input w-full px-3.5 py-2 text-sm" />
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold ff-body mb-1">Phụ đề (SRT, VTT, hoặc mỗi dòng 1 câu kèm mốc [00:12] nếu có)</label>
+                <textarea name="manual_transcript"
+                          rows="5"
+                          placeholder="[00:05] Hello everyone, welcome back to the channel.&#10;[00:09] Today we are going to practice listening."
+                          class="ff-input w-full p-3.5 text-xs font-mono"></textarea>
+            </div>
+        </div>
+    </form>
+</section>
+
+<!-- Filter + Lesson List -->
+<section>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <div>
+            <h2 class="text-2xl font-extrabold ff-heading">Danh sách bài luyện nghe</h2>
+            <p class="mt-0.5 text-sm ff-body">{{ lessons.len() }} bài học có sẵn</p>
+        </div>
+
+        <form method="get" action="/listening" class="flex flex-wrap items-center gap-2">
+            <input type="search"
+                   name="q"
+                   value="{{ filter_q }}"
+                   placeholder="Tìm bài học..."
+                   class="ff-input px-4 py-2 text-sm rounded-full w-48 sm:w-56" />
+            <select name="level" onchange="this.form.submit()" class="ff-input px-3.5 py-2 text-sm rounded-full font-semibold">
+                <option value="" {% if filter_level == "" %}selected{% endif %}>Tất cả bậc</option>
+                <option value="A1" {% if filter_level == "A1" %}selected{% endif %}>A1</option>
+                <option value="A2" {% if filter_level == "A2" %}selected{% endif %}>A2</option>
+                <option value="B1" {% if filter_level == "B1" %}selected{% endif %}>B1</option>
+                <option value="B2" {% if filter_level == "B2" %}selected{% endif %}>B2</option>
+                <option value="C1" {% if filter_level == "C1" %}selected{% endif %}>C1</option>
+            </select>
+        </form>
+    </div>
+
+    {% if lessons.is_empty() %}
+    <div class="ff-surface p-9 text-center">
+        <p class="text-base font-bold ff-heading">Không tìm thấy bài học phù hợp</p>
+        <a href="/listening" class="mt-4 ff-pill-secondary px-5 py-2 text-xs">Xem tất cả</a>
+    </div>
+    {% else %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for lesson in lessons %}
+        <article class="ff-card group overflow-hidden flex flex-col justify-between">
+            <div>
+                <a href="/listening/{{ lesson.id }}" class="block relative aspect-video bg-[#0a3d3b] overflow-hidden">
+                    <img src="{{ lesson.thumbnail_url() }}"
+                         alt="{{ lesson.title }}"
+                         loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                        {% if !lesson.level.is_empty() %}
+                        <span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold shadow-sm {{ lesson.level_badge_class() }}">
+                            {{ lesson.level }}
+                        </span>
+                        {% endif %}
+                        <span class="rounded-full bg-black/65 backdrop-blur px-2.5 py-0.5 text-[11px] font-bold text-white">
+                            {{ lesson.segments_count() }} câu
+                        </span>
+                    </div>
+                </a>
+
+                <div class="p-5 pb-3">
+                    <div class="flex items-center gap-2 text-xs font-semibold ff-muted mb-1.5">
+                        {% if !lesson.topic.is_empty() %}
+                        <span>{{ lesson.topic }}</span>
+                        {% endif %}
+                        {% if !lesson.channel.is_empty() %}
+                        <span>·</span>
+                        <span class="truncate">{{ lesson.channel }}</span>
+                        {% endif %}
+                    </div>
+
+                    <a href="/listening/{{ lesson.id }}" class="block text-base font-extrabold ff-heading leading-snug line-clamp-2 group-hover:text-[#0f5c58] transition">
+                        {{ lesson.title }}
+                    </a>
+
+                    <div class="mt-3.5">
+                        <div class="flex items-center justify-between text-xs ff-muted mb-1">
+                            <span>Tiến độ</span>
+                            <span class="font-bold text-[#0a3d3b]">{{ lesson.completed_count() }}/{{ lesson.segments_count() }}</span>
+                        </div>
+                        <div class="h-1.5 w-full rounded-full bg-[#e3ece9] overflow-hidden">
+                            <div class="h-full rounded-full transition-all"
+                                 style="width: {{ lesson.progress_percent() }}%; background-color: var(--ff-mint);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t flex items-center justify-between gap-2" style="border-color: var(--ff-border);">
+                <div class="flex items-center gap-2">
+                    <a href="/listening/{{ lesson.id }}?mode=dictation"
+                       class="ff-pill-primary px-3.5 py-1.5 text-xs">
+                        Dictation
+                    </a>
+                    <a href="/listening/{{ lesson.id }}?mode=shadowing"
+                       class="ff-pill-secondary px-3.5 py-1.5 text-xs">
+                        Shadowing
+                    </a>
+                </div>
+
+                {% if lesson.is_custom %}
+                <button type="button"
+                        hx-delete="/listening/{{ lesson.id }}"
+                        hx-target="closest article"
+                        hx-swap="outerHTML swap:160ms"
+                        hx-confirm="Xóa bài luyện nghe này?"
+                        class="rounded-full px-2 py-1 text-xs font-medium ff-muted hover:text-rose-600 transition">
+                    Xóa
+                </button>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

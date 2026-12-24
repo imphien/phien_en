@@ -1,90 +1,73 @@
 {% extends "base.html" %}
 
-{% block title %}Quản lý RAM Cache — phien_en{% endblock %}
+{% block title %}Sao lưu dữ liệu — phien_en{% endblock %}
 
 {% block content %}
-<div class="mb-6">
-    <h1 class="text-2xl font-bold text-slate-900">Quản lý In-Memory Cache</h1>
-    <p class="mt-1 text-sm text-slate-600">
-        Toàn bộ bộ từ vựng, trạng thái SRS và lịch sử ôn tập đang lưu trực tiếp trên bộ nhớ RAM (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Arc&lt;RwLock&lt;CacheState&gt;&gt;</code>). Bạn có thể xuất/nhập JSON bất kỳ lúc nào để sao lưu.
-    </p>
-</div>
+<header class="mb-7">
+    <h1 class="text-2xl sm:text-3xl font-extrabold ff-heading">Sao lưu dữ liệu</h1>
+</header>
 
 {% if !flash_message.is_empty() %}
-<div class="mb-6 rounded-2xl border px-4 py-3 text-sm font-medium {% if flash_is_error %}border-rose-200 bg-rose-50 text-rose-800{% else %}border-emerald-200 bg-emerald-50 text-emerald-800{% endif %}">
+<div class="mb-6 rounded-2xl border px-4 py-3 text-sm font-medium {% if flash_is_error %}border-rose-200 bg-rose-50 text-rose-800{% else %}border-[#bde4de] bg-[#eaf6f4] text-[#0a3d3b]{% endif %}">
     {{ flash_message }}
 </div>
 {% endif %}
 
-<!-- Cache Telemetry -->
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="rounded-2xl border border-slate-200 bg-white p-5">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Số bộ từ</div>
-        <div class="mt-2 text-3xl font-bold text-slate-900">{{ stats.decks_count }}</div>
+<section class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6">
+    <div class="ff-surface px-5 py-4">
+        <div class="text-xs font-medium ff-muted">Bộ thẻ</div>
+        <div class="mt-1 text-2xl font-extrabold ff-heading">{{ stats.decks_count }}</div>
     </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Số thẻ từ</div>
-        <div class="mt-2 text-3xl font-bold text-indigo-600">{{ stats.cards_count }}</div>
+    <div class="ff-surface px-5 py-4">
+        <div class="text-xs font-medium ff-muted">Từ vựng</div>
+        <div class="mt-1 text-2xl font-extrabold ff-heading">{{ stats.cards_count }}</div>
     </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Lượt ôn đã ghi</div>
-        <div class="mt-2 text-3xl font-bold text-emerald-600">{{ stats.review_logs_count }}</div>
+    <div class="ff-surface px-5 py-4">
+        <div class="text-xs font-medium ff-muted">Lượt ôn</div>
+        <div class="mt-1 text-2xl font-extrabold ff-heading">{{ stats.review_logs_count }}</div>
     </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5">
-        <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Kích thước Snapshot</div>
-        <div class="mt-2 text-3xl font-bold text-slate-900">{{ stats.formatted_size() }}</div>
-        <div class="mt-1 text-[11px] text-slate-400">Khởi chạy: {{ stats.started_at_label() }}</div>
+    <div class="ff-surface px-5 py-4">
+        <div class="text-xs font-medium ff-muted">Dung lượng</div>
+        <div class="mt-1 text-2xl font-extrabold ff-heading">{{ stats.formatted_size() }}</div>
     </div>
 </section>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <!-- Export & Reset -->
-    <section class="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between gap-6">
-        <div>
-            <h2 class="text-base font-bold text-slate-900">Sao lưu &amp; Khởi tạo lại Cache</h2>
-            <p class="mt-1 text-sm text-slate-600">
-                Xuất toàn bộ dữ liệu hiện tại trong RAM thành file <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">.json</code> trước khi tắt server để có thể khôi phục lại về sau.
-            </p>
-        </div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <section class="ff-surface p-6 flex flex-col justify-between gap-5">
+        <h2 class="text-lg font-extrabold ff-heading">Xuất &amp; Đặt lại</h2>
 
-        <div class="flex flex-wrap items-center gap-3">
-            <a href="/cache/export"
-               class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition">
-                Tải xuống JSON Snapshot
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a href="/cache/export" class="ff-pill-primary px-5 py-2.5 text-sm">
+                Tải file JSON
             </a>
 
             <form method="post" action="/cache/reset"
-                  onsubmit="return confirm('Khôi phục RAM Cache về 3 bộ từ mẫu ban đầu? Các thay đổi chưa xuất sẽ bị mất.');">
+                  onsubmit="return confirm('Khôi phục dữ liệu mẫu ban đầu?');">
                 <button type="submit"
-                        class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100 transition">
-                    Reset về dữ liệu mẫu
+                        class="ff-pill-secondary px-5 py-2.5 text-sm text-rose-700 hover:border-rose-300 hover:bg-rose-50">
+                    Khôi phục mặc định
                 </button>
             </form>
         </div>
     </section>
 
-    <!-- Import JSON -->
-    <section class="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 class="text-base font-bold text-slate-900">Khôi phục Cache từ JSON Snapshot</h2>
-        <p class="mt-1 text-sm text-slate-600 mb-4">
-            Chọn file <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">.json</code> đã xuất hoặc dán nội dung JSON vào ô bên dưới.
-        </p>
+    <section class="ff-surface p-6">
+        <h2 class="text-lg font-extrabold ff-heading mb-4">Nhập từ JSON</h2>
 
-        <form method="post" action="/cache/import" class="space-y-3">
+        <form method="post" action="/cache/import" class="space-y-3.5">
             <input type="file"
                    accept=".json,application/json"
                    onchange="loadSnapshotFile(this)"
-                   class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-slate-700 hover:file:bg-slate-200" />
+                   class="block w-full text-xs ff-body file:mr-3 file:rounded-full file:border-0 file:bg-[#eaf6f4] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#0a3d3b] hover:file:bg-[#d8f0ec]" />
 
             <textarea id="snapshot-json-input"
                       name="snapshot_json"
-                      rows="6"
-                      placeholder='{"version": 1, "decks": [...], "cards": [...], "review_logs": [...]}'
-                      class="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"></textarea>
+                      rows="5"
+                      placeholder="Dán nội dung JSON..."
+                      class="ff-input w-full p-3.5 font-mono text-xs"></textarea>
 
-            <button type="submit"
-                    class="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 transition">
-                Nạp vào RAM Cache
+            <button type="submit" class="ff-pill-primary px-6 py-2.5 text-sm">
+                Khôi phục
             </button>
         </form>
     </section>

@@ -1,0 +1,2034 @@
+[
+  {
+    "name": "Động vật",
+    "description": "Từ vựng thú cưng, động vật hoang dã, chim chóc và sinh vật biển.",
+    "category": "Động vật",
+    "level": "A1",
+    "words": [
+      {
+        "w": "dog",
+        "p": "/dɔːɡ/",
+        "pos": "noun",
+        "m": "con chó",
+        "e": "My dog loves playing in the park every morning.",
+        "ev": "Con chó của tôi thích chơi ở công viên mỗi sáng."
+      },
+      {
+        "w": "cat",
+        "p": "/kæt/",
+        "pos": "noun",
+        "m": "con mèo",
+        "e": "The white cat is sleeping on the warm sofa.",
+        "ev": "Con mèo trắng đang ngủ trên chiếc ghế sofa ấm áp."
+      },
+      {
+        "w": "bird",
+        "p": "/bɜːrd/",
+        "pos": "noun",
+        "m": "con chim",
+        "e": "A small bird is singing outside my bedroom window.",
+        "ev": "Một chú chim nhỏ đang hót bên ngoài cửa sổ phòng ngủ của tôi."
+      },
+      {
+        "w": "fish",
+        "p": "/fɪʃ/",
+        "pos": "noun",
+        "m": "con cá",
+        "e": "There are ten colorful fish swimming in the glass tank.",
+        "ev": "Có mười con cá đầy màu sắc đang bơi trong bể kính."
+      },
+      {
+        "w": "rabbit",
+        "p": "/ˈræb.ɪt/",
+        "pos": "noun",
+        "m": "con thỏ",
+        "e": "The little rabbit is eating fresh carrots in the garden.",
+        "ev": "Chú thỏ nhỏ đang ăn cà rốt tươi trong vườn."
+      },
+      {
+        "w": "horse",
+        "p": "/hɔːrs/",
+        "pos": "noun",
+        "m": "con ngựa",
+        "e": "She learned how to ride a horse last summer.",
+        "ev": "Cô ấy đã học cách cưỡi ngựa vào mùa hè năm ngoái."
+      },
+      {
+        "w": "cow",
+        "p": "/kaʊ/",
+        "pos": "noun",
+        "m": "con bò",
+        "e": "Farmers milk the cows early in the morning.",
+        "ev": "Người nông dân vắt sữa bò vào sáng sớm."
+      },
+      {
+        "w": "pig",
+        "p": "/pɪɡ/",
+        "pos": "noun",
+        "m": "con lợn, con heo",
+        "e": "A pink pig is rolling in the mud on the farm.",
+        "ev": "Một con heo màu hồng đang lăn trong bùn ở trang trại."
+      },
+      {
+        "w": "sheep",
+        "p": "/ʃiːp/",
+        "pos": "noun",
+        "m": "con cừu",
+        "e": "Many white sheep are eating grass on the green hill.",
+        "ev": "Nhiều con cừu trắng đang ăn cỏ trên ngọn đồi xanh."
+      },
+      {
+        "w": "goat",
+        "p": "/ɡoʊt/",
+        "pos": "noun",
+        "m": "con dê",
+        "e": "The mountain goat climbed up the rocky hill easily.",
+        "ev": "Con dê núi leo lên ngọn đồi đá một cách dễ dàng."
+      },
+      {
+        "w": "chicken",
+        "p": "/ˈtʃɪk.ɪn/",
+        "pos": "noun",
+        "m": "con gà",
+        "e": "My grandmother keeps twelve chickens in her backyard.",
+        "ev": "Bà tôi nuôi mười hai con gà ở sân sau."
+      },
+      {
+        "w": "duck",
+        "p": "/dʌk/",
+        "pos": "noun",
+        "m": "con vịt",
+        "e": "Children enjoy feeding the ducks by the lake.",
+        "ev": "Trẻ em thích cho vịt ăn bên bờ hồ."
+      },
+      {
+        "w": "mouse",
+        "p": "/maʊs/",
+        "pos": "noun",
+        "m": "con chuột nhắt",
+        "e": "A tiny gray mouse ran quickly under the table.",
+        "ev": "Một con chuột nhắt màu xám chạy nhanh xuống dưới gầm bàn."
+      },
+      {
+        "w": "rat",
+        "p": "/ræt/",
+        "pos": "noun",
+        "m": "con chuột cống",
+        "e": "We saw a big rat near the old garbage bin.",
+        "ev": "Chúng tôi thấy một con chuột cống lớn gần thùng rác cũ."
+      },
+      {
+        "w": "hamster",
+        "p": "/ˈhæm.stər/",
+        "pos": "noun",
+        "m": "chuột đồng hamster",
+        "e": "My little sister bought a cute hamster as a pet.",
+        "ev": "Em gái tôi đã mua một chú chuột hamster dễ thương làm thú cưng."
+      },
+      {
+        "w": "turtle",
+        "p": "/ˈtɜːr.təl/",
+        "pos": "noun",
+        "m": "con rùa",
+        "e": "The turtle walked slowly across the sandy beach.",
+        "ev": "Con rùa bò chậm rãi qua bãi biển đầy cát."
+      },
+      {
+        "w": "frog",
+        "p": "/frɔːɡ/",
+        "pos": "noun",
+        "m": "con ếch",
+        "e": "A green frog jumped from the leaf into the pond.",
+        "ev": "Một con ếch xanh nhảy từ chiếc lá xuống ao."
+      },
+      {
+        "w": "snake",
+        "p": "/sneɪk/",
+        "pos": "noun",
+        "m": "con rắn",
+        "e": "Be careful because there might be a snake in the tall grass.",
+        "ev": "Hãy cẩn thận vì có thể có rắn trong đám cỏ cao."
+      },
+      {
+        "w": "lion",
+        "p": "/ˈlaɪ.ən/",
+        "pos": "noun",
+        "m": "con sư tử",
+        "e": "The lion is often called the king of the jungle.",
+        "ev": "Sư tử thường được gọi là chúa tể rừng xanh."
+      },
+      {
+        "w": "tiger",
+        "p": "/ˈtaɪ.ɡər/",
+        "pos": "noun",
+        "m": "con hổ",
+        "e": "The tiger has orange fur with dark black stripes.",
+        "ev": "Con hổ có bộ lông màu cam với những sọc đen đậm."
+      },
+      {
+        "w": "elephant",
+        "p": "/ˈel.ɪ.fənt/",
+        "pos": "noun",
+        "m": "con voi",
+        "e": "An elephant uses its long trunk to drink water.",
+        "ev": "Con voi dùng chiếc vòi dài của mình để uống nước."
+      },
+      {
+        "w": "bear",
+        "p": "/ber/",
+        "pos": "noun",
+        "m": "con gấu",
+        "e": "The brown bear caught a fish in the cold river.",
+        "ev": "Con gấu nâu bắt được một con cá ở dòng sông lạnh."
+      },
+      {
+        "w": "monkey",
+        "p": "/ˈmʌŋ.ki/",
+        "pos": "noun",
+        "m": "con khỉ",
+        "e": "The playful monkey climbed quickly up the banana tree.",
+        "ev": "Chú khỉ tinh nghịch trèo thoăn thoắt lên cây chuối."
+      },
+      {
+        "w": "giraffe",
+        "p": "/dʒəˈræf/",
+        "pos": "noun",
+        "m": "hươu cao cổ",
+        "e": "A giraffe can reach leaves at the top of tall trees.",
+        "ev": "Hươu cao cổ có thể với tới lá trên ngọn những cái cây cao."
+      },
+      {
+        "w": "zebra",
+        "p": "/ˈziː.brə/",
+        "pos": "noun",
+        "m": "ngựa vằn",
+        "e": "Every zebra has a unique black and white stripe pattern.",
+        "ev": "Mỗi con ngựa vằn đều có hoa văn sọc đen trắng độc đáo."
+      },
+      {
+        "w": "wolf",
+        "p": "/wʊlf/",
+        "pos": "noun",
+        "m": "con chó sói",
+        "e": "We heard a wolf howling in the forest at night.",
+        "ev": "Chúng tôi nghe thấy tiếng chó sói hú trong rừng vào ban đêm."
+      },
+      {
+        "w": "fox",
+        "p": "/fɑːks/",
+        "pos": "noun",
+        "m": "con cáo",
+        "e": "A red fox ran silently behind the wooden fence.",
+        "ev": "Một con cáo đỏ chạy lặng lẽ phía sau hàng rào gỗ."
+      },
+      {
+        "w": "deer",
+        "p": "/dɪr/",
+        "pos": "noun",
+        "m": "con hươu, con nai",
+        "e": "A gentle deer stood quietly near the forest road.",
+        "ev": "Một chú nai hiền lành đứng yên lặng gần con đường rừng."
+      },
+      {
+        "w": "kangaroo",
+        "p": "/ˌkæŋ.ɡəˈruː/",
+        "pos": "noun",
+        "m": "chuột túi kangaroo",
+        "e": "The kangaroo carries its baby inside a pouch.",
+        "ev": "Chuột túi kangaroo mang con của nó bên trong chiếc túi trước bụng."
+      },
+      {
+        "w": "panda",
+        "p": "/ˈpæn.də/",
+        "pos": "noun",
+        "m": "gấu trúc",
+        "e": "The giant panda spends most of its day eating bamboo.",
+        "ev": "Gấu trúc khổng lồ dành phần lớn thời gian trong ngày để ăn tre."
+      },
+      {
+        "w": "camel",
+        "p": "/ˈkæm.əl/",
+        "pos": "noun",
+        "m": "con lạc đà",
+        "e": "A camel can walk across the desert without water for days.",
+        "ev": "Lạc đà có thể đi băng qua sa mạc nhiều ngày mà không cần nước."
+      },
+      {
+        "w": "crocodile",
+        "p": "/ˈkrɑː.kə.daɪl/",
+        "pos": "noun",
+        "m": "con cá sấu",
+        "e": "The crocodile rested quietly near the river bank.",
+        "ev": "Con cá sấu nằm nghỉ yên lặng gần bờ sông."
+      },
+      {
+        "w": "hippo",
+        "p": "/ˈhɪp.oʊ/",
+        "pos": "noun",
+        "m": "con hà mã",
+        "e": "The big hippo loves staying in cool water during the day.",
+        "ev": "Con hà mã to lớn thích ngâm mình trong nước mát vào ban ngày."
+      },
+      {
+        "w": "gorilla",
+        "p": "/ɡəˈrɪl.ə/",
+        "pos": "noun",
+        "m": "con khỉ đột",
+        "e": "A strong gorilla sat calmly under the shade of a tree.",
+        "ev": "Một con khỉ đột khỏe mạnh ngồi điềm tĩnh dưới bóng cây."
+      },
+      {
+        "w": "eagle",
+        "p": "/ˈiː.ɡəl/",
+        "pos": "noun",
+        "m": "chim đại bàng",
+        "e": "An eagle flew high above the snowy mountains.",
+        "ev": "Một con đại bàng bay cao phía trên những ngọn núi phủ tuyết."
+      },
+      {
+        "w": "owl",
+        "p": "/aʊl/",
+        "pos": "noun",
+        "m": "chim cú mèo",
+        "e": "The owl has large round eyes and hunts at night.",
+        "ev": "Chim cú mèo có đôi mắt tròn lớn và đi săn vào ban đêm."
+      },
+      {
+        "w": "parrot",
+        "p": "/ˈpær.ət/",
+        "pos": "noun",
+        "m": "con vẹt",
+        "e": "My uncle's green parrot can say hello to guests.",
+        "ev": "Con vẹt xanh của chú tôi có thể nói xin chào với khách."
+      },
+      {
+        "w": "penguin",
+        "p": "/ˈpeŋ.ɡwɪn/",
+        "pos": "noun",
+        "m": "chim cánh cụt",
+        "e": "The penguin cannot fly, but it is a great swimmer.",
+        "ev": "Chim cánh cụt không biết bay, nhưng nó là một tay bơi cừ khôi."
+      },
+      {
+        "w": "swan",
+        "p": "/swɑːn/",
+        "pos": "noun",
+        "m": "con thiên nga",
+        "e": "Two white swans glided gracefully across the quiet lake.",
+        "ev": "Hai con thiên nga trắng lướt đi duyên dáng trên mặt hồ yên tĩnh."
+      },
+      {
+        "w": "pigeon",
+        "p": "/ˈpɪdʒ.ən/",
+        "pos": "noun",
+        "m": "chim bồ câu",
+        "e": "Many pigeons gathered in the city square for bread crumbs.",
+        "ev": "Nhiều con chim bồ câu tụ tập ở quảng trường thành phố để ăn vụn bánh mì."
+      },
+      {
+        "w": "whale",
+        "p": "/weɪl/",
+        "pos": "noun",
+        "m": "cá voi",
+        "e": "The blue whale is the largest animal on Earth.",
+        "ev": "Cá voi xanh là loài động vật lớn nhất trên Trái Đất."
+      },
+      {
+        "w": "dolphin",
+        "p": "/ˈdɑːl.fɪn/",
+        "pos": "noun",
+        "m": "cá heo",
+        "e": "We watched a friendly dolphin jump out of the ocean.",
+        "ev": "Chúng tôi ngắm nhìn một chú cá heo thân thiện nhảy lên khỏi mặt biển."
+      },
+      {
+        "w": "shark",
+        "p": "/ʃɑːrk/",
+        "pos": "noun",
+        "m": "cá mập",
+        "e": "The shark swam quickly through the deep blue sea.",
+        "ev": "Con cá mập bơi nhanh qua vùng biển xanh thẳm."
+      },
+      {
+        "w": "octopus",
+        "p": "/ˈɑːk.tə.pəs/",
+        "pos": "noun",
+        "m": "con bạch tuộc",
+        "e": "An octopus has eight long arms and lives in the sea.",
+        "ev": "Bạch tuộc có tám xúc tu dài và sống ở biển."
+      },
+      {
+        "w": "crab",
+        "p": "/kræb/",
+        "pos": "noun",
+        "m": "con cua",
+        "e": "A small red crab walked sideways along the wet sand.",
+        "ev": "Một con cua đỏ nhỏ bò ngang dọc theo bãi cát ướt."
+      },
+      {
+        "w": "jellyfish",
+        "p": "/ˈdʒel.i.fɪʃ/",
+        "pos": "noun",
+        "m": "con sứa",
+        "e": "Don't touch that jellyfish because it can sting you.",
+        "ev": "Đừng chạm vào con sứa đó vì nó có thể chích bạn."
+      },
+      {
+        "w": "seal",
+        "p": "/siːl/",
+        "pos": "noun",
+        "m": "con hải cẩu",
+        "e": "The seal clapped its flippers and balanced a ball.",
+        "ev": "Con hải cẩu vỗ vây và giữ thăng bằng một quả bóng."
+      },
+      {
+        "w": "bee",
+        "p": "/biː/",
+        "pos": "noun",
+        "m": "con ong",
+        "e": "A busy bee is collecting nectar from the yellow flower.",
+        "ev": "Một chú ong chăm chỉ đang lấy mật từ bông hoa vàng."
+      },
+      {
+        "w": "butterfly",
+        "p": "/ˈbʌt.ər.flaɪ/",
+        "pos": "noun",
+        "m": "con bướm",
+        "e": "A colorful butterfly landed softly on my hand.",
+        "ev": "Một con bướm đầy màu sắc đậu nhẹ nhàng lên tay tôi."
+      },
+      {
+        "w": "ant",
+        "p": "/ænt/",
+        "pos": "noun",
+        "m": "con kiến",
+        "e": "A tiny ant can carry food much heavier than itself.",
+        "ev": "Một con kiến nhỏ xíu có thể tha thức ăn nặng hơn bản thân nó rất nhiều."
+      },
+      {
+        "w": "spider",
+        "p": "/ˈspaɪ.dər/",
+        "pos": "noun",
+        "m": "con nhện",
+        "e": "The spider built a neat web in the corner of the window.",
+        "ev": "Con nhện giăng một tấm mạng gọn gàng ở góc cửa sổ."
+      }
+    ]
+  },
+  {
+    "name": "Môi trường",
+    "description": "Từ vựng thiên nhiên, biến đổi khí hậu, tái chế và bảo vệ môi trường.",
+    "category": "Môi trường",
+    "level": "B2",
+    "words": [
+      {
+        "w": "environment",
+        "p": "/ɪnˈvaɪ.rən.mənt/",
+        "pos": "noun",
+        "m": "môi trường",
+        "e": "Everyone has a responsibility to protect the natural environment.",
+        "ev": "Mọi người đều có trách nhiệm bảo vệ môi trường tự nhiên."
+      },
+      {
+        "w": "ecosystem",
+        "p": "/ˈiː.koʊˌsɪs.təm/",
+        "pos": "noun",
+        "m": "hệ sinh thái",
+        "e": "Coral reefs support a rich and fragile marine ecosystem.",
+        "ev": "Các rạn san hô nuôi dưỡng một hệ sinh thái biển phong phú và mong manh."
+      },
+      {
+        "w": "biodiversity",
+        "p": "/ˌbaɪ.oʊ.daɪˈvɜːr.sə.ti/",
+        "pos": "noun",
+        "m": "đa dạng sinh học",
+        "e": "Protecting tropical rainforests is essential for global biodiversity.",
+        "ev": "Bảo vệ các khu rừng mưa nhiệt đới là điều thiết yếu cho sự đa dạng sinh học toàn cầu."
+      },
+      {
+        "w": "climate change",
+        "p": "/ˈklaɪ.mət tʃeɪndʒ/",
+        "pos": "noun",
+        "m": "biến đổi khí hậu",
+        "e": "Climate change is causing more extreme weather events worldwide.",
+        "ev": "Biến đổi khí hậu đang gây ra nhiều hiện tượng thời tiết cực đoan hơn trên toàn thế giới."
+      },
+      {
+        "w": "global warming",
+        "p": "/ˌɡloʊ.bəl ˈwɔːr.mɪŋ/",
+        "pos": "noun",
+        "m": "sự nóng lên toàn cầu",
+        "e": "Scientists warn that global warming is accelerating ice melt.",
+        "ev": "Các nhà khoa học cảnh báo rằng sự nóng lên toàn cầu đang làm băng tan nhanh hơn."
+      },
+      {
+        "w": "greenhouse effect",
+        "p": "/ˈɡriːn.haʊs ɪˌfekt/",
+        "pos": "noun",
+        "m": "hiệu ứng nhà kính",
+        "e": "Excess carbon dioxide intensifies the greenhouse effect in the atmosphere.",
+        "ev": "Lượng khí cacbon điôxít dư thừa làm gia tăng hiệu ứng nhà kính trong khí quyển."
+      },
+      {
+        "w": "carbon footprint",
+        "p": "/ˌkɑːr.bən ˈfʊt.prɪnt/",
+        "pos": "noun",
+        "m": "lượng khí thải carbon (dấu chân carbon)",
+        "e": "Taking public transport helps reduce your personal carbon footprint.",
+        "ev": "Sử dụng phương tiện giao thông công cộng giúp giảm lượng khí thải carbon cá nhân của bạn."
+      },
+      {
+        "w": "emission",
+        "p": "/ɪˈmɪʃ.ən/",
+        "pos": "noun",
+        "m": "khí thải, sự phát thải",
+        "e": "The government introduced stricter limits on industrial emissions.",
+        "ev": "Chính phủ đã đưa ra những giới hạn nghiêm ngặt hơn đối với khí thải công nghiệp."
+      },
+      {
+        "w": "pollution",
+        "p": "/pəˈluː.ʃən/",
+        "pos": "noun",
+        "m": "sự ô nhiễm",
+        "e": "Air pollution poses a serious threat to public health in big cities.",
+        "ev": "Ô nhiễm không khí gây ra mối đe dọa nghiêm trọng cho sức khỏe cộng đồng ở các thành phố lớn."
+      },
+      {
+        "w": "contaminate",
+        "p": "/kənˈtæm.ɪ.neɪt/",
+        "pos": "verb",
+        "m": "làm ô nhiễm, làm nhiễm bẩn",
+        "e": "Chemical leaks from the factory can contaminate local drinking water.",
+        "ev": "Rò rỉ hóa chất từ nhà máy có thể làm ô nhiễm nguồn nước uống địa phương."
+      },
+      {
+        "w": "deforestation",
+        "p": "/diːˌfɔːr.ɪˈsteɪ.ʃən/",
+        "pos": "noun",
+        "m": "nạn phá rừng",
+        "e": "Rapid deforestation destroys the homes of thousands of wild species.",
+        "ev": "Nạn phá rừng nhanh chóng phá hủy nơi sinh sống của hàng nghìn loài hoang dã."
+      },
+      {
+        "w": "drought",
+        "p": "/draʊt/",
+        "pos": "noun",
+        "m": "hạn hán",
+        "e": "A prolonged drought ruined most of the region's harvest this year.",
+        "ev": "Một đợt hạn hán kéo dài đã hủy hoại phần lớn vụ mùa của khu vực trong năm nay."
+      },
+      {
+        "w": "flood",
+        "p": "/flʌd/",
+        "pos": "noun",
+        "m": "lũ lụt",
+        "e": "Heavy rainfall triggered a severe flood across the coastal towns.",
+        "ev": "Mưa lớn đã gây ra một trận lũ lụt nghiêm trọng khắp các thị trấn ven biển."
+      },
+      {
+        "w": "wildfire",
+        "p": "/ˈwaɪld.faɪər/",
+        "pos": "noun",
+        "m": "cháy rừng",
+        "e": "Dry winds caused the wildfire to spread rapidly through the valley.",
+        "ev": "Gió khô đã khiến đám cháy rừng lan nhanh khắp thung lũng."
+      },
+      {
+        "w": "glacier",
+        "p": "/ˈɡleɪ.ʃər/",
+        "pos": "noun",
+        "m": "sông băng",
+        "e": "Rising temperatures are causing the mountain glacier to shrink every year.",
+        "ev": "Nhiệt độ tăng cao đang khiến sông băng trên núi thu hẹp lại mỗi năm."
+      },
+      {
+        "w": "habitat",
+        "p": "/ˈhæb.ɪ.tæt/",
+        "pos": "noun",
+        "m": "môi trường sống tự nhiên",
+        "e": "Wetlands provide an essential habitat for migrating birds.",
+        "ev": "Vùng đất ngập nước cung cấp môi trường sống thiết yếu cho các loài chim di cư."
+      },
+      {
+        "w": "endangered",
+        "p": "/ɪnˈdeɪn.dʒərd/",
+        "pos": "adj",
+        "m": "có nguy cơ tuyệt chủng",
+        "e": "Sea turtles are an endangered species protected by international law.",
+        "ev": "Rùa biển là loài có nguy cơ tuyệt chủng được bảo vệ bởi luật pháp quốc tế."
+      },
+      {
+        "w": "extinction",
+        "p": "/ɪkˈstɪŋk.ʃən/",
+        "pos": "noun",
+        "m": "sự tuyệt chủng",
+        "e": "Illegal poaching has pushed several rhino species toward extinction.",
+        "ev": "Nạn săn trộm trái phép đã đẩy nhiều loài tê giác đến bờ vực tuyệt chủng."
+      },
+      {
+        "w": "conservation",
+        "p": "/ˌkɑːn.sərˈveɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự bảo tồn",
+        "e": "Wildlife conservation programs have helped recover the bald eagle population.",
+        "ev": "Các chương trình bảo tồn động vật hoang dã đã giúp phục hồi quần thể đại bàng đầu trắng."
+      },
+      {
+        "w": "preservation",
+        "p": "/ˌprez.ərˈveɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự gìn giữ, sự bảo vệ nguyên trạng",
+        "e": "The organization focuses on the preservation of ancient forests.",
+        "ev": "Tổ chức này tập trung vào việc gìn giữ những khu rừng cổ thụ."
+      },
+      {
+        "w": "sustainable",
+        "p": "/səˈsteɪ.nə.bəl/",
+        "pos": "adj",
+        "m": "bền vững",
+        "e": "Companies are investing in sustainable packaging to reduce plastic waste.",
+        "ev": "Các công ty đang đầu tư vào bao bì bền vững để giảm rác thải nhựa."
+      },
+      {
+        "w": "renewable",
+        "p": "/rɪˈnuː.ə.bəl/",
+        "pos": "adj",
+        "m": "có thể tái tạo",
+        "e": "Transitioning to renewable energy sources is vital for our future.",
+        "ev": "Chuyển sang các nguồn năng lượng tái tạo là điều sống còn cho tương lai của chúng ta."
+      },
+      {
+        "w": "solar energy",
+        "p": "/ˈsoʊ.lər ˈen.ər.dʒi/",
+        "pos": "noun",
+        "m": "năng lượng mặt trời",
+        "e": "Many homeowners install rooftop panels to generate solar energy.",
+        "ev": "Nhiều chủ nhà lắp đặt các tấm pin trên mái để tạo ra năng lượng mặt trời."
+      },
+      {
+        "w": "wind power",
+        "p": "/wɪnd ˈpaʊ.ər/",
+        "pos": "noun",
+        "m": "điện gió, năng lượng gió",
+        "e": "Offshore turbines produce clean wind power for coastal communities.",
+        "ev": "Các tua-bin ngoài khơi sản xuất điện gió sạch cho các cộng đồng ven biển."
+      },
+      {
+        "w": "fossil fuel",
+        "p": "/ˈfɑː.səl ˌfjuː.əl/",
+        "pos": "noun",
+        "m": "nhiên liệu hóa thạch",
+        "e": "Burning fossil fuels like coal and oil releases harmful greenhouse gases.",
+        "ev": "Đốt nhiên liệu hóa thạch như than đá và dầu mỏ thải ra các khí nhà kính có hại."
+      },
+      {
+        "w": "recycle",
+        "p": "/ˌriːˈsaɪ.kəl/",
+        "pos": "verb",
+        "m": "tái chế",
+        "e": "Residents are encouraged to separate and recycle glass, paper, and metal.",
+        "ev": "Người dân được khuyến khích phân loại và tái chế thủy tinh, giấy và kim loại."
+      },
+      {
+        "w": "compost",
+        "p": "/ˈkɑːm.poʊst/",
+        "pos": "noun",
+        "m": "phân hữu cơ, phân ủ",
+        "e": "We turn kitchen vegetable scraps into rich compost for our garden.",
+        "ev": "Chúng tôi biến rau củ thừa trong bếp thành phân hữu cơ giàu dinh dưỡng cho khu vườn."
+      },
+      {
+        "w": "landfill",
+        "p": "/ˈlænd.fɪl/",
+        "pos": "noun",
+        "m": "bãi chôn lấp rác",
+        "e": "Tons of usable clothing end up in landfills every single year.",
+        "ev": "Hàng tấn quần áo vẫn còn dùng được bị đổ ra các bãi chôn lấp rác mỗi năm."
+      },
+      {
+        "w": "biodegradable",
+        "p": "/ˌbaɪ.oʊ.dɪˈɡreɪ.də.bəl/",
+        "pos": "adj",
+        "m": "có khả năng phân hủy sinh học",
+        "e": "The café switched from plastic cups to biodegradable paper ones.",
+        "ev": "Quán cà phê đã chuyển từ ly nhựa sang ly giấy có khả năng phân hủy sinh học."
+      },
+      {
+        "w": "waste",
+        "p": "/weɪst/",
+        "pos": "noun",
+        "m": "rác thải, chất thải",
+        "e": "Proper management of electronic waste prevents heavy metals from leaking.",
+        "ev": "Quản lý rác thải điện tử đúng cách ngăn ngừa kim loại nặng rò rỉ ra môi trường."
+      },
+      {
+        "w": "toxic",
+        "p": "/ˈtɑːk.sɪk/",
+        "pos": "adj",
+        "m": "độc hại",
+        "e": "Strict regulations ban factories from dumping toxic chemicals into rivers.",
+        "ev": "Các quy định nghiêm ngặt cấm nhà máy xả hóa chất độc hại xuống sông."
+      },
+      {
+        "w": "pesticide",
+        "p": "/ˈpes.tə.saɪd/",
+        "pos": "noun",
+        "m": "thuốc trừ sâu",
+        "e": "Overuse of chemical pesticides can harm bees and soil quality.",
+        "ev": "Lạm dụng thuốc trừ sâu hóa học có thể gây hại cho ong và chất lượng đất."
+      },
+      {
+        "w": "ozone layer",
+        "p": "/ˈoʊ.zoʊn ˌleɪ.ər/",
+        "pos": "noun",
+        "m": "tầng ô-zôn",
+        "e": "The ozone layer shields living organisms from harmful ultraviolet rays.",
+        "ev": "Tầng ô-zôn che chắn cho các sinh vật sống khỏi tia cực tím có hại."
+      },
+      {
+        "w": "atmosphere",
+        "p": "/ˈæt.mə.sfɪr/",
+        "pos": "noun",
+        "m": "bầu khí quyển",
+        "e": "Trees absorb carbon dioxide from the atmosphere and release oxygen.",
+        "ev": "Cây xanh hấp thụ khí cacbon điôxít từ bầu khí quyển và nhả ra ô-xy."
+      },
+      {
+        "w": "smog",
+        "p": "/smɑːɡ/",
+        "pos": "noun",
+        "m": "khói bụi, sương khói ô nhiễm",
+        "e": "A thick layer of smog covered the city during the winter rush hour.",
+        "ev": "Một lớp khói bụi dày đặc bao phủ thành phố trong giờ cao điểm mùa đông."
+      },
+      {
+        "w": "acid rain",
+        "p": "/ˌæs.ɪd ˈreɪn/",
+        "pos": "noun",
+        "m": "mưa axit",
+        "e": "Acid rain can damage forest foliage and corrode historic stone buildings.",
+        "ev": "Mưa axit có thể làm hư hại tán lá rừng và ăn mòn các công trình đá lịch sử."
+      },
+      {
+        "w": "erosion",
+        "p": "/ɪˈroʊ.ʒən/",
+        "pos": "noun",
+        "m": "sự xói mòn",
+        "e": "Planting trees along hillsides helps prevent serious soil erosion.",
+        "ev": "Trồng cây dọc theo sườn đồi giúp ngăn ngừa tình trạng xói mòn đất nghiêm trọng."
+      },
+      {
+        "w": "desertification",
+        "p": "/dɪˌzɜːr.tə.fəˈkeɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự sa mạc hóa",
+        "e": "Overgrazing and low rainfall have accelerated desertification in dry regions.",
+        "ev": "Chăn thả quá mức và lượng mưa thấp đã thúc đẩy quá trình sa mạc hóa ở các vùng khô hạn."
+      },
+      {
+        "w": "wildlife",
+        "p": "/ˈwaɪld.laɪf/",
+        "pos": "noun",
+        "m": "động vật hoang dã",
+        "e": "The national park is famous for its diverse wildlife and scenic trails.",
+        "ev": "Vườn quốc gia nổi tiếng với hệ động vật hoang dã đa dạng và những con đường mòn tuyệt đẹp."
+      },
+      {
+        "w": "marine",
+        "p": "/məˈriːn/",
+        "pos": "adj",
+        "m": "thuộc về biển, đại dương",
+        "e": "Plastic bags pose a deadly hazard to marine life such as whales and turtles.",
+        "ev": "Túi nhựa gây ra mối nguy chết người cho sinh vật biển như cá voi và rùa."
+      },
+      {
+        "w": "eco-friendly",
+        "p": "/ˌiː.koʊˈfrend.li/",
+        "pos": "adj",
+        "m": "thân thiện với môi trường",
+        "e": "More consumers now choose eco-friendly cleaning products for their homes.",
+        "ev": "Ngày càng nhiều người tiêu dùng chọn các sản phẩm tẩy rửa thân thiện với môi trường cho gia đình."
+      },
+      {
+        "w": "organic",
+        "p": "/ɔːrˈɡæn.ɪk/",
+        "pos": "adj",
+        "m": "hữu cơ",
+        "e": "Organic farming avoids synthetic fertilizers to keep the soil healthy.",
+        "ev": "Nông nghiệp hữu cơ tránh dùng phân bón tổng hợp để giữ cho đất luôn màu mỡ."
+      },
+      {
+        "w": "deplete",
+        "p": "/dɪˈpliːt/",
+        "pos": "verb",
+        "m": "làm cạn kiệt",
+        "e": "Excessive groundwater pumping will eventually deplete local aquifers.",
+        "ev": "Bơm nước ngầm quá mức cuối cùng sẽ làm cạn kiệt các tầng chứa nước địa phương."
+      },
+      {
+        "w": "exploit",
+        "p": "/ɪkˈsplɔɪt/",
+        "pos": "verb",
+        "m": "khai thác quá mức, bóc lột",
+        "e": "We must not exploit natural resources faster than they can recover.",
+        "ev": "Chúng ta không được khai thác tài nguyên thiên nhiên nhanh hơn khả năng phục hồi của chúng."
+      },
+      {
+        "w": "mitigate",
+        "p": "/ˈmɪt.ə.ɡeɪt/",
+        "pos": "verb",
+        "m": "giảm nhẹ, làm dịu bớt",
+        "e": "Coastal mangroves help mitigate the impact of tropical storms.",
+        "ev": "Rừng ngập mặn ven biển giúp giảm nhẹ tác động của các cơn bão nhiệt đới."
+      },
+      {
+        "w": "offset",
+        "p": "/ˈɔːf.set/",
+        "pos": "verb",
+        "m": "bù đắp (lượng khí thải)",
+        "e": "The airline funds tree-planting projects to offset flight emissions.",
+        "ev": "Hãng hàng không tài trợ các dự án trồng cây để bù đắp lượng khí thải từ chuyến bay."
+      },
+      {
+        "w": "cut down on",
+        "p": "/kʌt daʊn ɑːn/",
+        "pos": "phrasal verb",
+        "m": "cắt giảm",
+        "e": "We are trying to cut down on single-use plastics in our office.",
+        "ev": "Chúng tôi đang cố gắng cắt giảm đồ nhựa dùng một lần tại văn phòng."
+      },
+      {
+        "w": "die out",
+        "p": "/daɪ aʊt/",
+        "pos": "phrasal verb",
+        "m": "tuyệt chủng, biến mất dần",
+        "e": "Without stronger protection, many rare amphibians could die out completely.",
+        "ev": "Nếu không có biện pháp bảo vệ mạnh mẽ hơn, nhiều loài lưỡng cư quý hiếm có thể tuyệt chủng hoàn toàn."
+      },
+      {
+        "w": "run out of",
+        "p": "/rʌn aʊt əv/",
+        "pos": "phrasal verb",
+        "m": "cạn kiệt, hết sạch",
+        "e": "The planet could run out of clean freshwater if consumption keeps rising.",
+        "ev": "Hành tinh có thể cạn kiệt nước ngọt sạch nếu mức tiêu thụ cứ tiếp tục tăng."
+      },
+      {
+        "w": "throw away",
+        "p": "/θroʊ əˈweɪ/",
+        "pos": "phrasal verb",
+        "m": "vứt bỏ",
+        "e": "Repair broken appliances instead of immediately deciding to throw away old items.",
+        "ev": "Hãy sửa chữa các thiết bị hỏng thay vì lập tức quyết định vứt bỏ đồ cũ."
+      }
+    ]
+  },
+  {
+    "name": "Nhà cửa & Đồ nội thất",
+    "description": "Từ vựng các phòng trong nhà, đồ nội thất và vật dụng gia đình.",
+    "category": "Nhà cửa & Đồ nội thất",
+    "level": "A1",
+    "words": [
+      {
+        "w": "house",
+        "p": "/haʊs/",
+        "pos": "noun",
+        "m": "ngôi nhà",
+        "e": "They live in a small house near the river.",
+        "ev": "Họ sống trong một ngôi nhà nhỏ gần dòng sông."
+      },
+      {
+        "w": "apartment",
+        "p": "/əˈpɑːrt.mənt/",
+        "pos": "noun",
+        "m": "căn hộ chung cư",
+        "e": "My apartment is on the fifth floor of this building.",
+        "ev": "Căn hộ của tôi nằm ở tầng năm của tòa nhà này."
+      },
+      {
+        "w": "room",
+        "p": "/ruːm/",
+        "pos": "noun",
+        "m": "căn phòng",
+        "e": "This bright room gets a lot of sunlight in the morning.",
+        "ev": "Căn phòng sáng sủa này đón rất nhiều ánh nắng vào buổi sáng."
+      },
+      {
+        "w": "living room",
+        "p": "/ˈlɪv.ɪŋ ˌruːm/",
+        "pos": "noun",
+        "m": "phòng khách",
+        "e": "Our family watches television together in the living room.",
+        "ev": "Gia đình chúng tôi cùng nhau xem ti-vi trong phòng khách."
+      },
+      {
+        "w": "bedroom",
+        "p": "/ˈbed.ruːm/",
+        "pos": "noun",
+        "m": "phòng ngủ",
+        "e": "Her bedroom is quiet and painted light blue.",
+        "ev": "Phòng ngủ của cô ấy yên tĩnh và được sơn màu xanh nhạt."
+      },
+      {
+        "w": "kitchen",
+        "p": "/ˈkɪtʃ.ən/",
+        "pos": "noun",
+        "m": "nhà bếp",
+        "e": "My father is cooking dinner in the kitchen right now.",
+        "ev": "Bố tôi hiện đang nấu bữa tối trong bếp."
+      },
+      {
+        "w": "bathroom",
+        "p": "/ˈbæθ.ruːm/",
+        "pos": "noun",
+        "m": "phòng tắm",
+        "e": "Please turn off the light when you leave the bathroom.",
+        "ev": "Vui lòng tắt đèn khi bạn rời khỏi phòng tắm."
+      },
+      {
+        "w": "dining room",
+        "p": "/ˈdaɪ.nɪŋ ˌruːm/",
+        "pos": "noun",
+        "m": "phòng ăn",
+        "e": "There is a large wooden table in the dining room.",
+        "ev": "Có một chiếc bàn gỗ lớn trong phòng ăn."
+      },
+      {
+        "w": "garden",
+        "p": "/ˈɡɑːr.dən/",
+        "pos": "noun",
+        "m": "khu vườn",
+        "e": "My mother grows roses and herbs in the front garden.",
+        "ev": "Mẹ tôi trồng hoa hồng và rau thơm ở khu vườn phía trước."
+      },
+      {
+        "w": "balcony",
+        "p": "/ˈbæl.kə.ni/",
+        "pos": "noun",
+        "m": "ban công",
+        "e": "I like drinking morning coffee on the balcony.",
+        "ev": "Tôi thích uống cà phê sáng ngoài ban công."
+      },
+      {
+        "w": "garage",
+        "p": "/ɡəˈrɑːʒ/",
+        "pos": "noun",
+        "m": "nhà để xe, ga-ra",
+        "e": "He parked his car and bicycle inside the garage.",
+        "ev": "Anh ấy đỗ ô tô và xe đạp bên trong nhà để xe."
+      },
+      {
+        "w": "roof",
+        "p": "/ruːf/",
+        "pos": "noun",
+        "m": "mái nhà",
+        "e": "Raindrops sounded loud on the metal roof last night.",
+        "ev": "Tiếng mưa rơi nghe rất to trên mái tôn tối qua."
+      },
+      {
+        "w": "wall",
+        "p": "/wɔːl/",
+        "pos": "noun",
+        "m": "bức tường",
+        "e": "We hung a family photo on the white wall.",
+        "ev": "Chúng tôi treo một bức ảnh gia đình lên bức tường trắng."
+      },
+      {
+        "w": "floor",
+        "p": "/flɔːr/",
+        "pos": "noun",
+        "m": "sàn nhà",
+        "e": "She swept the wooden floor before the guests arrived.",
+        "ev": "Cô ấy quét sàn gỗ trước khi khách đến."
+      },
+      {
+        "w": "ceiling",
+        "p": "/ˈsiː.lɪŋ/",
+        "pos": "noun",
+        "m": "trần nhà",
+        "e": "A modern lamp hangs from the center of the ceiling.",
+        "ev": "Một chiếc đèn hiện đại được treo ở giữa trần nhà."
+      },
+      {
+        "w": "door",
+        "p": "/dɔːr/",
+        "pos": "noun",
+        "m": "cửa ra vào",
+        "e": "Don't forget to lock the front door before going to bed.",
+        "ev": "Đừng quên khóa cửa chính trước khi đi ngủ."
+      },
+      {
+        "w": "window",
+        "p": "/ˈwɪn.doʊ/",
+        "pos": "noun",
+        "m": "cửa sổ",
+        "e": "Open the window to let some fresh air into the room.",
+        "ev": "Hãy mở cửa sổ để không khí trong lành tràn vào phòng."
+      },
+      {
+        "w": "stairs",
+        "p": "/sterz/",
+        "pos": "noun",
+        "m": "cầu thang",
+        "e": "Be careful when you walk down the wet stairs.",
+        "ev": "Hãy cẩn thận khi bạn đi xuống cầu thang bị ướt."
+      },
+      {
+        "w": "table",
+        "p": "/ˈteɪ.bəl/",
+        "pos": "noun",
+        "m": "cái bàn",
+        "e": "Please put the plates and cups on the table.",
+        "ev": "Vui lòng đặt đĩa và cốc lên bàn."
+      },
+      {
+        "w": "chair",
+        "p": "/tʃer/",
+        "pos": "noun",
+        "m": "cái ghế",
+        "e": "Pull up a chair and sit next to me.",
+        "ev": "Hãy kéo một chiếc ghế và ngồi cạnh tôi."
+      },
+      {
+        "w": "sofa",
+        "p": "/ˈsoʊ.fə/",
+        "pos": "noun",
+        "m": "ghế sô-pha",
+        "e": "This gray sofa is very soft and comfortable.",
+        "ev": "Chiếc ghế sô-pha màu xám này rất êm và thoải mái."
+      },
+      {
+        "w": "armchair",
+        "p": "/ˈɑːrm.tʃer/",
+        "pos": "noun",
+        "m": "ghế bành có tay vịn",
+        "e": "Grandpa always reads the newspaper in his favorite armchair.",
+        "ev": "Ông nội luôn đọc báo trên chiếc ghế bành yêu thích của ông."
+      },
+      {
+        "w": "bed",
+        "p": "/bed/",
+        "pos": "noun",
+        "m": "cái giường",
+        "e": "I make my bed every morning after I wake up.",
+        "ev": "Tôi dọn giường mỗi sáng sau khi thức dậy."
+      },
+      {
+        "w": "pillow",
+        "p": "/ˈpɪl.oʊ/",
+        "pos": "noun",
+        "m": "cái gối",
+        "e": "She rested her head on a soft white pillow.",
+        "ev": "Cô ấy tựa đầu lên một chiếc gối trắng mềm mại."
+      },
+      {
+        "w": "blanket",
+        "p": "/ˈblæŋ.kɪt/",
+        "pos": "noun",
+        "m": "cái chăn, mền",
+        "e": "It is cold tonight, so take an extra blanket.",
+        "ev": "Tối nay trời lạnh, nên hãy lấy thêm một chiếc chăn nữa."
+      },
+      {
+        "w": "sheet",
+        "p": "/ʃiːt/",
+        "pos": "noun",
+        "m": "ga trải giường",
+        "e": "We put clean cotton sheets on the guest bed.",
+        "ev": "Chúng tôi trải bộ ga cotton sạch lên giường dành cho khách."
+      },
+      {
+        "w": "wardrobe",
+        "p": "/ˈwɔːr.droʊb/",
+        "pos": "noun",
+        "m": "tủ quần áo",
+        "e": "All of my winter coats hang inside the wooden wardrobe.",
+        "ev": "Tất cả áo khoác mùa đông của tôi đều treo trong tủ quần áo gỗ."
+      },
+      {
+        "w": "desk",
+        "p": "/desk/",
+        "pos": "noun",
+        "m": "bàn làm việc, bàn học",
+        "e": "My laptop and notebooks are neatly arranged on my desk.",
+        "ev": "Máy tính xách tay và vở của tôi được sắp xếp gọn gàng trên bàn học."
+      },
+      {
+        "w": "bookshelf",
+        "p": "/ˈbʊk.ʃelf/",
+        "pos": "noun",
+        "m": "giá sách, kệ sách",
+        "e": "The tall bookshelf in his study is full of novels.",
+        "ev": "Chiếc kệ sách cao trong phòng học của anh ấy chất đầy tiểu thuyết."
+      },
+      {
+        "w": "drawer",
+        "p": "/drɔːr/",
+        "pos": "noun",
+        "m": "ngăn kéo",
+        "e": "You will find the scissors in the top kitchen drawer.",
+        "ev": "Bạn sẽ tìm thấy cái kéo ở ngăn kéo trên cùng trong bếp."
+      },
+      {
+        "w": "mirror",
+        "p": "/ˈmɪr.ər/",
+        "pos": "noun",
+        "m": "cái gương",
+        "e": "He checked his hair in the bathroom mirror.",
+        "ev": "Anh ấy kiểm tra tóc mình trong gương phòng tắm."
+      },
+      {
+        "w": "lamp",
+        "p": "/læmp/",
+        "pos": "noun",
+        "m": "cái đèn bàn, đèn ngủ",
+        "e": "Turn on the bedside lamp if you want to read.",
+        "ev": "Hãy bật đèn đầu giường nếu bạn muốn đọc sách."
+      },
+      {
+        "w": "curtain",
+        "p": "/ˈkɜːr.tən/",
+        "pos": "noun",
+        "m": "rèm cửa",
+        "e": "She closed the curtains to block out the afternoon sun.",
+        "ev": "Cô ấy kéo rèm cửa lại để chắn nắng buổi chiều."
+      },
+      {
+        "w": "carpet",
+        "p": "/ˈkɑːr.pɪt/",
+        "pos": "noun",
+        "m": "thảm trải sàn",
+        "e": "Please take off your shoes before walking on the new carpet.",
+        "ev": "Vui lòng cởi giày trước khi bước lên tấm thảm mới."
+      },
+      {
+        "w": "rug",
+        "p": "/rʌɡ/",
+        "pos": "noun",
+        "m": "tấm thảm nhỏ",
+        "e": "A colorful woven rug lies under the coffee table.",
+        "ev": "Một tấm thảm dệt đầy màu sắc trải dưới bàn trà."
+      },
+      {
+        "w": "clock",
+        "p": "/klɑːk/",
+        "pos": "noun",
+        "m": "đồng hồ treo tường, đồng hồ để bàn",
+        "e": "The wall clock shows that it is almost eight o'clock.",
+        "ev": "Đồng hồ treo tường chỉ gần tám giờ rồi."
+      },
+      {
+        "w": "shelf",
+        "p": "/ʃelf/",
+        "pos": "noun",
+        "m": "cái kệ, giá đỡ",
+        "e": "She placed three potted plants on the wooden shelf.",
+        "ev": "Cô ấy đặt ba chậu cây lên chiếc kệ gỗ."
+      },
+      {
+        "w": "sink",
+        "p": "/sɪŋk/",
+        "pos": "noun",
+        "m": "bồn rửa",
+        "e": "There are some dirty dishes waiting in the kitchen sink.",
+        "ev": "Có vài cái bát đĩa bẩn đang để trong bồn rửa bếp."
+      },
+      {
+        "w": "shower",
+        "p": "/ˈʃaʊ.ər/",
+        "pos": "noun",
+        "m": "vòi hoa sen",
+        "e": "I take a quick warm shower every evening after work.",
+        "ev": "Tôi tắm nhanh bằng nước ấm dưới vòi hoa sen mỗi tối sau giờ làm."
+      },
+      {
+        "w": "bathtub",
+        "p": "/ˈbæθ.tʌb/",
+        "pos": "noun",
+        "m": "bồn tắm",
+        "e": "The hotel bathroom has both a shower and a large bathtub.",
+        "ev": "Phòng tắm khách sạn có cả vòi hoa sen và bồn tắm lớn."
+      },
+      {
+        "w": "toilet",
+        "p": "/ˈtɔɪ.lət/",
+        "pos": "noun",
+        "m": "bồn cầu, nhà vệ sinh",
+        "e": "Excuse me, where is the toilet in this café?",
+        "ev": "Xin lỗi, nhà vệ sinh ở quán cà phê này ở đâu vậy?"
+      },
+      {
+        "w": "fridge",
+        "p": "/frɪdʒ/",
+        "pos": "noun",
+        "m": "tủ lạnh",
+        "e": "Put the fresh milk back in the fridge so it stays cold.",
+        "ev": "Hãy cất sữa tươi lại vào tủ lạnh để giữ lạnh."
+      },
+      {
+        "w": "stove",
+        "p": "/stoʊv/",
+        "pos": "noun",
+        "m": "bếp nấu",
+        "e": "A pot of chicken soup is simmering on the stove.",
+        "ev": "Một nồi súp gà đang sôi liu riu trên bếp."
+      },
+      {
+        "w": "oven",
+        "p": "/ˈʌv.ən/",
+        "pos": "noun",
+        "m": "lò nướng",
+        "e": "The bread smells wonderful while baking in the oven.",
+        "ev": "Bánh mì tỏa mùi thơm tuyệt vời khi đang nướng trong lò."
+      },
+      {
+        "w": "microwave",
+        "p": "/ˈmaɪ.kroʊ.weɪv/",
+        "pos": "noun",
+        "m": "lò vi sóng",
+        "e": "You can heat your lunch in the microwave for two minutes.",
+        "ev": "Bạn có thể hâm nóng bữa trưa trong lò vi sóng trong hai phút."
+      },
+      {
+        "w": "washing machine",
+        "p": "/ˈwɑː.ʃɪŋ məˌʃiːn/",
+        "pos": "noun",
+        "m": "máy giặt",
+        "e": "I put the dirty towels into the washing machine.",
+        "ev": "Tôi cho những chiếc khăn bẩn vào máy giặt."
+      },
+      {
+        "w": "air conditioner",
+        "p": "/ˈer kənˌdɪʃ.ən.ər/",
+        "pos": "noun",
+        "m": "máy điều hòa không khí",
+        "e": "Please turn on the air conditioner because the room is hot.",
+        "ev": "Vui lòng bật điều hòa lên vì trong phòng nóng quá."
+      },
+      {
+        "w": "fan",
+        "p": "/fæn/",
+        "pos": "noun",
+        "m": "cái quạt",
+        "e": "An electric fan helps keep the bedroom cool at night.",
+        "ev": "Một chiếc quạt điện giúp giữ cho phòng ngủ mát mẻ vào ban đêm."
+      },
+      {
+        "w": "key",
+        "p": "/kiː/",
+        "pos": "noun",
+        "m": "chìa khóa",
+        "e": "I left my house key on the small table near the entrance.",
+        "ev": "Tôi để chìa khóa nhà trên chiếc bàn nhỏ gần lối vào."
+      }
+    ]
+  },
+  {
+    "name": "Màu sắc & Hình dạng",
+    "description": "Từ vựng sắc màu, sắc thái, hình khối và họa tiết cơ bản.",
+    "category": "Màu sắc & Hình dạng",
+    "level": "A1",
+    "words": [
+      {
+        "w": "red",
+        "p": "/red/",
+        "pos": "adj",
+        "m": "màu đỏ",
+        "e": "She bought a sweet red apple from the fruit stand.",
+        "ev": "Cô ấy mua một quả táo đỏ ngọt ở quầy trái cây."
+      },
+      {
+        "w": "blue",
+        "p": "/bluː/",
+        "pos": "adj",
+        "m": "màu xanh dương",
+        "e": "The sky is clear and bright blue today.",
+        "ev": "Bầu trời hôm nay trong xanh và tươi sáng."
+      },
+      {
+        "w": "yellow",
+        "p": "/ˈjel.oʊ/",
+        "pos": "adj",
+        "m": "màu vàng",
+        "e": "Sunflowers have big yellow petals.",
+        "ev": "Hoa hướng dương có những cánh hoa lớn màu vàng."
+      },
+      {
+        "w": "green",
+        "p": "/ɡriːn/",
+        "pos": "adj",
+        "m": "màu xanh lá cây",
+        "e": "The park is full of fresh green grass after the rain.",
+        "ev": "Công viên đầy cỏ xanh tươi sau cơn mưa."
+      },
+      {
+        "w": "orange",
+        "p": "/ˈɔːr.ɪndʒ/",
+        "pos": "adj",
+        "m": "màu cam",
+        "e": "He wore a bright orange jacket when riding his bike.",
+        "ev": "Anh ấy mặc một chiếc áo khoác màu cam sáng khi đi xe đạp."
+      },
+      {
+        "w": "purple",
+        "p": "/ˈpɜːr.pəl/",
+        "pos": "adj",
+        "m": "màu tím",
+        "e": "Purple grapes are my favorite afternoon snack.",
+        "ev": "Nho tím là món ăn vặt buổi chiều yêu thích của tôi."
+      },
+      {
+        "w": "pink",
+        "p": "/pɪŋk/",
+        "pos": "adj",
+        "m": "màu hồng",
+        "e": "The cherry trees are covered with soft pink flowers.",
+        "ev": "Những cây hoa anh đào phủ đầy hoa màu hồng dịu."
+      },
+      {
+        "w": "brown",
+        "p": "/braʊn/",
+        "pos": "adj",
+        "m": "màu nâu",
+        "e": "He carries a small brown leather bag to work.",
+        "ev": "Anh ấy mang một chiếc túi da nhỏ màu nâu đi làm."
+      },
+      {
+        "w": "black",
+        "p": "/blæk/",
+        "pos": "adj",
+        "m": "màu đen",
+        "e": "I need a pair of black shoes for the formal dinner.",
+        "ev": "Tôi cần một đôi giày màu đen cho bữa tiệc tối trang trọng."
+      },
+      {
+        "w": "white",
+        "p": "/waɪt/",
+        "pos": "adj",
+        "m": "màu trắng",
+        "e": "Soft white snow covered the entire village overnight.",
+        "ev": "Tuyết trắng mịn phủ kín cả ngôi làng chỉ sau một đêm."
+      },
+      {
+        "w": "gray",
+        "p": "/ɡreɪ/",
+        "pos": "adj",
+        "m": "màu xám",
+        "e": "Dark gray clouds mean it might rain soon.",
+        "ev": "Mây xám đen báo hiệu trời có thể sắp mưa."
+      },
+      {
+        "w": "gold",
+        "p": "/ɡoʊld/",
+        "pos": "adj",
+        "m": "màu vàng kim",
+        "e": "She received a lovely gold watch for her birthday.",
+        "ev": "Cô ấy nhận được một chiếc đồng hồ màu vàng kim xinh xắn vào ngày sinh nhật."
+      },
+      {
+        "w": "silver",
+        "p": "/ˈsɪl.vər/",
+        "pos": "adj",
+        "m": "màu bạc",
+        "e": "A new silver car is parked outside our house.",
+        "ev": "Một chiếc ô tô mới màu bạc đang đỗ bên ngoài nhà chúng tôi."
+      },
+      {
+        "w": "beige",
+        "p": "/beɪʒ/",
+        "pos": "adj",
+        "m": "màu be",
+        "e": "We painted the hallway a warm beige color.",
+        "ev": "Chúng tôi sơn hành lang màu be ấm áp."
+      },
+      {
+        "w": "navy",
+        "p": "/ˈneɪ.vi/",
+        "pos": "adj",
+        "m": "màu xanh hải quân, xanh đen",
+        "e": "Students at this school wear a neat navy uniform.",
+        "ev": "Học sinh ở trường này mặc đồng phục màu xanh hải quân gọn gàng."
+      },
+      {
+        "w": "violet",
+        "p": "/ˈvaɪə.lət/",
+        "pos": "adj",
+        "m": "màu tím hoa cà",
+        "e": "The evening sky turned deep violet before night fell.",
+        "ev": "Bầu trời chiều chuyển sang màu tím thẫm trước khi màn đêm buông xuống."
+      },
+      {
+        "w": "color",
+        "p": "/ˈkʌl.ər/",
+        "pos": "noun",
+        "m": "màu sắc",
+        "e": "What is your favorite color for winter clothes?",
+        "ev": "Màu sắc yêu thích của bạn cho quần áo mùa đông là gì?"
+      },
+      {
+        "w": "dark",
+        "p": "/dɑːrk/",
+        "pos": "adj",
+        "m": "tối, đậm (màu)",
+        "e": "She prefers dark green curtains for her bedroom.",
+        "ev": "Cô ấy thích rèm cửa màu xanh lá đậm cho phòng ngủ của mình."
+      },
+      {
+        "w": "light",
+        "p": "/laɪt/",
+        "pos": "adj",
+        "m": "sáng, nhạt (màu)",
+        "e": "He wore a light blue shirt to the summer party.",
+        "ev": "Anh ấy mặc một chiếc áo sơ mi màu xanh dương nhạt đến bữa tiệc mùa hè."
+      },
+      {
+        "w": "bright",
+        "p": "/braɪt/",
+        "pos": "adj",
+        "m": "tươi sáng, rực rỡ",
+        "e": "The child drew a bright sun in the corner of the page.",
+        "ev": "Đứa trẻ vẽ một ông mặt trời rực rỡ ở góc trang giấy."
+      },
+      {
+        "w": "pale",
+        "p": "/peɪl/",
+        "pos": "adj",
+        "m": "nhạt màu, tái nhợt",
+        "e": "The walls were painted a calm pale yellow.",
+        "ev": "Các bức tường được sơn màu vàng nhạt dịu mắt."
+      },
+      {
+        "w": "colorful",
+        "p": "/ˈkʌl.ər.fəl/",
+        "pos": "adj",
+        "m": "đầy màu sắc, sặc sỡ",
+        "e": "The street market looks very colorful with fresh fruit and flowers.",
+        "ev": "Khu chợ đường phố trông rất rực rỡ sắc màu với hoa quả và hoa tươi."
+      },
+      {
+        "w": "clear",
+        "p": "/klɪr/",
+        "pos": "adj",
+        "m": "trong suốt",
+        "e": "Pour the juice into a tall clear glass.",
+        "ev": "Hãy rót nước ép vào một chiếc ly thủy tinh trong suốt cao."
+      },
+      {
+        "w": "shiny",
+        "p": "/ˈʃaɪ.ni/",
+        "pos": "adj",
+        "m": "sáng bóng, óng ánh",
+        "e": "The little boy found a shiny coin on the sidewalk.",
+        "ev": "Cậu bé nhặt được một đồng xu sáng bóng trên vỉa hè."
+      },
+      {
+        "w": "shade",
+        "p": "/ʃeɪd/",
+        "pos": "noun",
+        "m": "sắc thái màu, độ đậm nhạt của màu",
+        "e": "This scarf comes in three different shades of blue.",
+        "ev": "Chiếc khăn choàng này có ba sắc thái xanh dương khác nhau."
+      },
+      {
+        "w": "rainbow",
+        "p": "/ˈreɪn.boʊ/",
+        "pos": "noun",
+        "m": "cầu vồng",
+        "e": "A beautiful rainbow appeared in the sky after the storm.",
+        "ev": "Một chiếc cầu vồng tuyệt đẹp xuất hiện trên bầu trời sau cơn bão."
+      },
+      {
+        "w": "shape",
+        "p": "/ʃeɪp/",
+        "pos": "noun",
+        "m": "hình dạng",
+        "e": "These cookies come in many fun shapes for children.",
+        "ev": "Những chiếc bánh quy này có nhiều hình dạng vui mắt dành cho trẻ em."
+      },
+      {
+        "w": "circle",
+        "p": "/ˈsɜːr.kəl/",
+        "pos": "noun",
+        "m": "hình tròn",
+        "e": "The children sat in a big circle on the classroom floor.",
+        "ev": "Các em nhỏ ngồi thành một vòng tròn lớn trên sàn lớp học."
+      },
+      {
+        "w": "round",
+        "p": "/raʊnd/",
+        "pos": "adj",
+        "m": "tròn, có hình tròn",
+        "e": "We ate dinner together at a round wooden table.",
+        "ev": "Chúng tôi ăn tối cùng nhau quanh một chiếc bàn gỗ tròn."
+      },
+      {
+        "w": "square",
+        "p": "/skwer/",
+        "pos": "noun",
+        "m": "hình vuông",
+        "e": "A square has four equal sides and four right corners.",
+        "ev": "Hình vuông có bốn cạnh bằng nhau và bốn góc vuông."
+      },
+      {
+        "w": "rectangle",
+        "p": "/ˈrek.tæŋ.ɡəl/",
+        "pos": "noun",
+        "m": "hình chữ nhật",
+        "e": "Most doors and phone screens have the shape of a rectangle.",
+        "ev": "Hầu hết các cánh cửa và màn hình điện thoại đều có dạng hình chữ nhật."
+      },
+      {
+        "w": "triangle",
+        "p": "/ˈtraɪ.æŋ.ɡəl/",
+        "pos": "noun",
+        "m": "hình tam giác",
+        "e": "She cut the sandwich in half to make two triangles.",
+        "ev": "Cô ấy cắt đôi chiếc bánh mì kẹp để tạo thành hai hình tam giác."
+      },
+      {
+        "w": "oval",
+        "p": "/ˈoʊ.vəl/",
+        "pos": "noun",
+        "m": "hình bầu dục, hình trái xoan",
+        "e": "An egg looks like a smooth oval.",
+        "ev": "Một quả trứng trông giống như một hình bầu dục trơn nhẵn."
+      },
+      {
+        "w": "star",
+        "p": "/stɑːr/",
+        "pos": "noun",
+        "m": "hình ngôi sao",
+        "e": "The teacher drew a gold star on the top of my homework.",
+        "ev": "Cô giáo vẽ một ngôi sao vàng ở đầu bài tập về nhà của tôi."
+      },
+      {
+        "w": "heart",
+        "p": "/hɑːrt/",
+        "pos": "noun",
+        "m": "hình trái tim",
+        "e": "She folded the red paper into a neat heart for her mom.",
+        "ev": "Cô bé gấp tờ giấy đỏ thành hình trái tim xinh xắn tặng mẹ."
+      },
+      {
+        "w": "diamond",
+        "p": "/ˈdaɪə.mənd/",
+        "pos": "noun",
+        "m": "hình thoi",
+        "e": "The kite flying in the wind is shaped like a diamond.",
+        "ev": "Con diều đang bay trong gió có hình thoi."
+      },
+      {
+        "w": "cube",
+        "p": "/kjuːb/",
+        "pos": "noun",
+        "m": "hình lập phương",
+        "e": "Please put two ice cubes into my iced tea.",
+        "ev": "Làm ơn cho hai viên đá hình lập phương vào ly trà đá của tôi."
+      },
+      {
+        "w": "cone",
+        "p": "/koʊn/",
+        "pos": "noun",
+        "m": "hình nón",
+        "e": "He ordered a scoop of vanilla ice cream in a crisp cone.",
+        "ev": "Cậu ấy gọi một viên kem vani đựng trong chiếc ốc quế hình nón giòn rụm."
+      },
+      {
+        "w": "line",
+        "p": "/laɪn/",
+        "pos": "noun",
+        "m": "đường thẳng, đường kẻ",
+        "e": "Use a ruler to draw a neat line across the paper.",
+        "ev": "Hãy dùng thước để kẻ một đường thẳng gọn gàng ngang qua tờ giấy."
+      },
+      {
+        "w": "corner",
+        "p": "/ˈkɔːr.nər/",
+        "pos": "noun",
+        "m": "góc",
+        "e": "Write your name in the top right corner of the page.",
+        "ev": "Hãy viết tên bạn vào góc trên bên phải của trang giấy."
+      },
+      {
+        "w": "edge",
+        "p": "/edʒ/",
+        "pos": "noun",
+        "m": "cạnh, mép, rìa",
+        "e": "Do not put your glass too close to the edge of the table.",
+        "ev": "Đừng đặt ly nước quá sát mép bàn."
+      },
+      {
+        "w": "flat",
+        "p": "/flæt/",
+        "pos": "adj",
+        "m": "phẳng, bằng phẳng",
+        "e": "Place the notebook on a flat surface before writing.",
+        "ev": "Hãy đặt quyển vở lên một bề mặt phẳng trước khi viết."
+      },
+      {
+        "w": "straight",
+        "p": "/streɪt/",
+        "pos": "adj",
+        "m": "thẳng",
+        "e": "It is hard to draw a straight line without a ruler.",
+        "ev": "Thật khó để vẽ một đường thẳng mà không có thước kẻ."
+      },
+      {
+        "w": "curved",
+        "p": "/kɜːrvd/",
+        "pos": "adj",
+        "m": "cong",
+        "e": "The bridge has a graceful curved arch over the water.",
+        "ev": "Cây cầu có một vòm cong duyên dáng bắc qua mặt nước."
+      },
+      {
+        "w": "pattern",
+        "p": "/ˈpæt.ərn/",
+        "pos": "noun",
+        "m": "họa tiết, hoa văn",
+        "e": "I really like the simple flower pattern on your dress.",
+        "ev": "Tôi rất thích họa tiết hoa đơn giản trên chiếc váy của bạn."
+      },
+      {
+        "w": "stripe",
+        "p": "/straɪp/",
+        "pos": "noun",
+        "m": "đường sọc, vằn",
+        "e": "The football jersey has red and white stripes.",
+        "ev": "Chiếc áo đấu bóng đá có các đường sọc đỏ và trắng."
+      },
+      {
+        "w": "striped",
+        "p": "/straɪpt/",
+        "pos": "adj",
+        "m": "có sọc, kẻ sọc",
+        "e": "He bought a blue and white striped T-shirt for the beach.",
+        "ev": "Anh ấy mua một chiếc áo phông kẻ sọc xanh trắng để đi biển."
+      },
+      {
+        "w": "dot",
+        "p": "/dɑːt/",
+        "pos": "noun",
+        "m": "chấm tròn",
+        "e": "Her umbrella is dark blue with tiny white dots.",
+        "ev": "Chiếc ô của cô ấy màu xanh đậm với những chấm tròn trắng nhỏ."
+      },
+      {
+        "w": "checked",
+        "p": "/tʃekt/",
+        "pos": "adj",
+        "m": "kẻ ca-rô, kẻ ô vuông",
+        "e": "We spread a red checked cloth on the grass for our picnic.",
+        "ev": "Chúng tôi trải một tấm khăn kẻ ca-rô đỏ lên bãi cỏ cho buổi dã ngoại."
+      }
+    ]
+  },
+  {
+    "name": "Cơ thể người",
+    "description": "Từ vựng các bộ phận trên cơ thể người từ đầu đến chân và cơ quan nội tạng.",
+    "category": "Cơ thể người",
+    "level": "A1",
+    "words": [
+      {
+        "w": "body",
+        "p": "/ˈbɑː.di/",
+        "pos": "noun",
+        "m": "cơ thể",
+        "e": "Regular exercise keeps your body strong and healthy.",
+        "ev": "Tập thể dục đều đặn giữ cho cơ thể bạn khỏe mạnh và dẻo dai."
+      },
+      {
+        "w": "head",
+        "p": "/hed/",
+        "pos": "noun",
+        "m": "cái đầu",
+        "e": "Always wear a helmet to protect your head when cycling.",
+        "ev": "Luôn đội mũ bảo hiểm để bảo vệ đầu khi đi xe đạp."
+      },
+      {
+        "w": "hair",
+        "p": "/her/",
+        "pos": "noun",
+        "m": "tóc",
+        "e": "She washes and brushes her long black hair every evening.",
+        "ev": "Cô ấy gội và chải mái tóc đen dài của mình mỗi tối."
+      },
+      {
+        "w": "face",
+        "p": "/feɪs/",
+        "pos": "noun",
+        "m": "khuôn mặt",
+        "e": "I wash my face with cool water every morning.",
+        "ev": "Tôi rửa mặt bằng nước mát mỗi sáng."
+      },
+      {
+        "w": "forehead",
+        "p": "/ˈfɔːr.hed/",
+        "pos": "noun",
+        "m": "cái trán",
+        "e": "My mom touched my forehead to check if I had a fever.",
+        "ev": "Mẹ chạm vào trán tôi để kiểm tra xem tôi có bị sốt không."
+      },
+      {
+        "w": "eye",
+        "p": "/aɪ/",
+        "pos": "noun",
+        "m": "con mắt",
+        "e": "Close your eyes and take a deep breath to relax.",
+        "ev": "Hãy nhắm mắt lại và hít thở sâu để thư giãn."
+      },
+      {
+        "w": "eyebrow",
+        "p": "/ˈaɪ.braʊ/",
+        "pos": "noun",
+        "m": "lông mày",
+        "e": "He raised one eyebrow in surprise when he heard the news.",
+        "ev": "Anh ấy nhướn một bên lông mày tỏ vẻ ngạc nhiên khi nghe tin."
+      },
+      {
+        "w": "ear",
+        "p": "/ɪr/",
+        "pos": "noun",
+        "m": "cái tai",
+        "e": "She whispered a funny secret into her friend's ear.",
+        "ev": "Cô ấy thì thầm một bí mật hài hước vào tai bạn mình."
+      },
+      {
+        "w": "nose",
+        "p": "/noʊz/",
+        "pos": "noun",
+        "m": "cái mũi",
+        "e": "My nose gets red whenever I walk outside in cold weather.",
+        "ev": "Mũi tôi đỏ ửng lên mỗi khi đi ra ngoài trời lạnh."
+      },
+      {
+        "w": "cheek",
+        "p": "/tʃiːk/",
+        "pos": "noun",
+        "m": "gò má, cái má",
+        "e": "The baby has soft pink cheeks and a bright smile.",
+        "ev": "Em bé có đôi má hồng mềm mại và nụ cười rạng rỡ."
+      },
+      {
+        "w": "mouth",
+        "p": "/maʊθ/",
+        "pos": "noun",
+        "m": "cái miệng",
+        "e": "Cover your mouth when you cough or sneeze.",
+        "ev": "Hãy che miệng lại khi bạn ho hoặc hắt hơi."
+      },
+      {
+        "w": "lip",
+        "p": "/lɪp/",
+        "pos": "noun",
+        "m": "đôi môi, bờ môi",
+        "e": "Use lip balm in winter so your lips do not get dry.",
+        "ev": "Hãy dùng son dưỡng vào mùa đông để môi bạn không bị khô."
+      },
+      {
+        "w": "tooth",
+        "p": "/tuːθ/",
+        "pos": "noun",
+        "m": "cái răng",
+        "e": "Brush your teeth twice a day to keep them clean.",
+        "ev": "Hãy đánh răng hai lần mỗi ngày để giữ răng sạch sẽ."
+      },
+      {
+        "w": "tongue",
+        "p": "/tʌŋ/",
+        "pos": "noun",
+        "m": "cái lưỡi",
+        "e": "Be careful not to burn your tongue on the hot soup.",
+        "ev": "Cẩn thận kẻo bị bỏng lưỡi vì bát súp nóng."
+      },
+      {
+        "w": "chin",
+        "p": "/tʃɪn/",
+        "pos": "noun",
+        "m": "cái cằm",
+        "e": "He rested his chin on his hand while thinking.",
+        "ev": "Anh ấy chống cằm lên tay trong khi suy nghĩ."
+      },
+      {
+        "w": "neck",
+        "p": "/nek/",
+        "pos": "noun",
+        "m": "cái cổ",
+        "e": "She wrapped a warm wool scarf around her neck.",
+        "ev": "Cô ấy quấn một chiếc khăn len ấm quanh cổ."
+      },
+      {
+        "w": "throat",
+        "p": "/θroʊt/",
+        "pos": "noun",
+        "m": "cổ họng",
+        "e": "Drink some warm honey tea if you have a sore throat.",
+        "ev": "Hãy uống một ít trà mật ong ấm nếu bạn bị đau họng."
+      },
+      {
+        "w": "shoulder",
+        "p": "/ˈʃoʊl.dər/",
+        "pos": "noun",
+        "m": "bờ vai",
+        "e": "He carried his heavy backpack over one shoulder.",
+        "ev": "Anh ấy đeo chiếc ba lô nặng trên một bên vai."
+      },
+      {
+        "w": "chest",
+        "p": "/tʃest/",
+        "pos": "noun",
+        "m": "ngực, lồng ngực",
+        "e": "The doctor listened to my chest during the checkup.",
+        "ev": "Bác sĩ nghe nhịp tim và phổi ở ngực tôi trong buổi khám sức khỏe."
+      },
+      {
+        "w": "back",
+        "p": "/bæk/",
+        "pos": "noun",
+        "m": "cái lưng",
+        "e": "Sitting all day at a computer can make your back ache.",
+        "ev": "Ngồi cả ngày trước máy tính có thể khiến lưng bạn bị đau."
+      },
+      {
+        "w": "waist",
+        "p": "/weɪst/",
+        "pos": "noun",
+        "m": "vòng eo, thắt lưng",
+        "e": "She tied a narrow belt neatly around her waist.",
+        "ev": "Cô ấy thắt một chiếc dây lưng mảnh gọn gàng quanh eo."
+      },
+      {
+        "w": "stomach",
+        "p": "/ˈstʌm.ək/",
+        "pos": "noun",
+        "m": "bụng, dạ dày",
+        "e": "Do not go swimming right after eating on a full stomach.",
+        "ev": "Đừng đi bơi ngay sau khi ăn no căng bụng."
+      },
+      {
+        "w": "arm",
+        "p": "/ɑːrm/",
+        "pos": "noun",
+        "m": "cánh tay",
+        "e": "She held the sleeping puppy gently in her arms.",
+        "ev": "Cô ấy bế chú cún đang ngủ nhẹ nhàng trong vòng tay."
+      },
+      {
+        "w": "elbow",
+        "p": "/ˈel.boʊ/",
+        "pos": "noun",
+        "m": "khuỷu tay",
+        "e": "Please keep your elbows off the table during dinner.",
+        "ev": "Đừng chống khuỷu tay lên bàn trong bữa tối nhé."
+      },
+      {
+        "w": "wrist",
+        "p": "/rɪst/",
+        "pos": "noun",
+        "m": "cổ tay",
+        "e": "He always wears a simple watch on his left wrist.",
+        "ev": "Anh ấy luôn đeo một chiếc đồng hồ đơn giản trên cổ tay trái."
+      },
+      {
+        "w": "hand",
+        "p": "/hænd/",
+        "pos": "noun",
+        "m": "bàn tay",
+        "e": "Wash your hands with soap before every meal.",
+        "ev": "Hãy rửa tay bằng xà phòng trước mỗi bữa ăn."
+      },
+      {
+        "w": "palm",
+        "p": "/pɑːm/",
+        "pos": "noun",
+        "m": "lòng bàn tay",
+        "e": "She opened her palm to show me the small seashell.",
+        "ev": "Cô ấy xòe lòng bàn tay ra cho tôi xem vỏ sò nhỏ."
+      },
+      {
+        "w": "finger",
+        "p": "/ˈfɪŋ.ɡər/",
+        "pos": "noun",
+        "m": "ngón tay",
+        "e": "Each human hand has four fingers and one thumb.",
+        "ev": "Mỗi bàn tay người có bốn ngón tay và một ngón cái."
+      },
+      {
+        "w": "thumb",
+        "p": "/θʌm/",
+        "pos": "noun",
+        "m": "ngón tay cái",
+        "e": "He gave me a big thumbs-up to say good job.",
+        "ev": "Anh ấy giơ ngón tay cái lên khen tôi làm tốt lắm."
+      },
+      {
+        "w": "nail",
+        "p": "/neɪl/",
+        "pos": "noun",
+        "m": "móng tay, móng chân",
+        "e": "Keep your fingernails short and clean.",
+        "ev": "Hãy giữ cho móng tay của bạn ngắn và sạch sẽ."
+      },
+      {
+        "w": "hip",
+        "p": "/hɪp/",
+        "pos": "noun",
+        "m": "hông",
+        "e": "Stand with your hands on your hips and stretch slowly.",
+        "ev": "Hãy đứng chống tay lên hông và giãn cơ chậm rãi."
+      },
+      {
+        "w": "leg",
+        "p": "/leɡ/",
+        "pos": "noun",
+        "m": "chân, cẳng chân",
+        "e": "My legs felt tired after hiking up the tall hill.",
+        "ev": "Đôi chân tôi thấy mỏi sau khi leo lên ngọn đồi cao."
+      },
+      {
+        "w": "thigh",
+        "p": "/θaɪ/",
+        "pos": "noun",
+        "m": "đùi",
+        "e": "Cycling is a great workout for your thigh muscles.",
+        "ev": "Đạp xe là bài tập tuyệt vời cho cơ đùi của bạn."
+      },
+      {
+        "w": "knee",
+        "p": "/niː/",
+        "pos": "noun",
+        "m": "đầu gối",
+        "e": "The little boy scraped his knee when he fell off his bike.",
+        "ev": "Cậu bé bị trầy đầu gối khi ngã xe đạp."
+      },
+      {
+        "w": "calf",
+        "p": "/kæf/",
+        "pos": "noun",
+        "m": "bắp chân",
+        "e": "Stretch your calves gently before you go for a run.",
+        "ev": "Hãy giãn cơ bắp chân nhẹ nhàng trước khi đi chạy bộ."
+      },
+      {
+        "w": "ankle",
+        "p": "/ˈæŋ.kəl/",
+        "pos": "noun",
+        "m": "mắt cá chân, cổ chân",
+        "e": "She twisted her ankle while playing tennis yesterday.",
+        "ev": "Cô ấy bị trẹo cổ chân khi chơi quần vợt hôm qua."
+      },
+      {
+        "w": "foot",
+        "p": "/fʊt/",
+        "pos": "noun",
+        "m": "bàn chân",
+        "e": "Put on thick socks to keep your feet warm in winter.",
+        "ev": "Hãy đi tất dày để giữ ấm bàn chân vào mùa đông."
+      },
+      {
+        "w": "heel",
+        "p": "/hiːl/",
+        "pos": "noun",
+        "m": "gót chân",
+        "e": "These new leather shoes rubbed against my heel.",
+        "ev": "Đôi giày da mới này cọ vào gót chân tôi."
+      },
+      {
+        "w": "toe",
+        "p": "/toʊ/",
+        "pos": "noun",
+        "m": "ngón chân",
+        "e": "I accidentally bumped my big toe against the bed.",
+        "ev": "Tôi vô tình đá ngón chân cái vào cạnh giường."
+      },
+      {
+        "w": "skin",
+        "p": "/skɪn/",
+        "pos": "noun",
+        "m": "làn da",
+        "e": "Wear sunscreen to protect your skin on sunny days.",
+        "ev": "Hãy thoa kem chống nắng để bảo vệ da vào những ngày nắng."
+      },
+      {
+        "w": "bone",
+        "p": "/boʊn/",
+        "pos": "noun",
+        "m": "xương",
+        "e": "Drinking milk gives you calcium for strong bones.",
+        "ev": "Uống sữa cung cấp canxi giúp xương chắc khỏe."
+      },
+      {
+        "w": "muscle",
+        "p": "/ˈmʌs.əl/",
+        "pos": "noun",
+        "m": "cơ bắp",
+        "e": "Swimming uses almost every major muscle in the body.",
+        "ev": "Bơi lội vận động hầu hết mọi nhóm cơ chính trên cơ thể."
+      },
+      {
+        "w": "blood",
+        "p": "/blʌd/",
+        "pos": "noun",
+        "m": "máu",
+        "e": "The heart pumps blood to every part of the human body.",
+        "ev": "Tim bơm máu đến mọi bộ phận của cơ thể con người."
+      },
+      {
+        "w": "brain",
+        "p": "/breɪn/",
+        "pos": "noun",
+        "m": "bộ não",
+        "e": "Getting enough sleep helps your brain remember new things.",
+        "ev": "Ngủ đủ giấc giúp bộ não ghi nhớ những điều mới tốt hơn."
+      },
+      {
+        "w": "heart",
+        "p": "/hɑːrt/",
+        "pos": "noun",
+        "m": "trái tim",
+        "e": "My heart beats faster when I run up the stairs.",
+        "ev": "Tim tôi đập nhanh hơn khi chạy lên cầu thang."
+      },
+      {
+        "w": "lung",
+        "p": "/lʌŋ/",
+        "pos": "noun",
+        "m": "lá phổi",
+        "e": "Clean mountain air feels wonderful in your lungs.",
+        "ev": "Không khí núi non trong lành thật dễ chịu khi hít vào phổi."
+      },
+      {
+        "w": "liver",
+        "p": "/ˈlɪv.ər/",
+        "pos": "noun",
+        "m": "lá gan",
+        "e": "The liver helps clean harmful substances from your blood.",
+        "ev": "Gan giúp lọc sạch các chất có hại ra khỏi máu."
+      },
+      {
+        "w": "kidney",
+        "p": "/ˈkɪd.ni/",
+        "pos": "noun",
+        "m": "quả thận",
+        "e": "Drinking plenty of water every day keeps your kidneys healthy.",
+        "ev": "Uống nhiều nước mỗi ngày giúp thận của bạn khỏe mạnh."
+      },
+      {
+        "w": "spine",
+        "p": "/spaɪn/",
+        "pos": "noun",
+        "m": "cột sống, xương sống",
+        "e": "Sit up straight to support your spine while studying.",
+        "ev": "Hãy ngồi thẳng lưng để bảo vệ cột sống khi học bài."
+      },
+      {
+        "w": "nerve",
+        "p": "/nɜːrv/",
+        "pos": "noun",
+        "m": "dây thần kinh",
+        "e": "Nerves carry quick signals between your brain and your hands.",
+        "ev": "Các dây thần kinh truyền tín hiệu nhanh chóng giữa não và bàn tay của bạn."
+      }
+    ]
+  }
+]

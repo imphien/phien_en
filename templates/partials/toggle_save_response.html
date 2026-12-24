@@ -1,0 +1,11 @@
+{% if from_my %}
+{% include "partials/my_decks_section.html" %}
+<article id="library-deck-{{ summary.deck.id }}" hx-swap-oob="innerHTML">
+    {% include "partials/deck_card_inner.html" %}
+</article>
+{% else %}
+{% include "partials/deck_card.html" %}
+<div id="my-decks-section" hx-swap-oob="innerHTML">
+    {% include "partials/my_decks_inner.html" %}
+</div>
+{% endif %}

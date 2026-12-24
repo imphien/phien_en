@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Các từ cần ôn — phien_en{% endblock %}
+
+{% block content %}
+<header class="mb-7 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold ff-heading">Các từ cần ôn</h1>
+        <p class="mt-1 text-sm ff-body">
+            Các từ chưa thành thạo sẽ tự động xuất hiện ở đây đúng theo mốc thời gian hẹn ôn.
+        </p>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <a href="/review" class="ff-pill-secondary px-4 py-2 text-xs">
+            Cập nhật thời gian
+        </a>
+        <a href="/" class="ff-pill-muted px-4 py-2 text-xs">
+            &larr; Về Từ vựng
+        </a>
+    </div>
+</header>
+
+<!-- Stats & Status Overview (ForumFlash aesthetic inspired by user's screenshot) -->
+<section class="ff-surface p-6 sm:p-8 mb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: Thống Kê Học Tập -->
+        <div class="lg:col-span-6 space-y-5">
+            <h2 class="text-lg font-extrabold ff-heading">Thống kê học tập</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex items-center gap-3 rounded-2xl bg-[#faf9f6] border px-4 py-3.5" style="border-color: var(--ff-border);">
+                    <div class="h-10 w-10 rounded-full bg-[#eaf6f4] text-[#0a3d3b] flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium ff-muted">Đã học</div>
+                        <div class="text-xl font-extrabold ff-heading">{{ stats.studied_cards }}</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-2xl bg-[#fff8ed] border border-[#f8dfba] px-4 py-3.5">
+                    <div class="h-10 w-10 rounded-full bg-[#fef3c7] text-[#b45309] flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium text-[#92400e]">Đến hạn</div>
+                        <div class="text-xl font-extrabold text-[#b45309]">{{ stats.due_now }}</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-2xl bg-[#faf9f6] border px-4 py-3.5" style="border-color: var(--ff-border);">
+                    <div class="h-10 w-10 rounded-full bg-[#e8f0fe] text-[#1d4ed8] flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium ff-muted">Lần ôn tập</div>
+                        <div class="text-xl font-extrabold ff-heading">{{ stats.total_reviews }}</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-2xl bg-[#faf9f6] border px-4 py-3.5" style="border-color: var(--ff-border);">
+                    <div class="h-10 w-10 rounded-full bg-[#dff5ee] text-[#0e6b5c] flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium ff-muted">Độ chính xác</div>
+                        <div class="text-xl font-extrabold text-[#0e6b5c]">{{ stats.accuracy_overall }}%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                {% if stats.due_now > 0 %}
+                <a href="/study" class="ff-pill-primary flex-1 py-3 px-6 text-sm">
+                    <span>ÔN TẬP NGAY</span>
+                    <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-extrabold">{{ stats.due_now }}</span>
+                </a>
+                {% else %}
+                <span class="ff-pill-muted flex-1 py-3 px-6 text-sm cursor-default">
+                    Chưa có từ đến hạn ngay (0)
+                </span>
+                {% endif %}
+
+                {% if stats.upcoming_review > 0 %}
+                <a href="/study?cram=1" class="ff-pill-secondary py-3 px-5 text-xs">
+                    Ôn sớm ({{ stats.due_now + stats.upcoming_review }})
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right: Trạng thái Từ vựng (clickable columns) -->
+        <div class="lg:col-span-6 lg:border-l lg:pl-8" style="border-color: var(--ff-border);">
+            <h2 class="text-lg font-extrabold ff-heading mb-4">Trạng thái từ vựng</h2>
+
+            <div class="grid grid-cols-4 gap-3 items-end h-44 pt-4">
+                <button type="button"
+                        hx-get="/review/list?filter=learning"
+                        hx-target="#review-list-container"
+                        hx-swap="innerHTML"
+                        class="group flex flex-col items-center justify-end h-full cursor-pointer">
+                    <div class="w-full rounded-t-xl bg-[#1eb8a6] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                         style="height: {{ stats.bar_height(stats.learning_cards) }}%; min-height: 2rem;">
+                        {{ stats.learning_cards }}
+                    </div>
+                    <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Đang học</span>
+                </button>
+
+                <button type="button"
+                        hx-get="/review/list?filter=review"
+                        hx-target="#review-list-container"
+                        hx-swap="innerHTML"
+                        class="group flex flex-col items-center justify-end h-full cursor-pointer">
+                    <div class="w-full rounded-t-xl bg-[#2563eb] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                         style="height: {{ stats.bar_height(stats.review_cards) }}%; min-height: 2rem;">
+                        {{ stats.review_cards }}
+                    </div>
+                    <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Đang ôn tập</span>
+                </button>
+
+                <button type="button"
+                        hx-get="/review/list?filter=mastered"
+                        hx-target="#review-list-container"
+                        hx-swap="innerHTML"
+                        class="group flex flex-col items-center justify-end h-full cursor-pointer">
+                    <div class="w-full rounded-t-xl bg-[#0a3d3b] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                         style="height: {{ stats.bar_height(stats.mastered_cards) }}%; min-height: 2rem;">
+                        {{ stats.mastered_cards }}
+                    </div>
+                    <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Thành thạo</span>
+                </button>
+
+                <button type="button"
+                        hx-get="/review/list?filter=all_studied"
+                        hx-target="#review-list-container"
+                        hx-swap="innerHTML"
+                        class="group flex flex-col items-center justify-end h-full cursor-pointer">
+                    <div class="w-full rounded-t-xl bg-[#e05252] text-white font-extrabold text-sm flex items-center justify-center transition group-hover:opacity-90"
+                         style="height: {{ stats.bar_height(stats.studied_cards) }}%; min-height: 2rem;">
+                        {{ stats.studied_cards }}
+                    </div>
+                    <span class="mt-2 text-xs font-semibold ff-body group-hover:text-[#0a3d3b]">Tổng đã học</span>
+                </button>
+            </div>
+
+            <p class="mt-3 text-center text-xs ff-muted">Bấm vào một cột để xem danh sách từ</p>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Tabs + Live Word Table -->
+<section class="ff-surface overflow-hidden">
+    <div class="border-b px-5 py-4 flex flex-wrap items-center justify-between gap-2 bg-[#fcfcfb]"
+         style="border-color: var(--ff-border);">
+        <div class="flex flex-wrap items-center gap-2" id="review-filter-tabs">
+            <button type="button"
+                    onclick="setActiveReviewTab(this)"
+                    hx-get="/review/list?filter=pending"
+                    hx-target="#review-list-container"
+                    hx-swap="innerHTML"
+                    class="ff-level-pill {% if active_filter == "pending" %}ff-level-pill-active{% endif %}">
+                Tất cả cần ôn ({{ stats.due_now + stats.upcoming_review }})
+            </button>
+            <button type="button"
+                    onclick="setActiveReviewTab(this)"
+                    hx-get="/review/list?filter=due"
+                    hx-target="#review-list-container"
+                    hx-swap="innerHTML"
+                    class="ff-level-pill {% if active_filter == "due" %}ff-level-pill-active{% endif %}">
+                Đến hạn ngay ({{ stats.due_now }})
+            </button>
+            <button type="button"
+                    onclick="setActiveReviewTab(this)"
+                    hx-get="/review/list?filter=upcoming"
+                    hx-target="#review-list-container"
+                    hx-swap="innerHTML"
+                    class="ff-level-pill {% if active_filter == "upcoming" %}ff-level-pill-active{% endif %}">
+                Chờ đến giờ ({{ stats.upcoming_review }})
+            </button>
+            <button type="button"
+                    onclick="setActiveReviewTab(this)"
+                    hx-get="/review/list?filter=mastered"
+                    hx-target="#review-list-container"
+                    hx-swap="innerHTML"
+                    class="ff-level-pill {% if active_filter == "mastered" %}ff-level-pill-active{% endif %}">
+                Đã thành thạo ({{ stats.mastered_cards }})
+            </button>
+        </div>
+    </div>
+
+    <div id="review-list-container">
+        {% include "partials/review_word_list.html" %}
+    </div>
+</section>
+{% endblock %}

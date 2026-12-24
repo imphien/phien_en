@@ -1,0 +1,2010 @@
+[
+  {
+    "name": "Du lịch",
+    "description": "Từ vựng đặt vé, sân bay, khách sạn, tham quan và trải nghiệm du lịch.",
+    "category": "Du lịch",
+    "level": "A2",
+    "words": [
+      {
+        "w": "passport",
+        "p": "/ˈpɑːspɔːrt/",
+        "pos": "noun",
+        "m": "hộ chiếu",
+        "e": "Don't forget to bring your passport to the airport.",
+        "ev": "Đừng quên mang theo hộ chiếu đến sân bay nhé."
+      },
+      {
+        "w": "visa",
+        "p": "/ˈviːzə/",
+        "pos": "noun",
+        "m": "thị thực, visa",
+        "e": "I need to apply for a tourist visa before visiting Japan.",
+        "ev": "Tôi cần xin thị thực du lịch trước khi đến thăm Nhật Bản."
+      },
+      {
+        "w": "luggage",
+        "p": "/ˈlʌɡɪdʒ/",
+        "pos": "noun",
+        "m": "hành lý",
+        "e": "Passengers can check in two pieces of luggage for free.",
+        "ev": "Hành khách có thể ký gửi miễn phí hai kiện hành lý."
+      },
+      {
+        "w": "suitcase",
+        "p": "/ˈsuːtkeɪs/",
+        "pos": "noun",
+        "m": "va li",
+        "e": "She packed all her summer clothes into a large suitcase.",
+        "ev": "Cô ấy xếp tất cả quần áo mùa hè vào một chiếc va li lớn."
+      },
+      {
+        "w": "backpack",
+        "p": "/ˈbækpæk/",
+        "pos": "noun",
+        "m": "ba lô",
+        "e": "He travels across Europe with just a light backpack.",
+        "ev": "Anh ấy đi du lịch khắp châu Âu chỉ với một chiếc ba lô nhẹ."
+      },
+      {
+        "w": "ticket",
+        "p": "/ˈtɪkɪt/",
+        "pos": "noun",
+        "m": "vé",
+        "e": "We bought round-trip tickets to Da Nang last week.",
+        "ev": "Chúng tôi đã mua vé khứ hồi đi Đà Nẵng vào tuần trước."
+      },
+      {
+        "w": "boarding pass",
+        "p": "/ˈbɔːrdɪŋ pæs/",
+        "pos": "noun",
+        "m": "thẻ lên máy bay",
+        "e": "Please show your boarding pass at gate twelve.",
+        "ev": "Vui lòng xuất trình thẻ lên máy bay của bạn tại cổng số mười hai."
+      },
+      {
+        "w": "flight",
+        "p": "/flaɪt/",
+        "pos": "noun",
+        "m": "chuyến bay",
+        "e": "Our flight to Singapore leaves at nine o'clock tomorrow morning.",
+        "ev": "Chuyến bay của chúng tôi đến Singapore khởi hành lúc chín giờ sáng mai."
+      },
+      {
+        "w": "airport",
+        "p": "/ˈerpɔːrt/",
+        "pos": "noun",
+        "m": "sân bay",
+        "e": "We should arrive at the airport two hours before departure.",
+        "ev": "Chúng ta nên đến sân bay trước giờ khởi hành hai tiếng."
+      },
+      {
+        "w": "terminal",
+        "p": "/ˈtɜːrmɪnl/",
+        "pos": "noun",
+        "m": "nhà ga sân bay",
+        "e": "International flights depart from Terminal 2.",
+        "ev": "Các chuyến bay quốc tế khởi hành từ Nhà ga số 2."
+      },
+      {
+        "w": "departure",
+        "p": "/dɪˈpɑːrtʃər/",
+        "pos": "noun",
+        "m": "sự khởi hành",
+        "e": "Check the screen to see the exact departure time.",
+        "ev": "Hãy xem màn hình để biết thời gian khởi hành chính xác."
+      },
+      {
+        "w": "arrival",
+        "p": "/əˈraɪvl/",
+        "pos": "noun",
+        "m": "sự đến nơi",
+        "e": "My parents waited for me at the arrival hall.",
+        "ev": "Bố mẹ tôi đã đợi tôi ở sảnh đến."
+      },
+      {
+        "w": "delay",
+        "p": "/dɪˈleɪ/",
+        "pos": "noun",
+        "m": "sự chậm trễ, hoãn chuyến",
+        "e": "There was a two-hour delay because of the heavy storm.",
+        "ev": "Chuyến bay bị hoãn hai tiếng do cơn bão lớn."
+      },
+      {
+        "w": "customs",
+        "p": "/ˈkʌstəmz/",
+        "pos": "noun",
+        "m": "hải quan",
+        "e": "It took us twenty minutes to go through customs.",
+        "ev": "Chúng tôi mất hai mươi phút để đi qua khu vực hải quan."
+      },
+      {
+        "w": "check in",
+        "p": "/tʃek ɪn/",
+        "pos": "phrasal verb",
+        "m": "làm thủ tục lên máy bay hoặc nhận phòng",
+        "e": "You can check in online to save time at the counter.",
+        "ev": "Bạn có thể làm thủ tục trực tuyến để tiết kiệm thời gian ở quầy."
+      },
+      {
+        "w": "check out",
+        "p": "/tʃek aʊt/",
+        "pos": "phrasal verb",
+        "m": "trả phòng khách sạn",
+        "e": "Guests must check out of their rooms before noon.",
+        "ev": "Khách phải trả phòng trước mười hai giờ trưa."
+      },
+      {
+        "w": "reservation",
+        "p": "/ˌrezərˈveɪʃn/",
+        "pos": "noun",
+        "m": "sự đặt trước (phòng, bàn, vé)",
+        "e": "I have a reservation for a double room under the name Minh.",
+        "ev": "Tôi có đặt trước một phòng đôi dưới tên Minh."
+      },
+      {
+        "w": "hotel",
+        "p": "/hoʊˈtel/",
+        "pos": "noun",
+        "m": "khách sạn",
+        "e": "Our hotel is only a five-minute walk from the beach.",
+        "ev": "Khách sạn của chúng tôi chỉ cách bãi biển năm phút đi bộ."
+      },
+      {
+        "w": "hostel",
+        "p": "/ˈhɒstl/",
+        "pos": "noun",
+        "m": "nhà nghỉ bình dân",
+        "e": "Many young travelers stay at a hostel to save money.",
+        "ev": "Nhiều du khách trẻ ở nhà nghỉ bình dân để tiết kiệm tiền."
+      },
+      {
+        "w": "resort",
+        "p": "/rɪˈzɔːrt/",
+        "pos": "noun",
+        "m": "khu nghỉ dưỡng",
+        "e": "They spent their honeymoon at a quiet beach resort.",
+        "ev": "Họ đã dành tuần trăng mật tại một khu nghỉ dưỡng ven biển yên tĩnh."
+      },
+      {
+        "w": "reception",
+        "p": "/rɪˈsepʃn/",
+        "pos": "noun",
+        "m": "quầy lễ tân",
+        "e": "Please leave your room key at the reception desk.",
+        "ev": "Vui lòng để lại chìa khóa phòng tại quầy lễ tân."
+      },
+      {
+        "w": "guest",
+        "p": "/ɡest/",
+        "pos": "noun",
+        "m": "khách lưu trú",
+        "e": "Breakfast is free for every hotel guest.",
+        "ev": "Bữa sáng miễn phí cho mọi khách lưu trú tại khách sạn."
+      },
+      {
+        "w": "room service",
+        "p": "/ˈruːm sɜːrvɪs/",
+        "pos": "noun",
+        "m": "dịch vụ phục vụ tại phòng",
+        "e": "We were too tired to go out, so we ordered room service.",
+        "ev": "Chúng tôi quá mệt để ra ngoài nên đã gọi dịch vụ phục vụ tại phòng."
+      },
+      {
+        "w": "journey",
+        "p": "/ˈdʒɜːrni/",
+        "pos": "noun",
+        "m": "hành trình, chuyến đi dài",
+        "e": "The train journey through the mountains was unforgettable.",
+        "ev": "Hành trình tàu hỏa xuyên qua những ngọn núi thật khó quên."
+      },
+      {
+        "w": "destination",
+        "p": "/ˌdestɪˈneɪʃn/",
+        "pos": "noun",
+        "m": "điểm đến",
+        "e": "Hoi An is a popular destination for international visitors.",
+        "ev": "Hội An là một điểm đến nổi tiếng đối với du khách quốc tế."
+      },
+      {
+        "w": "trip",
+        "p": "/trɪp/",
+        "pos": "noun",
+        "m": "chuyến đi ngắn",
+        "e": "We went on a weekend trip to Da Lat with our friends.",
+        "ev": "Chúng tôi đã có một chuyến đi cuối tuần đến Đà Lạt cùng bạn bè."
+      },
+      {
+        "w": "sightseeing",
+        "p": "/ˈsaɪtsiːɪŋ/",
+        "pos": "noun",
+        "m": "việc đi tham quan ngắm cảnh",
+        "e": "We spent the whole afternoon sightseeing in the old town.",
+        "ev": "Chúng tôi đã dành cả buổi chiều để đi tham quan phố cổ."
+      },
+      {
+        "w": "tourist",
+        "p": "/ˈtʊrɪst/",
+        "pos": "noun",
+        "m": "khách du lịch",
+        "e": "Thousands of tourists visit the museum every summer.",
+        "ev": "Hàng nghìn khách du lịch ghé thăm bảo tàng mỗi mùa hè."
+      },
+      {
+        "w": "tour guide",
+        "p": "/ˈtʊr ɡaɪd/",
+        "pos": "noun",
+        "m": "hướng dẫn viên du lịch",
+        "e": "Our tour guide shared many interesting stories about the temple.",
+        "ev": "Hướng dẫn viên du lịch của chúng tôi đã chia sẻ nhiều câu chuyện thú vị về ngôi đền."
+      },
+      {
+        "w": "guidebook",
+        "p": "/ˈɡaɪdbʊk/",
+        "pos": "noun",
+        "m": "sách hướng dẫn du lịch",
+        "e": "I found a great local restaurant in this guidebook.",
+        "ev": "Tôi đã tìm thấy một nhà hàng địa phương tuyệt vời trong cuốn sách hướng dẫn du lịch này."
+      },
+      {
+        "w": "map",
+        "p": "/mæp/",
+        "pos": "noun",
+        "m": "bản đồ",
+        "e": "Can you show me the train station on this city map?",
+        "ev": "Bạn có thể chỉ cho tôi nhà ga trên tấm bản đồ thành phố này không?"
+      },
+      {
+        "w": "souvenir",
+        "p": "/ˌsuːvəˈnɪr/",
+        "pos": "noun",
+        "m": "quà lưu niệm",
+        "e": "She bought some handmade magnets as souvenirs for her family.",
+        "ev": "Cô ấy mua vài miếng nam châm thủ công làm quà lưu niệm cho gia đình."
+      },
+      {
+        "w": "landmark",
+        "p": "/ˈlændmɑːrk/",
+        "pos": "noun",
+        "m": "địa danh nổi tiếng",
+        "e": "The Eiffel Tower is the most famous landmark in Paris.",
+        "ev": "Tháp Eiffel là địa danh nổi tiếng nhất ở Paris."
+      },
+      {
+        "w": "museum",
+        "p": "/mjuˈziːəm/",
+        "pos": "noun",
+        "m": "bảo tàng",
+        "e": "We visited the national history museum on our first day.",
+        "ev": "Chúng tôi đã tham quan bảo tàng lịch sử quốc gia vào ngày đầu tiên."
+      },
+      {
+        "w": "beach",
+        "p": "/biːtʃ/",
+        "pos": "noun",
+        "m": "bãi biển",
+        "e": "The children love building sandcastles on the beach.",
+        "ev": "Bọn trẻ rất thích xây lâu đài cát trên bãi biển."
+      },
+      {
+        "w": "island",
+        "p": "/ˈaɪlənd/",
+        "pos": "noun",
+        "m": "hòn đảo",
+        "e": "We took a small boat to visit a peaceful island.",
+        "ev": "Chúng tôi đi thuyền nhỏ để ghé thăm một hòn đảo yên bình."
+      },
+      {
+        "w": "camp",
+        "p": "/kæmp/",
+        "pos": "verb",
+        "m": "cắm trại",
+        "e": "They plan to camp near the lake this weekend.",
+        "ev": "Họ dự định cắm trại gần hồ vào cuối tuần này."
+      },
+      {
+        "w": "cruise",
+        "p": "/kruːz/",
+        "pos": "noun",
+        "m": "chuyến du ngoạn bằng tàu thủy",
+        "e": "An overnight cruise in Ha Long Bay is a wonderful experience.",
+        "ev": "Một chuyến du ngoạn qua đêm trên vịnh Hạ Long là trải nghiệm tuyệt vời."
+      },
+      {
+        "w": "abroad",
+        "p": "/əˈbrɔːd/",
+        "pos": "adv",
+        "m": "ở nước ngoài, ra nước ngoài",
+        "e": "This is my first time traveling abroad alone.",
+        "ev": "Đây là lần đầu tiên tôi đi du lịch nước ngoài một mình."
+      },
+      {
+        "w": "currency",
+        "p": "/ˈkɜːrənsi/",
+        "pos": "noun",
+        "m": "tiền tệ",
+        "e": "You should exchange some money into local currency before leaving.",
+        "ev": "Bạn nên đổi một ít tiền sang tiền tệ địa phương trước khi đi."
+      },
+      {
+        "w": "exchange rate",
+        "p": "/ɪksˈtʃeɪndʒ reɪt/",
+        "pos": "noun",
+        "m": "tỷ giá hối đoái",
+        "e": "The exchange rate at the bank is better than at the airport.",
+        "ev": "Tỷ giá hối đoái ở ngân hàng tốt hơn ở sân bay."
+      },
+      {
+        "w": "book",
+        "p": "/bʊk/",
+        "pos": "verb",
+        "m": "đặt chỗ, đặt vé",
+        "e": "We should book our hotel rooms early for the holiday season.",
+        "ev": "Chúng ta nên đặt phòng khách sạn sớm cho mùa nghỉ lễ."
+      },
+      {
+        "w": "pack",
+        "p": "/pæk/",
+        "pos": "verb",
+        "m": "đóng gói hành lý",
+        "e": "I still need to pack my camera and charger tonight.",
+        "ev": "Tối nay tôi vẫn cần xếp máy ảnh và cục sạc vào hành lý."
+      },
+      {
+        "w": "unpack",
+        "p": "/ˌʌnˈpæk/",
+        "pos": "verb",
+        "m": "mở hành lý, lấy đồ ra",
+        "e": "Let's unpack our bags and rest for an hour.",
+        "ev": "Hãy mở hành lý ra và nghỉ ngơi một tiếng nhé."
+      },
+      {
+        "w": "explore",
+        "p": "/ɪkˈsplɔːr/",
+        "pos": "verb",
+        "m": "khám phá",
+        "e": "I love walking through small streets to explore a new city.",
+        "ev": "Tôi thích đi bộ qua những con phố nhỏ để khám phá một thành phố mới."
+      },
+      {
+        "w": "adventure",
+        "p": "/ədˈventʃər/",
+        "pos": "noun",
+        "m": "cuộc phiêu lưu",
+        "e": "Hiking through the jungle was the best adventure of my life.",
+        "ev": "Đi bộ đường dài xuyên rừng là cuộc phiêu lưu tuyệt nhất đời tôi."
+      },
+      {
+        "w": "local",
+        "p": "/ˈloʊkl/",
+        "pos": "adj",
+        "m": "thuộc địa phương",
+        "e": "Trying local food is my favorite part of any trip.",
+        "ev": "Thử đồ ăn địa phương là phần yêu thích nhất của tôi trong mọi chuyến đi."
+      },
+      {
+        "w": "relaxing",
+        "p": "/rɪˈlæksɪŋ/",
+        "pos": "adj",
+        "m": "thư giãn, thoải mái",
+        "e": "We had a very relaxing holiday by the sea.",
+        "ev": "Chúng tôi đã có một kỳ nghỉ rất thư giãn bên bờ biển."
+      },
+      {
+        "w": "crowded",
+        "p": "/ˈkraʊdɪd/",
+        "pos": "adj",
+        "m": "đông đúc",
+        "e": "The night market gets very crowded on Saturday evenings.",
+        "ev": "Chợ đêm trở nên rất đông đúc vào các tối thứ Bảy."
+      },
+      {
+        "w": "take off",
+        "p": "/teɪk ɔːf/",
+        "pos": "phrasal verb",
+        "m": "cất cánh",
+        "e": "The plane will take off in ten minutes, so please fasten your seat belt.",
+        "ev": "Máy bay sẽ cất cánh trong mười phút nữa, vui lòng thắt dây an toàn."
+      }
+    ]
+  },
+  {
+    "name": "Mua sắm",
+    "description": "Từ vựng cửa hàng, giá cả, thanh toán và mua bán hằng ngày.",
+    "category": "Mua sắm",
+    "level": "A1",
+    "words": [
+      {
+        "w": "shop",
+        "p": "/ʃɒp/",
+        "pos": "noun",
+        "m": "cửa hàng",
+        "e": "There is a small coffee shop next to my house.",
+        "ev": "Có một cửa hàng cà phê nhỏ ngay cạnh nhà tôi."
+      },
+      {
+        "w": "store",
+        "p": "/stɔːr/",
+        "pos": "noun",
+        "m": "cửa hàng, tiệm",
+        "e": "This clothing store sells nice jackets for winter.",
+        "ev": "Cửa hàng quần áo này bán nhiều áo khoác đẹp cho mùa đông."
+      },
+      {
+        "w": "supermarket",
+        "p": "/ˈsuːpərmɑːrkɪt/",
+        "pos": "noun",
+        "m": "siêu thị",
+        "e": "I go to the supermarket every Sunday to buy groceries.",
+        "ev": "Tôi đi siêu thị vào mỗi Chủ nhật để mua thực phẩm."
+      },
+      {
+        "w": "market",
+        "p": "/ˈmɑːrkɪt/",
+        "pos": "noun",
+        "m": "chợ",
+        "e": "My grandmother buys fresh vegetables at the morning market.",
+        "ev": "Bà tôi mua rau tươi ở chợ sáng."
+      },
+      {
+        "w": "mall",
+        "p": "/mɔːl/",
+        "pos": "noun",
+        "m": "trung tâm thương mại",
+        "e": "Let's meet at the shopping mall this afternoon.",
+        "ev": "Chiều nay chúng ta gặp nhau ở trung tâm thương mại nhé."
+      },
+      {
+        "w": "bakery",
+        "p": "/ˈbeɪkəri/",
+        "pos": "noun",
+        "m": "tiệm bánh",
+        "e": "She bought warm bread from the corner bakery.",
+        "ev": "Cô ấy mua bánh mì nóng ở tiệm bánh góc phố."
+      },
+      {
+        "w": "pharmacy",
+        "p": "/ˈfɑːrməsi/",
+        "pos": "noun",
+        "m": "hiệu thuốc",
+        "e": "I need to stop by the pharmacy to get some bandages.",
+        "ev": "Tôi cần ghé qua hiệu thuốc để mua một ít băng cá nhân."
+      },
+      {
+        "w": "bookstore",
+        "p": "/ˈbʊkstɔːr/",
+        "pos": "noun",
+        "m": "hiệu sách",
+        "e": "He loves spending hours in the downtown bookstore.",
+        "ev": "Anh ấy thích dành hàng giờ ở hiệu sách trung tâm thành phố."
+      },
+      {
+        "w": "customer",
+        "p": "/ˈkʌstəmər/",
+        "pos": "noun",
+        "m": "khách hàng",
+        "e": "The staff here are always friendly to every customer.",
+        "ev": "Nhân viên ở đây luôn thân thiện với mọi khách hàng."
+      },
+      {
+        "w": "cashier",
+        "p": "/kæˈʃɪr/",
+        "pos": "noun",
+        "m": "nhân viên thu ngân",
+        "e": "The cashier scanned all my items very quickly.",
+        "ev": "Nhân viên thu ngân quét mã tất cả món đồ của tôi rất nhanh."
+      },
+      {
+        "w": "salesperson",
+        "p": "/ˈseɪlzpɜːrsn/",
+        "pos": "noun",
+        "m": "nhân viên bán hàng",
+        "e": "The salesperson helped me find the right shoes.",
+        "ev": "Nhân viên bán hàng đã giúp tôi tìm đúng đôi giày."
+      },
+      {
+        "w": "price",
+        "p": "/praɪs/",
+        "pos": "noun",
+        "m": "giá cả",
+        "e": "What is the price of this blue T-shirt?",
+        "ev": "Giá của chiếc áo phông màu xanh dương này là bao nhiêu?"
+      },
+      {
+        "w": "cost",
+        "p": "/kɒst/",
+        "pos": "verb",
+        "m": "có giá là, tốn",
+        "e": "How much does this pair of jeans cost?",
+        "ev": "Chiếc quần bò này có giá bao nhiêu?"
+      },
+      {
+        "w": "money",
+        "p": "/ˈmʌni/",
+        "pos": "noun",
+        "m": "tiền",
+        "e": "Do you have enough money to buy the gift?",
+        "ev": "Bạn có đủ tiền để mua món quà đó không?"
+      },
+      {
+        "w": "cash",
+        "p": "/kæʃ/",
+        "pos": "noun",
+        "m": "tiền mặt",
+        "e": "Sorry, this food stall only accepts cash.",
+        "ev": "Xin lỗi, quầy đồ ăn này chỉ nhận tiền mặt."
+      },
+      {
+        "w": "coin",
+        "p": "/kɔɪn/",
+        "pos": "noun",
+        "m": "tiền xu",
+        "e": "I found two silver coins in my jacket pocket.",
+        "ev": "Tôi tìm thấy hai đồng xu bạc trong túi áo khoác."
+      },
+      {
+        "w": "credit card",
+        "p": "/ˈkredɪt kɑːrd/",
+        "pos": "noun",
+        "m": "thẻ tín dụng",
+        "e": "Can I pay for these books by credit card?",
+        "ev": "Tôi có thể thanh toán những cuốn sách này bằng thẻ tín dụng không?"
+      },
+      {
+        "w": "wallet",
+        "p": "/ˈwɒlɪt/",
+        "pos": "noun",
+        "m": "ví tiền (thường của nam)",
+        "e": "He opened his wallet to pay for the coffee.",
+        "ev": "Anh ấy mở ví ra để trả tiền cà phê."
+      },
+      {
+        "w": "purse",
+        "p": "/pɜːrs/",
+        "pos": "noun",
+        "m": "túi xách tay, ví nữ",
+        "e": "She keeps her keys and phone in her brown purse.",
+        "ev": "Cô ấy để chìa khóa và điện thoại trong chiếc túi xách màu nâu."
+      },
+      {
+        "w": "bill",
+        "p": "/bɪl/",
+        "pos": "noun",
+        "m": "hóa đơn, tờ tiền giấy",
+        "e": "Could we have the bill, please?",
+        "ev": "Làm ơn cho chúng tôi xin hóa đơn nhé?"
+      },
+      {
+        "w": "receipt",
+        "p": "/rɪˈsiːt/",
+        "pos": "noun",
+        "m": "biên lai mua hàng",
+        "e": "Keep your receipt in case you want to return the shirt.",
+        "ev": "Hãy giữ biên lai phòng khi bạn muốn trả lại chiếc áo."
+      },
+      {
+        "w": "change",
+        "p": "/tʃeɪndʒ/",
+        "pos": "noun",
+        "m": "tiền thừa, tiền thối lại",
+        "e": "Here is your change and your receipt.",
+        "ev": "Đây là tiền thừa và biên lai của bạn."
+      },
+      {
+        "w": "discount",
+        "p": "/ˈdɪskaʊnt/",
+        "pos": "noun",
+        "m": "sự giảm giá, chiết khấu",
+        "e": "Students get a ten percent discount at this store.",
+        "ev": "Sinh viên được giảm giá mười phần trăm tại cửa hàng này."
+      },
+      {
+        "w": "sale",
+        "p": "/seɪl/",
+        "pos": "noun",
+        "m": "đợt giảm giá",
+        "e": "All summer dresses are on sale this week.",
+        "ev": "Tất cả váy mùa hè đều đang giảm giá trong tuần này."
+      },
+      {
+        "w": "bargain",
+        "p": "/ˈbɑːrɡən/",
+        "pos": "noun",
+        "m": "món hời",
+        "e": "This leather coat was only thirty dollars—what a bargain!",
+        "ev": "Chiếc áo khoác da này chỉ ba mươi đô la—thật là một món hời!"
+      },
+      {
+        "w": "cheap",
+        "p": "/tʃiːp/",
+        "pos": "adj",
+        "m": "rẻ",
+        "e": "Fresh fruit is very cheap in the summer.",
+        "ev": "Trái cây tươi rất rẻ vào mùa hè."
+      },
+      {
+        "w": "expensive",
+        "p": "/ɪkˈspensɪv/",
+        "pos": "adj",
+        "m": "đắt tiền",
+        "e": "That watch is too expensive for me right now.",
+        "ev": "Chiếc đồng hồ đó hiện tại quá đắt đối với tôi."
+      },
+      {
+        "w": "free",
+        "p": "/friː/",
+        "pos": "adj",
+        "m": "miễn phí",
+        "e": "Delivery is free if you spend over fifty dollars.",
+        "ev": "Giao hàng miễn phí nếu bạn chi tiêu trên năm mươi đô la."
+      },
+      {
+        "w": "buy",
+        "p": "/baɪ/",
+        "pos": "verb",
+        "m": "mua",
+        "e": "I want to buy a new pair of running shoes.",
+        "ev": "Tôi muốn mua một đôi giày chạy bộ mới."
+      },
+      {
+        "w": "sell",
+        "p": "/sel/",
+        "pos": "verb",
+        "m": "bán",
+        "e": "Do they sell umbrellas at this shop?",
+        "ev": "Họ có bán ô ở cửa hàng này không?"
+      },
+      {
+        "w": "pay",
+        "p": "/peɪ/",
+        "pos": "verb",
+        "m": "trả tiền, thanh toán",
+        "e": "You can pay by phone or in cash at the counter.",
+        "ev": "Bạn có thể thanh toán bằng điện thoại hoặc tiền mặt tại quầy."
+      },
+      {
+        "w": "spend",
+        "p": "/spend/",
+        "pos": "verb",
+        "m": "chi tiêu",
+        "e": "Don't spend all your money on clothes.",
+        "ev": "Đừng tiêu hết tiền của bạn vào quần áo."
+      },
+      {
+        "w": "save",
+        "p": "/seɪv/",
+        "pos": "verb",
+        "m": "tiết kiệm",
+        "e": "Cooking at home helps me save a lot of money.",
+        "ev": "Nấu ăn ở nhà giúp tôi tiết kiệm rất nhiều tiền."
+      },
+      {
+        "w": "order",
+        "p": "/ˈɔːrdər/",
+        "pos": "verb",
+        "m": "đặt mua hàng",
+        "e": "I ordered a new lamp online yesterday.",
+        "ev": "Hôm qua tôi đã đặt mua trực tuyến một chiếc đèn mới."
+      },
+      {
+        "w": "return",
+        "p": "/rɪˈtɜːrn/",
+        "pos": "verb",
+        "m": "trả lại hàng",
+        "e": "Can I return this sweater if it doesn't fit?",
+        "ev": "Tôi có thể trả lại chiếc áo len này nếu nó không vừa không?"
+      },
+      {
+        "w": "exchange",
+        "p": "/ɪksˈtʃeɪndʒ/",
+        "pos": "verb",
+        "m": "đổi hàng",
+        "e": "I'd like to exchange this shirt for a larger size.",
+        "ev": "Tôi muốn đổi chiếc áo sơ mi này sang cỡ lớn hơn."
+      },
+      {
+        "w": "try on",
+        "p": "/traɪ ɒn/",
+        "pos": "phrasal verb",
+        "m": "mặc thử, thử đồ",
+        "e": "May I try on this green coat, please?",
+        "ev": "Cho tôi mặc thử chiếc áo khoác màu xanh lá này được không?"
+      },
+      {
+        "w": "fit",
+        "p": "/fɪt/",
+        "pos": "verb",
+        "m": "vừa vặn",
+        "e": "These sneakers fit me perfectly.",
+        "ev": "Đôi giày thể thao này vừa vặn hoàn hảo với tôi."
+      },
+      {
+        "w": "size",
+        "p": "/saɪz/",
+        "pos": "noun",
+        "m": "kích cỡ, size",
+        "e": "Do you have this skirt in a medium size?",
+        "ev": "Bạn có chiếc chân váy này cỡ vừa không?"
+      },
+      {
+        "w": "color",
+        "p": "/ˈkʌlər/",
+        "pos": "noun",
+        "m": "màu sắc",
+        "e": "This backpack comes in three different colors.",
+        "ev": "Chiếc ba lô này có ba màu sắc khác nhau."
+      },
+      {
+        "w": "style",
+        "p": "/staɪl/",
+        "pos": "noun",
+        "m": "kiểu dáng, phong cách",
+        "e": "I really like the simple style of this dress.",
+        "ev": "Tôi rất thích kiểu dáng đơn giản của chiếc váy này."
+      },
+      {
+        "w": "brand",
+        "p": "/brænd/",
+        "pos": "noun",
+        "m": "thương hiệu, nhãn hiệu",
+        "e": "Which brand of shampoo do you usually buy?",
+        "ev": "Bạn thường mua nhãn hiệu dầu gội đầu nào?"
+      },
+      {
+        "w": "bag",
+        "p": "/bæɡ/",
+        "pos": "noun",
+        "m": "túi đựng đồ",
+        "e": "I always bring a cloth bag when I go shopping.",
+        "ev": "Tôi luôn mang theo một chiếc túi vải khi đi mua sắm."
+      },
+      {
+        "w": "basket",
+        "p": "/ˈbæskɪt/",
+        "pos": "noun",
+        "m": "giỏ đựng hàng",
+        "e": "She put apples and milk into her shopping basket.",
+        "ev": "Cô ấy đặt táo và sữa vào giỏ mua hàng của mình."
+      },
+      {
+        "w": "trolley",
+        "p": "/ˈtrɒli/",
+        "pos": "noun",
+        "m": "xe đẩy siêu thị",
+        "e": "He pushed a full trolley toward the checkout line.",
+        "ev": "Anh ấy đẩy một chiếc xe đẩy đầy hàng về phía quầy thanh toán."
+      },
+      {
+        "w": "shelf",
+        "p": "/ʃelf/",
+        "pos": "noun",
+        "m": "kệ trưng bày hàng",
+        "e": "The tea boxes are on the top shelf.",
+        "ev": "Những hộp trà nằm ở trên kệ cao nhất."
+      },
+      {
+        "w": "counter",
+        "p": "/ˈkaʊntər/",
+        "pos": "noun",
+        "m": "quầy thanh toán, quầy hàng",
+        "e": "Please put your items on the counter.",
+        "ev": "Vui lòng đặt các món đồ của bạn lên quầy."
+      },
+      {
+        "w": "fitting room",
+        "p": "/ˈfɪtɪŋ ruːm/",
+        "pos": "noun",
+        "m": "phòng thử đồ",
+        "e": "Excuse me, where is the fitting room?",
+        "ev": "Xin lỗi, phòng thử đồ ở đâu ạ?"
+      },
+      {
+        "w": "open",
+        "p": "/ˈoʊpən/",
+        "pos": "adj",
+        "m": "đang mở cửa",
+        "e": "The convenience store is open twenty-four hours a day.",
+        "ev": "Cửa hàng tiện lợi mở cửa hai mươi bốn giờ mỗi ngày."
+      },
+      {
+        "w": "closed",
+        "p": "/kloʊzd/",
+        "pos": "adj",
+        "m": "đã đóng cửa",
+        "e": "The flower shop is closed on Mondays.",
+        "ev": "Cửa hàng hoa đóng cửa vào các ngày thứ Hai."
+      }
+    ]
+  },
+  {
+    "name": "Sức khỏe",
+    "description": "Từ vựng triệu chứng, khám chữa bệnh, dinh dưỡng và chăm sóc sức khỏe.",
+    "category": "Sức khỏe",
+    "level": "B1",
+    "words": [
+      {
+        "w": "symptom",
+        "p": "/ˈsɪmptəm/",
+        "pos": "noun",
+        "m": "triệu chứng",
+        "e": "Fever and fatigue are common symptoms of the flu.",
+        "ev": "Sốt và mệt mỏi là những triệu chứng phổ biến của bệnh cúm."
+      },
+      {
+        "w": "diagnosis",
+        "p": "/ˌdaɪəɡˈnoʊsɪs/",
+        "pos": "noun",
+        "m": "chẩn đoán",
+        "e": "The doctor ran several tests before making a final diagnosis.",
+        "ev": "Bác sĩ đã làm vài xét nghiệm trước khi đưa ra chẩn đoán cuối cùng."
+      },
+      {
+        "w": "treatment",
+        "p": "/ˈtriːtmənt/",
+        "pos": "noun",
+        "m": "sự điều trị, liệu trình",
+        "e": "Early treatment can help patients recover much faster.",
+        "ev": "Điều trị sớm có thể giúp bệnh nhân hồi phục nhanh hơn nhiều."
+      },
+      {
+        "w": "prescription",
+        "p": "/prɪˈskrɪpʃn/",
+        "pos": "noun",
+        "m": "đơn thuốc",
+        "e": "You need a doctor's prescription to buy this medicine.",
+        "ev": "Bạn cần có đơn thuốc của bác sĩ để mua loại thuốc này."
+      },
+      {
+        "w": "medication",
+        "p": "/ˌmedɪˈkeɪʃn/",
+        "pos": "noun",
+        "m": "thuốc điều trị",
+        "e": "Take your medication twice a day after meals.",
+        "ev": "Hãy uống thuốc hai lần một ngày sau bữa ăn."
+      },
+      {
+        "w": "antibiotic",
+        "p": "/ˌæntibaɪˈɒtɪk/",
+        "pos": "noun",
+        "m": "thuốc kháng sinh",
+        "e": "Always finish the full course of antibiotics prescribed by your doctor.",
+        "ev": "Luôn uống hết cả liệu trình kháng sinh mà bác sĩ kê đơn."
+      },
+      {
+        "w": "vaccine",
+        "p": "/vækˈsiːn/",
+        "pos": "noun",
+        "m": "vắc-xin",
+        "e": "Getting an annual flu vaccine reduces the risk of severe illness.",
+        "ev": "Tiêm vắc-xin cúm hằng năm giúp giảm nguy cơ mắc bệnh nặng."
+      },
+      {
+        "w": "injection",
+        "p": "/ɪnˈdʒekʃn/",
+        "pos": "noun",
+        "m": "mũi tiêm",
+        "e": "The nurse gave him a quick injection in the left arm.",
+        "ev": "Y tá đã tiêm nhanh cho anh ấy một mũi vào cánh tay trái."
+      },
+      {
+        "w": "surgery",
+        "p": "/ˈsɜːrdʒəri/",
+        "pos": "noun",
+        "m": "ca phẫu thuật",
+        "e": "She had minor knee surgery and returned home the next day.",
+        "ev": "Cô ấy đã trải qua một ca phẫu thuật đầu gối nhỏ và về nhà vào ngày hôm sau."
+      },
+      {
+        "w": "therapy",
+        "p": "/ˈθerəpi/",
+        "pos": "noun",
+        "m": "liệu pháp, vật lý trị liệu",
+        "e": "Physical therapy helped him regain strength after the accident.",
+        "ev": "Vật lý trị liệu đã giúp anh ấy lấy lại sức lực sau vụ tai nạn."
+      },
+      {
+        "w": "clinic",
+        "p": "/ˈklɪnɪk/",
+        "pos": "noun",
+        "m": "phòng khám",
+        "e": "I booked an appointment at the dental clinic for Friday.",
+        "ev": "Tôi đã đặt lịch hẹn tại phòng khám nha khoa vào thứ Sáu."
+      },
+      {
+        "w": "emergency",
+        "p": "/ɪˈmɜːrdʒənsi/",
+        "pos": "noun",
+        "m": "tình huống khẩn cấp, cấp cứu",
+        "e": "In case of a medical emergency, call for help immediately.",
+        "ev": "Trong trường hợp khẩn cấp về y tế, hãy gọi trợ giúp ngay lập tức."
+      },
+      {
+        "w": "ambulance",
+        "p": "/ˈæmbjələns/",
+        "pos": "noun",
+        "m": "xe cứu thương",
+        "e": "The ambulance arrived at the scene within five minutes.",
+        "ev": "Xe cứu thương đã có mặt tại hiện trường trong vòng năm phút."
+      },
+      {
+        "w": "surgeon",
+        "p": "/ˈsɜːrdʒən/",
+        "pos": "noun",
+        "m": "bác sĩ phẫu thuật",
+        "e": "The heart surgeon explained the procedure clearly to the family.",
+        "ev": "Bác sĩ phẫu thuật tim đã giải thích rõ quy trình cho gia đình."
+      },
+      {
+        "w": "specialist",
+        "p": "/ˈspeʃəlɪst/",
+        "pos": "noun",
+        "m": "bác sĩ chuyên khoa",
+        "e": "My family doctor referred me to a skin specialist.",
+        "ev": "Bác sĩ gia đình đã giới thiệu tôi đến khám bác sĩ chuyên khoa da liễu."
+      },
+      {
+        "w": "patient",
+        "p": "/ˈpeɪʃnt/",
+        "pos": "noun",
+        "m": "bệnh nhân",
+        "e": "The nurse checked on every patient in the ward.",
+        "ev": "Y tá đã kiểm tra từng bệnh nhân trong khu điều trị."
+      },
+      {
+        "w": "fever",
+        "p": "/ˈfiːvər/",
+        "pos": "noun",
+        "m": "cơn sốt",
+        "e": "He stayed in bed all day because he had a high fever.",
+        "ev": "Anh ấy nằm trên giường cả ngày vì bị sốt cao."
+      },
+      {
+        "w": "infection",
+        "p": "/ɪnˈfekʃn/",
+        "pos": "noun",
+        "m": "sự nhiễm trùng",
+        "e": "Clean the cut thoroughly to prevent an infection.",
+        "ev": "Hãy rửa sạch vết cắt kỹ lưỡng để ngăn ngừa nhiễm trùng."
+      },
+      {
+        "w": "allergy",
+        "p": "/ˈælərdʒi/",
+        "pos": "noun",
+        "m": "dị ứng",
+        "e": "She has a serious peanut allergy, so she reads every food label.",
+        "ev": "Cô ấy bị dị ứng đậu phộng nặng nên luôn đọc kỹ mọi nhãn thực phẩm."
+      },
+      {
+        "w": "asthma",
+        "p": "/ˈæzmə/",
+        "pos": "noun",
+        "m": "bệnh hen suyễn",
+        "e": "He carries an inhaler everywhere to manage his asthma.",
+        "ev": "Anh ấy mang theo ống hít đi khắp nơi để kiểm soát bệnh hen suyễn."
+      },
+      {
+        "w": "headache",
+        "p": "/ˈhedeɪk/",
+        "pos": "noun",
+        "m": "cơn đau đầu",
+        "e": "Staring at a computer screen all day gave me a bad headache.",
+        "ev": "Nhìn chằm chằm vào màn hình máy tính cả ngày khiến tôi bị đau đầu dữ dội."
+      },
+      {
+        "w": "sore throat",
+        "p": "/sɔːr θroʊt/",
+        "pos": "noun",
+        "m": "đau họng",
+        "e": "Warm tea with honey can soothe a sore throat.",
+        "ev": "Trà ấm pha mật ong có thể làm dịu cơn đau họng."
+      },
+      {
+        "w": "cough",
+        "p": "/kɒf/",
+        "pos": "noun",
+        "m": "cơn ho",
+        "e": "If your cough lasts more than two weeks, you should see a doctor.",
+        "ev": "Nếu cơn ho của bạn kéo dài hơn hai tuần, bạn nên đi khám bác sĩ."
+      },
+      {
+        "w": "flu",
+        "p": "/fluː/",
+        "pos": "noun",
+        "m": "bệnh cúm",
+        "e": "Half of the office caught the flu this winter.",
+        "ev": "Một nửa văn phòng đã bị cúm vào mùa đông năm nay."
+      },
+      {
+        "w": "injury",
+        "p": "/ˈɪndʒəri/",
+        "pos": "noun",
+        "m": "chấn thương",
+        "e": "A shoulder injury forced the player to miss the tournament.",
+        "ev": "Chấn thương vai buộc cầu thủ phải bỏ lỡ giải đấu."
+      },
+      {
+        "w": "wound",
+        "p": "/wuːnd/",
+        "pos": "noun",
+        "m": "vết thương",
+        "e": "The doctor carefully dressed the wound on his leg.",
+        "ev": "Bác sĩ cẩn thận băng bó vết thương ở chân anh ấy."
+      },
+      {
+        "w": "bruise",
+        "p": "/bruːz/",
+        "pos": "noun",
+        "m": "vết bầm tím",
+        "e": "She bumped into the table and got a purple bruise on her arm.",
+        "ev": "Cô ấy va vào bàn và bị một vết bầm tím trên cánh tay."
+      },
+      {
+        "w": "fracture",
+        "p": "/ˈfræktʃər/",
+        "pos": "noun",
+        "m": "sự gãy xương",
+        "e": "The X-ray showed a small fracture in his wrist.",
+        "ev": "Phim chụp X-quang cho thấy một vết nứt gãy nhỏ ở cổ tay anh ấy."
+      },
+      {
+        "w": "bandage",
+        "p": "/ˈbændɪdʒ/",
+        "pos": "noun",
+        "m": "băng gạc",
+        "e": "Wrap a clean bandage tightly around your ankle.",
+        "ev": "Hãy quấn một dải băng sạch thật chắc quanh mắt cá chân của bạn."
+      },
+      {
+        "w": "blood pressure",
+        "p": "/ˈblʌd preʃər/",
+        "pos": "noun",
+        "m": "huyết áp",
+        "e": "Eating less salt helps keep your blood pressure at a healthy level.",
+        "ev": "Ăn ít muối hơn giúp giữ huyết áp của bạn ở mức khỏe mạnh."
+      },
+      {
+        "w": "heart rate",
+        "p": "/ˈhɑːrt reɪt/",
+        "pos": "noun",
+        "m": "nhịp tim",
+        "e": "Her smartwatch tracks her heart rate during every workout.",
+        "ev": "Đồng hồ thông minh của cô ấy theo dõi nhịp tim trong mỗi buổi tập."
+      },
+      {
+        "w": "immune system",
+        "p": "/ɪˈmjuːn sɪstəm/",
+        "pos": "noun",
+        "m": "hệ miễn dịch",
+        "e": "Getting enough sleep strengthens your immune system.",
+        "ev": "Ngủ đủ giấc giúp tăng cường hệ miễn dịch của bạn."
+      },
+      {
+        "w": "nutrition",
+        "p": "/nuˈtrɪʃn/",
+        "pos": "noun",
+        "m": "dinh dưỡng",
+        "e": "Good nutrition is essential for children's growth and development.",
+        "ev": "Dinh dưỡng tốt là điều thiết yếu cho sự phát triển của trẻ em."
+      },
+      {
+        "w": "diet",
+        "p": "/ˈdaɪət/",
+        "pos": "noun",
+        "m": "chế độ ăn uống",
+        "e": "A balanced diet should include plenty of vegetables and whole grains.",
+        "ev": "Một chế độ ăn uống cân bằng nên có nhiều rau củ và ngũ cốc nguyên hạt."
+      },
+      {
+        "w": "vitamin",
+        "p": "/ˈvaɪtəmɪn/",
+        "pos": "noun",
+        "m": "vitamin",
+        "e": "Oranges and lemons are rich in vitamin C.",
+        "ev": "Cam và chanh rất giàu vitamin C."
+      },
+      {
+        "w": "protein",
+        "p": "/ˈproʊtiːn/",
+        "pos": "noun",
+        "m": "chất đạm, protein",
+        "e": "Athletes eat foods high in protein to build muscle.",
+        "ev": "Các vận động viên ăn thực phẩm giàu chất đạm để xây dựng cơ bắp."
+      },
+      {
+        "w": "calorie",
+        "p": "/ˈkæləri/",
+        "pos": "noun",
+        "m": "calo",
+        "e": "Running for thirty minutes can burn about three hundred calories.",
+        "ev": "Chạy bộ trong ba mươi phút có thể đốt cháy khoảng ba trăm calo."
+      },
+      {
+        "w": "hydration",
+        "p": "/haɪˈdreɪʃn/",
+        "pos": "noun",
+        "m": "sự cung cấp đủ nước",
+        "e": "Proper hydration is crucial when exercising in hot weather.",
+        "ev": "Cung cấp đủ nước là rất quan trọng khi tập thể dục trong thời tiết nóng."
+      },
+      {
+        "w": "fitness",
+        "p": "/ˈfɪtnəs/",
+        "pos": "noun",
+        "m": "thể lực, sự khỏe khoắn",
+        "e": "Regular swimming has greatly improved his overall fitness.",
+        "ev": "Bơi lội đều đặn đã cải thiện đáng kể thể lực tổng thể của anh ấy."
+      },
+      {
+        "w": "exercise",
+        "p": "/ˈeksərsaɪz/",
+        "pos": "noun",
+        "m": "việc tập thể dục",
+        "e": "Doctors recommend at least thirty minutes of daily exercise.",
+        "ev": "Các bác sĩ khuyên nên tập thể dục ít nhất ba mươi phút mỗi ngày."
+      },
+      {
+        "w": "mental health",
+        "p": "/ˌmentl ˈhelθ/",
+        "pos": "noun",
+        "m": "sức khỏe tinh thần",
+        "e": "Taking breaks from work is important for your mental health.",
+        "ev": "Nghỉ giải lao khỏi công việc rất quan trọng cho sức khỏe tinh thần của bạn."
+      },
+      {
+        "w": "stress",
+        "p": "/stres/",
+        "pos": "noun",
+        "m": "căng thẳng, áp lực",
+        "e": "Yoga and deep breathing can help relieve daily stress.",
+        "ev": "Yoga và hít thở sâu có thể giúp giảm bớt căng thẳng hằng ngày."
+      },
+      {
+        "w": "insomnia",
+        "p": "/ɪnˈsɒmniə/",
+        "pos": "noun",
+        "m": "chứng mất ngủ",
+        "e": "Drinking coffee late at night often causes insomnia.",
+        "ev": "Uống cà phê muộn vào buổi tối thường gây ra chứng mất ngủ."
+      },
+      {
+        "w": "recover",
+        "p": "/rɪˈkʌvər/",
+        "pos": "verb",
+        "m": "hồi phục",
+        "e": "It took her two weeks to fully recover from the illness.",
+        "ev": "Cô ấy mất hai tuần để hồi phục hoàn toàn sau cơn bệnh."
+      },
+      {
+        "w": "heal",
+        "p": "/hiːl/",
+        "pos": "verb",
+        "m": "lành lại, chữa lành",
+        "e": "The cut on my finger is starting to heal nicely.",
+        "ev": "Vết cắt trên ngón tay tôi đang bắt đầu lành lại rất tốt."
+      },
+      {
+        "w": "prevent",
+        "p": "/prɪˈvent/",
+        "pos": "verb",
+        "m": "phòng ngừa, ngăn chặn",
+        "e": "Washing your hands regularly helps prevent many diseases.",
+        "ev": "Rửa tay thường xuyên giúp phòng ngừa nhiều căn bệnh."
+      },
+      {
+        "w": "examine",
+        "p": "/ɪɡˈzæmɪn/",
+        "pos": "verb",
+        "m": "khám, kiểm tra kỹ",
+        "e": "The doctor will examine your ears and throat carefully.",
+        "ev": "Bác sĩ sẽ khám tai và cổ họng của bạn thật cẩn thận."
+      },
+      {
+        "w": "contagious",
+        "p": "/kənˈteɪdʒəs/",
+        "pos": "adj",
+        "m": "dễ lây lan",
+        "e": "Stay home if you have a contagious virus so others don't get sick.",
+        "ev": "Hãy ở nhà nếu bạn nhiễm vi-rút dễ lây lan để người khác không bị ốm."
+      }
+    ]
+  },
+  {
+    "name": "Thời tiết",
+    "description": "Từ vựng khí hậu, hiện tượng thời tiết và các mùa trong năm.",
+    "category": "Thời tiết",
+    "level": "A1",
+    "words": [
+      {
+        "w": "weather",
+        "p": "/ˈweðər/",
+        "pos": "noun",
+        "m": "thời tiết",
+        "e": "What is the weather like in Hanoi today?",
+        "ev": "Thời tiết ở Hà Nội hôm nay như thế nào?"
+      },
+      {
+        "w": "climate",
+        "p": "/ˈklaɪmət/",
+        "pos": "noun",
+        "m": "khí hậu",
+        "e": "Southern Vietnam has a warm tropical climate.",
+        "ev": "Miền Nam Việt Nam có khí hậu nhiệt đới ấm áp."
+      },
+      {
+        "w": "forecast",
+        "p": "/ˈfɔːrkæst/",
+        "pos": "noun",
+        "m": "dự báo thời tiết",
+        "e": "The weather forecast says it will rain tonight.",
+        "ev": "Dự báo thời tiết nói rằng tối nay trời sẽ mưa."
+      },
+      {
+        "w": "temperature",
+        "p": "/ˈtemprətʃər/",
+        "pos": "noun",
+        "m": "nhiệt độ",
+        "e": "The temperature drops quickly after sunset.",
+        "ev": "Nhiệt độ giảm nhanh sau khi mặt trời lặn."
+      },
+      {
+        "w": "degree",
+        "p": "/dɪˈɡriː/",
+        "pos": "noun",
+        "m": "độ (nhiệt độ)",
+        "e": "It is thirty-two degrees Celsius outside today.",
+        "ev": "Ngoài trời hôm nay là ba mươi hai độ C."
+      },
+      {
+        "w": "sun",
+        "p": "/sʌn/",
+        "pos": "noun",
+        "m": "mặt trời, ánh nắng",
+        "e": "The sun shines brightly every morning here.",
+        "ev": "Mặt trời chiếu sáng rực rỡ vào mỗi buổi sáng ở đây."
+      },
+      {
+        "w": "sunny",
+        "p": "/ˈsʌni/",
+        "pos": "adj",
+        "m": "có nắng",
+        "e": "It is a lovely sunny day for a picnic in the park.",
+        "ev": "Thật là một ngày nắng đẹp để đi dã ngoại ở công viên."
+      },
+      {
+        "w": "sunshine",
+        "p": "/ˈsʌnʃaɪn/",
+        "pos": "noun",
+        "m": "ánh nắng mặt trời",
+        "e": "Let's open the curtains and enjoy the morning sunshine.",
+        "ev": "Hãy mở rèm ra và tận hưởng ánh nắng buổi sáng nào."
+      },
+      {
+        "w": "cloud",
+        "p": "/klaʊd/",
+        "pos": "noun",
+        "m": "đám mây",
+        "e": "Look at those big white clouds floating in the sky.",
+        "ev": "Hãy nhìn những đám mây trắng lớn đang trôi trên bầu trời kìa."
+      },
+      {
+        "w": "cloudy",
+        "p": "/ˈklaʊdi/",
+        "pos": "adj",
+        "m": "nhiều mây",
+        "e": "It was cloudy all morning, so we didn't see the sun.",
+        "ev": "Trời nhiều mây suốt buổi sáng nên chúng tôi không thấy mặt trời."
+      },
+      {
+        "w": "rain",
+        "p": "/reɪn/",
+        "pos": "noun",
+        "m": "cơn mưa",
+        "e": "I love listening to the sound of rain at night.",
+        "ev": "Tôi thích lắng nghe tiếng mưa rơi vào ban đêm."
+      },
+      {
+        "w": "rainy",
+        "p": "/ˈreɪni/",
+        "pos": "adj",
+        "m": "có mưa",
+        "e": "We usually stay indoors on rainy weekends.",
+        "ev": "Chúng tôi thường ở trong nhà vào những ngày cuối tuần trời mưa."
+      },
+      {
+        "w": "shower",
+        "p": "/ˈʃaʊər/",
+        "pos": "noun",
+        "m": "mưa rào ngắn",
+        "e": "There was a brief afternoon shower, then the sky cleared.",
+        "ev": "Có một cơn mưa rào ngắn buổi chiều, rồi trời quang trở lại."
+      },
+      {
+        "w": "drizzle",
+        "p": "/ˈdrɪzl/",
+        "pos": "noun",
+        "m": "mưa phùn",
+        "e": "A light drizzle fell across the city all day.",
+        "ev": "Mưa phùn nhẹ rơi khắp thành phố suốt cả ngày."
+      },
+      {
+        "w": "snow",
+        "p": "/snoʊ/",
+        "pos": "noun",
+        "m": "tuyết",
+        "e": "Soft white snow covered the trees and rooftops.",
+        "ev": "Tuyết trắng mịn phủ kín những hàng cây và mái nhà."
+      },
+      {
+        "w": "snowy",
+        "p": "/ˈsnoʊi/",
+        "pos": "adj",
+        "m": "có tuyết rơi",
+        "e": "Driving on snowy roads can be very dangerous.",
+        "ev": "Lái xe trên những con đường phủ tuyết có thể rất nguy hiểm."
+      },
+      {
+        "w": "ice",
+        "p": "/aɪs/",
+        "pos": "noun",
+        "m": "băng, nước đá",
+        "e": "Be careful not to slip on the thin ice outside.",
+        "ev": "Hãy cẩn thận kẻo trượt chân trên lớp băng mỏng ngoài trời."
+      },
+      {
+        "w": "icy",
+        "p": "/ˈaɪsi/",
+        "pos": "adj",
+        "m": "đóng băng, lạnh buốt",
+        "e": "An icy wind blew through the street this morning.",
+        "ev": "Một cơn gió lạnh buốt thổi qua con phố sáng nay."
+      },
+      {
+        "w": "frost",
+        "p": "/frɒst/",
+        "pos": "noun",
+        "m": "sương giá",
+        "e": "There was white frost on the grass early in the morning.",
+        "ev": "Có lớp sương giá trắng xóa trên bãi cỏ vào sáng sớm."
+      },
+      {
+        "w": "hail",
+        "p": "/heɪl/",
+        "pos": "noun",
+        "m": "mưa đá",
+        "e": "The sudden hail damaged several cars in the parking lot.",
+        "ev": "Trận mưa đá bất ngờ làm hư hại vài chiếc ô tô trong bãi đỗ."
+      },
+      {
+        "w": "wind",
+        "p": "/wɪnd/",
+        "pos": "noun",
+        "m": "gió",
+        "e": "The strong wind blew my hat off my head.",
+        "ev": "Cơn gió mạnh thổi bay chiếc mũ khỏi đầu tôi."
+      },
+      {
+        "w": "windy",
+        "p": "/ˈwɪndi/",
+        "pos": "adj",
+        "m": "có nhiều gió",
+        "e": "It is too windy today to play badminton outside.",
+        "ev": "Hôm nay trời quá nhiều gió để chơi cầu lông ngoài trời."
+      },
+      {
+        "w": "breeze",
+        "p": "/briːz/",
+        "pos": "noun",
+        "m": "làn gió nhẹ",
+        "e": "A cool sea breeze made the afternoon very pleasant.",
+        "ev": "Làn gió biển mát mẻ khiến buổi chiều thật dễ chịu."
+      },
+      {
+        "w": "storm",
+        "p": "/stɔːrm/",
+        "pos": "noun",
+        "m": "cơn bão",
+        "e": "Schools closed early because a big storm was coming.",
+        "ev": "Các trường học đóng cửa sớm vì một cơn bão lớn đang đến."
+      },
+      {
+        "w": "stormy",
+        "p": "/ˈstɔːrmi/",
+        "pos": "adj",
+        "m": "có bão, giông tố",
+        "e": "Boats cannot leave the harbor in stormy weather.",
+        "ev": "Tàu thuyền không thể rời cảng trong thời tiết có bão."
+      },
+      {
+        "w": "thunder",
+        "p": "/ˈθʌndər/",
+        "pos": "noun",
+        "m": "tiếng sấm",
+        "e": "My dog hides under the bed whenever he hears thunder.",
+        "ev": "Con chó của tôi trốn dưới gầm giường mỗi khi nghe thấy tiếng sấm."
+      },
+      {
+        "w": "lightning",
+        "p": "/ˈlaɪtnɪŋ/",
+        "pos": "noun",
+        "m": "tia chớp, sét",
+        "e": "A bright flash of lightning lit up the dark sky.",
+        "ev": "Một tia chớp sáng lòa rọi sáng cả bầu trời tối đen."
+      },
+      {
+        "w": "fog",
+        "p": "/fɒɡ/",
+        "pos": "noun",
+        "m": "sương mù dày",
+        "e": "Thick fog made it hard to see the road ahead.",
+        "ev": "Sương mù dày đặc khiến việc nhìn con đường phía trước trở nên khó khăn."
+      },
+      {
+        "w": "foggy",
+        "p": "/ˈfɒɡi/",
+        "pos": "adj",
+        "m": "có sương mù",
+        "e": "Da Lat is often cool and foggy in the early morning.",
+        "ev": "Đà Lạt thường mát mẻ và có sương mù vào sáng sớm."
+      },
+      {
+        "w": "mist",
+        "p": "/mɪst/",
+        "pos": "noun",
+        "m": "sương mỏng",
+        "e": "A light mist hovered over the river at dawn.",
+        "ev": "Một làn sương mỏng lơ lửng trên mặt sông lúc bình minh."
+      },
+      {
+        "w": "rainbow",
+        "p": "/ˈreɪnboʊ/",
+        "pos": "noun",
+        "m": "cầu vồng",
+        "e": "A colorful rainbow appeared right after the rain stopped.",
+        "ev": "Một chiếc cầu vồng rực rỡ xuất hiện ngay sau khi mưa tạnh."
+      },
+      {
+        "w": "sky",
+        "p": "/skaɪ/",
+        "pos": "noun",
+        "m": "bầu trời",
+        "e": "The sky turns orange and pink at sunset.",
+        "ev": "Bầu trời chuyển sang màu cam và hồng lúc hoàng hôn."
+      },
+      {
+        "w": "hot",
+        "p": "/hɒt/",
+        "pos": "adj",
+        "m": "nóng",
+        "e": "July is usually the hottest month of the year.",
+        "ev": "Tháng Bảy thường là tháng nóng nhất trong năm."
+      },
+      {
+        "w": "warm",
+        "p": "/wɔːrm/",
+        "pos": "adj",
+        "m": "ấm áp",
+        "e": "Put on a warm coat before you go outside.",
+        "ev": "Hãy mặc một chiếc áo khoác ấm trước khi ra ngoài."
+      },
+      {
+        "w": "cool",
+        "p": "/kuːl/",
+        "pos": "adj",
+        "m": "mát mẻ",
+        "e": "The evenings are nice and cool in October.",
+        "ev": "Các buổi tối trong tháng Mười rất đẹp và mát mẻ."
+      },
+      {
+        "w": "cold",
+        "p": "/koʊld/",
+        "pos": "adj",
+        "m": "lạnh",
+        "e": "My hands always get cold in winter.",
+        "ev": "Tay tôi luôn bị lạnh vào mùa đông."
+      },
+      {
+        "w": "freezing",
+        "p": "/ˈfriːzɪŋ/",
+        "pos": "adj",
+        "m": "lạnh cóng, đóng băng",
+        "e": "It is freezing outside—don't forget your gloves!",
+        "ev": "Ngoài trời lạnh cóng luôn—đừng quên găng tay của bạn nhé!"
+      },
+      {
+        "w": "wet",
+        "p": "/wet/",
+        "pos": "adj",
+        "m": "ẩm ướt, ướt sũng",
+        "e": "My shoes got completely wet in the rain.",
+        "ev": "Đôi giày của tôi bị ướt sũng hoàn toàn trong cơn mưa."
+      },
+      {
+        "w": "dry",
+        "p": "/draɪ/",
+        "pos": "adj",
+        "m": "khô ráo",
+        "e": "The dry season lasts from November to April.",
+        "ev": "Mùa khô kéo dài từ tháng Mười Một đến tháng Tư."
+      },
+      {
+        "w": "humid",
+        "p": "/ˈhjuːmɪd/",
+        "pos": "adj",
+        "m": "ẩm ướt (không khí)",
+        "e": "The air feels very hot and humid before a storm.",
+        "ev": "Không khí có cảm giác rất nóng và ẩm trước một cơn bão."
+      },
+      {
+        "w": "clear",
+        "p": "/klɪr/",
+        "pos": "adj",
+        "m": "quang đãng, trong xanh",
+        "e": "You can see thousands of stars on a clear night.",
+        "ev": "Bạn có thể thấy hàng nghìn ngôi sao vào một đêm quang đãng."
+      },
+      {
+        "w": "bright",
+        "p": "/braɪt/",
+        "pos": "adj",
+        "m": "sáng sủa, rực rỡ",
+        "e": "Wear sunglasses because the sunlight is very bright.",
+        "ev": "Hãy đeo kính râm vì ánh nắng rất chói."
+      },
+      {
+        "w": "dark",
+        "p": "/dɑːrk/",
+        "pos": "adj",
+        "m": "tối tăm, âm u",
+        "e": "Dark clouds are gathering, so it may rain soon.",
+        "ev": "Những đám mây đen đang kéo đến, nên có thể trời sắp mưa."
+      },
+      {
+        "w": "spring",
+        "p": "/sprɪŋ/",
+        "pos": "noun",
+        "m": "mùa xuân",
+        "e": "Flowers begin to bloom everywhere in spring.",
+        "ev": "Hoa bắt đầu nở rộ khắp nơi vào mùa xuân."
+      },
+      {
+        "w": "summer",
+        "p": "/ˈsʌmər/",
+        "pos": "noun",
+        "m": "mùa hè",
+        "e": "We always go swimming during summer vacation.",
+        "ev": "Chúng tôi luôn đi bơi trong kỳ nghỉ hè."
+      },
+      {
+        "w": "autumn",
+        "p": "/ˈɔːtəm/",
+        "pos": "noun",
+        "m": "mùa thu",
+        "e": "The leaves turn yellow and red in autumn.",
+        "ev": "Lá cây chuyển sang màu vàng và đỏ vào mùa thu."
+      },
+      {
+        "w": "winter",
+        "p": "/ˈwɪntər/",
+        "pos": "noun",
+        "m": "mùa đông",
+        "e": "Days are much shorter in winter than in summer.",
+        "ev": "Ban ngày vào mùa đông ngắn hơn nhiều so với mùa hè."
+      },
+      {
+        "w": "season",
+        "p": "/ˈsiːzn/",
+        "pos": "noun",
+        "m": "mùa",
+        "e": "Which season of the year do you like best?",
+        "ev": "Bạn thích mùa nào nhất trong năm?"
+      },
+      {
+        "w": "umbrella",
+        "p": "/ʌmˈbrelə/",
+        "pos": "noun",
+        "m": "cái ô, cây dù",
+        "e": "Take an umbrella with you in case it rains.",
+        "ev": "Hãy mang theo một chiếc ô phòng khi trời mưa."
+      }
+    ]
+  },
+  {
+    "name": "Giao thông",
+    "description": "Từ vựng phương tiện di chuyển, đường phố, biển báo và đi lại.",
+    "category": "Giao thông",
+    "level": "A2",
+    "words": [
+      {
+        "w": "traffic",
+        "p": "/ˈtræfɪk/",
+        "pos": "noun",
+        "m": "giao thông, xe cộ",
+        "e": "Traffic is always heavy during morning rush hour.",
+        "ev": "Giao thông luôn đông đúc vào giờ cao điểm buổi sáng."
+      },
+      {
+        "w": "traffic jam",
+        "p": "/ˈtræfɪk dʒæm/",
+        "pos": "noun",
+        "m": "tắc đường, kẹt xe",
+        "e": "Sorry I'm late; I got stuck in a huge traffic jam.",
+        "ev": "Xin lỗi tôi đến muộn; tôi bị mắc kẹt trong một vụ tắc đường lớn."
+      },
+      {
+        "w": "traffic light",
+        "p": "/ˈtræfɪk laɪt/",
+        "pos": "noun",
+        "m": "đèn giao thông",
+        "e": "Stop your car when the traffic light turns red.",
+        "ev": "Hãy dừng xe khi đèn giao thông chuyển sang màu đỏ."
+      },
+      {
+        "w": "vehicle",
+        "p": "/ˈviːəkl/",
+        "pos": "noun",
+        "m": "phương tiện giao thông",
+        "e": "No motor vehicles are allowed on this walking street.",
+        "ev": "Không phương tiện cơ giới nào được phép đi vào phố đi bộ này."
+      },
+      {
+        "w": "car",
+        "p": "/kɑːr/",
+        "pos": "noun",
+        "m": "xe ô tô",
+        "e": "My father drives his car to work every weekday.",
+        "ev": "Bố tôi lái ô tô đi làm vào các ngày trong tuần."
+      },
+      {
+        "w": "bus",
+        "p": "/bʌs/",
+        "pos": "noun",
+        "m": "xe buýt",
+        "e": "Taking the bus is cheap and convenient in this city.",
+        "ev": "Đi xe buýt vừa rẻ vừa tiện lợi ở thành phố này."
+      },
+      {
+        "w": "train",
+        "p": "/treɪn/",
+        "pos": "noun",
+        "m": "tàu hỏa",
+        "e": "The express train to Hue takes about twelve hours.",
+        "ev": "Chuyến tàu tốc hành đi Huế mất khoảng mười hai tiếng."
+      },
+      {
+        "w": "subway",
+        "p": "/ˈsʌbweɪ/",
+        "pos": "noun",
+        "m": "tàu điện ngầm",
+        "e": "The subway is the fastest way to travel across the city.",
+        "ev": "Tàu điện ngầm là cách nhanh nhất để di chuyển khắp thành phố."
+      },
+      {
+        "w": "tram",
+        "p": "/træm/",
+        "pos": "noun",
+        "m": "xe điện mặt đất",
+        "e": "We took a historic tram through the center of Melbourne.",
+        "ev": "Chúng tôi đã đi một chuyến xe điện cổ xuyên qua trung tâm Melbourne."
+      },
+      {
+        "w": "taxi",
+        "p": "/ˈtæksi/",
+        "pos": "noun",
+        "m": "xe taxi",
+        "e": "It was raining hard, so we called a taxi home.",
+        "ev": "Trời mưa rất to nên chúng tôi đã gọi taxi về nhà."
+      },
+      {
+        "w": "bicycle",
+        "p": "/ˈbaɪsɪkl/",
+        "pos": "noun",
+        "m": "xe đạp",
+        "e": "Riding a bicycle to school is great exercise.",
+        "ev": "Đạp xe đến trường là cách tập thể dục rất tốt."
+      },
+      {
+        "w": "motorbike",
+        "p": "/ˈmoʊtərbaɪk/",
+        "pos": "noun",
+        "m": "xe máy",
+        "e": "Many people in Vietnam go to work by motorbike.",
+        "ev": "Nhiều người ở Việt Nam đi làm bằng xe máy."
+      },
+      {
+        "w": "scooter",
+        "p": "/ˈskuːtər/",
+        "pos": "noun",
+        "m": "xe tay ga, xe trượt",
+        "e": "She rides an electric scooter to the office every day.",
+        "ev": "Cô ấy đi xe máy điện đến văn phòng mỗi ngày."
+      },
+      {
+        "w": "truck",
+        "p": "/trʌk/",
+        "pos": "noun",
+        "m": "xe tải",
+        "e": "A delivery truck is parked outside the warehouse.",
+        "ev": "Một chiếc xe tải giao hàng đang đỗ bên ngoài nhà kho."
+      },
+      {
+        "w": "ferry",
+        "p": "/ˈferi/",
+        "pos": "noun",
+        "m": "phà",
+        "e": "We took a ferry across the river to reach the island.",
+        "ev": "Chúng tôi đã đi phà qua sông để tới hòn đảo."
+      },
+      {
+        "w": "ship",
+        "p": "/ʃɪp/",
+        "pos": "noun",
+        "m": "tàu thủy lớn",
+        "e": "Cargo ships bring goods from all over the world to this port.",
+        "ev": "Những con tàu chở hàng mang hàng hóa từ khắp thế giới đến cảng này."
+      },
+      {
+        "w": "airplane",
+        "p": "/ˈerpleɪn/",
+        "pos": "noun",
+        "m": "máy bay",
+        "e": "Traveling by airplane saves a lot of time on long trips.",
+        "ev": "Đi lại bằng máy bay tiết kiệm rất nhiều thời gian cho những chuyến đi xa."
+      },
+      {
+        "w": "station",
+        "p": "/ˈsteɪʃn/",
+        "pos": "noun",
+        "m": "nhà ga, trạm",
+        "e": "Let's meet outside the main train station at six.",
+        "ev": "Chúng ta gặp nhau bên ngoài nhà ga chính lúc sáu giờ nhé."
+      },
+      {
+        "w": "bus stop",
+        "p": "/ˈbʌs stɒp/",
+        "pos": "noun",
+        "m": "trạm dừng xe buýt",
+        "e": "Wait for bus number 14 at the bus stop across the street.",
+        "ev": "Hãy đợi xe buýt số 14 ở trạm dừng bên kia đường."
+      },
+      {
+        "w": "platform",
+        "p": "/ˈplætfɔːrm/",
+        "pos": "noun",
+        "m": "sân ga",
+        "e": "The train to London departs from platform five.",
+        "ev": "Chuyến tàu đi London khởi hành từ sân ga số năm."
+      },
+      {
+        "w": "road",
+        "p": "/roʊd/",
+        "pos": "noun",
+        "m": "con đường",
+        "e": "This mountain road has many sharp turns.",
+        "ev": "Con đường đèo này có rất nhiều khúc cua gấp."
+      },
+      {
+        "w": "street",
+        "p": "/striːt/",
+        "pos": "noun",
+        "m": "đường phố",
+        "e": "Look both ways before you cross the street.",
+        "ev": "Hãy nhìn cả hai bên trước khi băng qua đường phố."
+      },
+      {
+        "w": "highway",
+        "p": "/ˈhaɪweɪ/",
+        "pos": "noun",
+        "m": "đường cao tốc",
+        "e": "The new highway cut our driving time in half.",
+        "ev": "Tuyến đường cao tốc mới đã rút ngắn một nửa thời gian lái xe của chúng tôi."
+      },
+      {
+        "w": "lane",
+        "p": "/leɪn/",
+        "pos": "noun",
+        "m": "làn đường",
+        "e": "Please stay in the right lane if you are driving slowly.",
+        "ev": "Vui lòng đi ở làn bên phải nếu bạn lái xe chậm."
+      },
+      {
+        "w": "bridge",
+        "p": "/brɪdʒ/",
+        "pos": "noun",
+        "m": "cây cầu",
+        "e": "We drove across the long bridge over the Red River.",
+        "ev": "Chúng tôi lái xe qua cây cầu dài bắc qua sông Hồng."
+      },
+      {
+        "w": "tunnel",
+        "p": "/ˈtʌnl/",
+        "pos": "noun",
+        "m": "đường hầm",
+        "e": "Turn on your headlights when driving through the tunnel.",
+        "ev": "Hãy bật đèn pha khi lái xe qua đường hầm."
+      },
+      {
+        "w": "intersection",
+        "p": "/ˌɪntərˈsekʃn/",
+        "pos": "noun",
+        "m": "ngã tư, giao lộ",
+        "e": "Turn left at the next intersection to find the bank.",
+        "ev": "Rẽ trái ở giao lộ tiếp theo để tìm ngân hàng."
+      },
+      {
+        "w": "roundabout",
+        "p": "/ˈraʊndəbaʊt/",
+        "pos": "noun",
+        "m": "vòng xuyến, bùng binh",
+        "e": "Take the second exit at the roundabout.",
+        "ev": "Đi theo lối ra thứ hai tại vòng xuyến."
+      },
+      {
+        "w": "crosswalk",
+        "p": "/ˈkrɒswɔːk/",
+        "pos": "noun",
+        "m": "vạch sang đường cho người đi bộ",
+        "e": "Drivers must slow down near a crosswalk.",
+        "ev": "Người lái xe phải giảm tốc độ gần vạch sang đường."
+      },
+      {
+        "w": "sidewalk",
+        "p": "/ˈsaɪdwɔːk/",
+        "pos": "noun",
+        "m": "vỉa hè",
+        "e": "Children should walk safely on the sidewalk.",
+        "ev": "Trẻ em nên đi bộ an toàn trên vỉa hè."
+      },
+      {
+        "w": "parking lot",
+        "p": "/ˈpɑːrkɪŋ lɒt/",
+        "pos": "noun",
+        "m": "bãi đỗ xe",
+        "e": "The supermarket has a large underground parking lot.",
+        "ev": "Siêu thị có một bãi đỗ xe ngầm rất rộng."
+      },
+      {
+        "w": "gas station",
+        "p": "/ˈɡæs steɪʃn/",
+        "pos": "noun",
+        "m": "trạm xăng",
+        "e": "We need to stop at a gas station before getting on the highway.",
+        "ev": "Chúng ta cần ghé trạm xăng trước khi lên đường cao tốc."
+      },
+      {
+        "w": "road sign",
+        "p": "/ˈroʊd saɪn/",
+        "pos": "noun",
+        "m": "biển báo giao thông",
+        "e": "Pay attention to every road sign when driving in a new area.",
+        "ev": "Hãy chú ý đến mọi biển báo giao thông khi lái xe ở khu vực mới."
+      },
+      {
+        "w": "speed limit",
+        "p": "/ˈspiːd lɪmɪt/",
+        "pos": "noun",
+        "m": "tốc độ giới hạn",
+        "e": "The speed limit near the school is thirty kilometers per hour.",
+        "ev": "Tốc độ giới hạn gần trường học là ba mươi ki-lô-mét mỗi giờ."
+      },
+      {
+        "w": "seat belt",
+        "p": "/ˈsiːt belt/",
+        "pos": "noun",
+        "m": "dây an toàn",
+        "e": "Everyone in the car must wear a seat belt.",
+        "ev": "Mọi người trong xe ô tô đều phải thắt dây an toàn."
+      },
+      {
+        "w": "helmet",
+        "p": "/ˈhelmɪt/",
+        "pos": "noun",
+        "m": "mũ bảo hiểm",
+        "e": "Always wear a helmet when riding a motorbike or bicycle.",
+        "ev": "Luôn đội mũ bảo hiểm khi đi xe máy hoặc xe đạp."
+      },
+      {
+        "w": "driver",
+        "p": "/ˈdraɪvər/",
+        "pos": "noun",
+        "m": "tài xế, người lái xe",
+        "e": "The bus driver greeted every passenger with a smile.",
+        "ev": "Tài xế xe buýt chào đón mọi hành khách bằng một nụ cười."
+      },
+      {
+        "w": "passenger",
+        "p": "/ˈpæsɪndʒər/",
+        "pos": "noun",
+        "m": "hành khách",
+        "e": "All passengers must stay seated until the bus stops completely.",
+        "ev": "Tất cả hành khách phải ngồi yên cho đến khi xe buýt dừng hẳn."
+      },
+      {
+        "w": "pedestrian",
+        "p": "/pəˈdestriən/",
+        "pos": "noun",
+        "m": "người đi bộ",
+        "e": "Cars should always give way to pedestrians at crossings.",
+        "ev": "Ô tô phải luôn nhường đường cho người đi bộ tại nơi sang đường."
+      },
+      {
+        "w": "commuter",
+        "p": "/kəˈmjuːtər/",
+        "pos": "noun",
+        "m": "người đi làm xa hằng ngày",
+        "e": "The morning train is always packed with commuters.",
+        "ev": "Chuyến tàu buổi sáng luôn chật kín người đi làm."
+      },
+      {
+        "w": "fare",
+        "p": "/fer/",
+        "pos": "noun",
+        "m": "tiền vé xe, giá cước",
+        "e": "How much is the bus fare to the city center?",
+        "ev": "Giá vé xe buýt vào trung tâm thành phố là bao nhiêu?"
+      },
+      {
+        "w": "route",
+        "p": "/ruːt/",
+        "pos": "noun",
+        "m": "tuyến đường, lộ trình",
+        "e": "We took a quieter route to avoid the traffic jam.",
+        "ev": "Chúng tôi đã đi một tuyến đường vắng hơn để tránh tắc đường."
+      },
+      {
+        "w": "timetable",
+        "p": "/ˈtaɪmteɪbl/",
+        "pos": "noun",
+        "m": "bảng giờ tàu xe",
+        "e": "Check the train timetable before leaving for the station.",
+        "ev": "Hãy xem bảng giờ tàu trước khi đi ra ga."
+      },
+      {
+        "w": "drive",
+        "p": "/draɪv/",
+        "pos": "verb",
+        "m": "lái xe (ô tô, xe tải)",
+        "e": "She learned how to drive when she was twenty.",
+        "ev": "Cô ấy học lái xe khi mới hai mươi tuổi."
+      },
+      {
+        "w": "ride",
+        "p": "/raɪd/",
+        "pos": "verb",
+        "m": "đi, lái (xe đạp, xe máy, xe buýt)",
+        "e": "I enjoy riding my bicycle along the river on weekends.",
+        "ev": "Tôi thích đạp xe dọc theo bờ sông vào cuối tuần."
+      },
+      {
+        "w": "park",
+        "p": "/pɑːrk/",
+        "pos": "verb",
+        "m": "đỗ xe",
+        "e": "You cannot park your car in front of this gate.",
+        "ev": "Bạn không được đỗ ô tô trước cổng này."
+      },
+      {
+        "w": "cross",
+        "p": "/krɒs/",
+        "pos": "verb",
+        "m": "băng qua đường",
+        "e": "Wait for the green light before you cross the road.",
+        "ev": "Hãy đợi đèn xanh trước khi băng qua đường."
+      },
+      {
+        "w": "turn",
+        "p": "/tɜːrn/",
+        "pos": "verb",
+        "m": "rẽ, quẹo",
+        "e": "Turn right after the bridge and go straight for two hundred meters.",
+        "ev": "Rẽ phải sau cây cầu rồi đi thẳng hai trăm mét."
+      },
+      {
+        "w": "commute",
+        "p": "/kəˈmjuːt/",
+        "pos": "verb",
+        "m": "đi lại hằng ngày giữa nhà và nơi làm việc",
+        "e": "He commutes forty minutes by train every morning.",
+        "ev": "Anh ấy đi tàu bốn mươi phút mỗi sáng để đến chỗ làm."
+      }
+    ]
+  }
+]

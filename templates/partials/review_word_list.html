@@ -1,0 +1,72 @@
+{% if words.is_empty() %}
+<div class="px-6 py-12 text-center">
+    <p class="text-base font-bold ff-heading">Chưa có từ nào trong mục này</p>
+    <p class="mt-1.5 text-sm ff-body">
+        Khi bạn ôn các bộ thẻ, những từ chưa thành thạo sẽ tự động gom vào đây theo thời gian hẹn ôn (1 phút, 12 giờ, 1 ngày...).
+    </p>
+    <a href="/" class="mt-5 ff-pill-primary px-5 py-2.5 text-xs">
+        Chọn bộ thẻ để ôn
+    </a>
+</div>
+{% else %}
+<div class="overflow-x-auto">
+    <table class="min-w-full divide-y text-left text-sm" style="border-color: var(--ff-border);">
+        <thead class="text-xs font-semibold ff-muted bg-[#faf9f6]">
+            <tr>
+                <th class="px-5 py-3">Từ vựng</th>
+                <th class="px-5 py-3">Nghĩa</th>
+                <th class="px-5 py-3">Bộ thẻ</th>
+                <th class="px-5 py-3">Lịch ôn</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-[#eef2f0] bg-white">
+            {% for item in words %}
+            <tr class="hover:bg-[#f7fbfa] transition">
+                <td class="px-5 py-3.5 align-top">
+                    <div class="flex items-start gap-2.5">
+                        <button type="button"
+                                data-word="{{ item.card.word }}"
+                                onclick="speakWord(this.dataset.word)"
+                                class="mt-0.5 h-7 w-7 shrink-0 rounded-full border border-[#dce7e4] bg-white text-[#0a3d3b] hover:border-[#1eb8a6] hover:bg-[#eaf6f4] flex items-center justify-center transition"
+                                title="Phát âm">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+                            </svg>
+                        </button>
+                        <div>
+                            <div class="font-bold text-[#0a3d3b]">{{ item.card.word }}</div>
+                            {% if !item.card.phonetic.is_empty() %}
+                            <div class="text-xs font-mono ff-muted">{{ item.card.phonetic }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </td>
+
+                <td class="px-5 py-3.5 align-top">
+                    <div class="font-medium text-[#0a3d3b]">{{ item.card.meaning }}</div>
+                    <div class="text-xs ff-muted">{{ item.card.pos_label_vi() }}</div>
+                </td>
+
+                <td class="px-5 py-3.5 align-top whitespace-nowrap">
+                    <a href="/decks/{{ item.card.deck_id }}" class="text-xs font-semibold text-[#0a3d3b] hover:underline">
+                        {{ item.deck_name }}
+                    </a>
+                </td>
+
+                <td class="px-5 py-3.5 align-top whitespace-nowrap">
+                    {% if item.is_due_now %}
+                    <span class="inline-flex items-center rounded-full bg-[#fef3c7] px-3 py-0.5 text-xs font-bold text-[#b45309]">
+                        Đến hạn ngay
+                    </span>
+                    {% else %}
+                    <span class="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold {{ item.card.srs.status.badge_class() }}">
+                        {{ item.due_label }}
+                    </span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}

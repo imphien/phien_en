@@ -1,0 +1,711 @@
+use serde_json::Value;
+use tokio::process::Command;
+
+use crate::listening::ListeningSegment;
+
+const WEB_UA: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+const ANDROID_UA: &str = "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip";
+
+/// Extracts the 11-character YouTube video ID from common YouTube URL formats or raw IDs.
+pub fn extract_youtube_id(input: &str) -> Option<String> {
+    let trimmed = input.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+
+    if trimmed.len() == 11
+        && trimmed
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    {
+        return Some(trimmed.to_string());
+    }
+
+    for marker in ["v=", "youtu.be/", "/embed/", "/shorts/", "/live/"] {
+        if let Some(pos) = trimmed.find(marker) {
+            let rest = &trimmed[pos + marker.len()..];
+            let id: String = rest
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+                .collect();
+            if id.len() == 11 {
+                return Some(id);
+            }
+        }
+    }
+
+    None
+}
+
+async fn curl_get(url: &str, user_agent: &str) -> Result<String, String> {
+    let out = Command::new("curl")
+        .args(["-sSL", "--max-time", "15", "-A", user_agent, url])
+        .output()
+        .await
+        .map_err(|e| format!("Không thể chạy curl: {e}"))?;
+
+    if !out.status.success() {
+        return Err(format!("Yêu cầu HTTP thất bại ({})", out.status));
+    }
+    String::from_utf8(out.stdout).map_err(|e| format!("Dữ liệu UTF-8 không hợp lệ: {e}"))
+}
+
+async fn curl_post_json(url: &str, body: &str, user_agent: &str) -> Result<String, String> {
+    use tokio::io::AsyncWriteExt;
+
+    let mut child = Command::new("curl")
+        .args([
+            "-sSL",
+            "--max-time",
+            "20",
+            "-X",
+            "POST",
+            "-H",
+            "Content-Type: application/json",
+            "-A",
+            user_agent,
+            "--data-binary",
+            "@-",
+            url,
+        ])
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("Không thể chạy curl: {e}"))?;
+
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin
+            .write_all(body.as_bytes())
+            .await
+            .map_err(|e| format!("Lỗi ghi dữ liệu POST: {e}"))?;
+    }
+
+    let out = child
+        .wait_with_output()
+        .await
+        .map_err(|e| format!("Lỗi chờ curl: {e}"))?;
+
+    if !out.status.success() {
+        return Err(format!("Yêu cầu POST thất bại ({})", out.status));
+    }
+    String::from_utf8(out.stdout).map_err(|e| format!("Dữ liệu UTF-8 không hợp lệ: {e}"))
+}
+
+/// Fetches video title & channel name via official YouTube oEmbed API.
+pub async fn fetch_video_metadata(video_id: &str) -> (String, String) {
+    let url = format!(
+        "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={video_id}&format=json"
+    );
+    if let Ok(raw) = curl_get(&url, WEB_UA).await {
+        if let Ok(json) = serde_json::from_str::<Value>(&raw) {
+            let title = json
+                .get("title")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .trim()
+                .to_string();
+            let author = json
+                .get("author_name")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .trim()
+                .to_string();
+            if !title.is_empty() {
+                return (title, author);
+            }
+        }
+    }
+    (format!("Video YouTube ({video_id})"), String::new())
+}
+
+/// Extracts English timestamped captions from YouTube and splits cleanly into individual sentences
+/// separated by periods (`.` / `?` / `!`) using word-level timestamps whenever available.
+pub async fn fetch_youtube_captions(video_id: &str) -> Result<Vec<ListeningSegment>, String> {
+    let watch_url = format!("https://www.youtube.com/watch?v={video_id}&hl=en");
+    let html = curl_get(&watch_url, WEB_UA).await.unwrap_or_default();
+
+    // Strategy 1: Innertube ANDROID player with live INNERTUBE_API_KEY
+    if let Some(api_key) = extract_innertube_api_key(&html) {
+        let innertube_url = format!(
+            "https://www.youtube.com/youtubei/v1/player?key={api_key}&prettyPrint=false"
+        );
+        let innertube_body = serde_json::json!({
+            "context": {
+                "client": {
+                    "clientName": "ANDROID",
+                    "clientVersion": "20.10.38",
+                    "hl": "en",
+                    "gl": "US"
+                }
+            },
+            "videoId": video_id
+        })
+        .to_string();
+
+        if let Ok(raw) = curl_post_json(&innertube_url, &innertube_body, ANDROID_UA).await {
+            if let Ok(json) = serde_json::from_str::<Value>(&raw) {
+                if let Some(base_url) = pick_english_caption_url(&json) {
+                    if let Ok(segments) =
+                        download_and_parse_caption_track(&base_url, ANDROID_UA).await
+                    {
+                        if !segments.is_empty() {
+                            return Ok(segments);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Strategy 2: Fallback to watch page captionTracks
+    if let Some(base_url) = extract_caption_url_from_html(&html) {
+        if let Ok(segments) = download_and_parse_caption_track(&base_url, WEB_UA).await {
+            if !segments.is_empty() {
+                return Ok(segments);
+            }
+        }
+    }
+
+    Err("Không lấy được phụ đề tiếng Anh tự động từ video YouTube này (video có thể chưa có phụ đề EN hoặc bị YouTube giới hạn). Bạn có thể dán phụ đề SRT/văn bản ở ô bên dưới để tạo bài học ngay.".to_string())
+}
+
+fn extract_innertube_api_key(html: &str) -> Option<String> {
+    let marker = "\"INNERTUBE_API_KEY\":\"";
+    let start = html.find(marker)? + marker.len();
+    let rest = &html[start..];
+    let end = rest.find('"')?;
+    let key = &rest[..end];
+    if key.len() >= 20 {
+        Some(key.to_string())
+    } else {
+        None
+    }
+}
+
+fn pick_english_caption_url(player_json: &Value) -> Option<String> {
+    let tracks = player_json
+        .pointer("/captions/playerCaptionsTracklistRenderer/captionTracks")
+        .and_then(Value::as_array)?;
+
+    let manual_en = tracks.iter().find(|t| {
+        let lang = t.get("languageCode").and_then(Value::as_str).unwrap_or("");
+        let kind = t.get("kind").and_then(Value::as_str).unwrap_or("");
+        lang.starts_with("en") && kind != "asr"
+    });
+    let any_en = tracks.iter().find(|t| {
+        t.get("languageCode")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .starts_with("en")
+    });
+
+    manual_en
+        .or(any_en)
+        .or_else(|| tracks.first())
+        .and_then(|t| t.get("baseUrl"))
+        .and_then(Value::as_str)
+        .map(ToString::to_string)
+}
+
+fn extract_caption_url_from_html(html: &str) -> Option<String> {
+    let marker = "\"captionTracks\":";
+    let start = html.find(marker)? + marker.len();
+    let rest = &html[start..];
+    if !rest.starts_with('[') {
+        return None;
+    }
+
+    let mut depth = 0i32;
+    let mut in_str = false;
+    let mut escaped = false;
+    let mut end_idx = None;
+    for (idx, ch) in rest.char_indices() {
+        if in_str {
+            if escaped {
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == '"' {
+                in_str = false;
+            }
+        } else {
+            match ch {
+                '"' => in_str = true,
+                '[' => depth += 1,
+                ']' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        end_idx = Some(idx + 1);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    let array_str = &rest[..end_idx?];
+    let tracks: Value = serde_json::from_str(array_str).ok()?;
+    let wrapped = serde_json::json!({
+        "captions": {
+            "playerCaptionsTracklistRenderer": {
+                "captionTracks": tracks
+            }
+        }
+    });
+    pick_english_caption_url(&wrapped)
+}
+
+async fn download_and_parse_caption_track(
+    base_url: &str,
+    user_agent: &str,
+) -> Result<Vec<ListeningSegment>, String> {
+    if let Ok(raw) = curl_get(base_url, user_agent).await {
+        if !raw.trim().is_empty() {
+            if let Ok(json) = serde_json::from_str::<Value>(&raw) {
+                let segs = parse_json3_captions(&json);
+                if !segs.is_empty() {
+                    return Ok(segs);
+                }
+            }
+            let xml_segs = parse_xml_captions(&raw);
+            if !xml_segs.is_empty() {
+                return Ok(xml_segs);
+            }
+        }
+    }
+
+    let json3_url = if base_url.contains("fmt=") {
+        base_url.to_string()
+    } else if base_url.contains('?') {
+        format!("{base_url}&fmt=json3")
+    } else {
+        format!("{base_url}?fmt=json3")
+    };
+
+    if let Ok(raw) = curl_get(&json3_url, user_agent).await {
+        if let Ok(json) = serde_json::from_str::<Value>(&raw) {
+            let segs = parse_json3_captions(&json);
+            if !segs.is_empty() {
+                return Ok(segs);
+            }
+        }
+        let xml_segs = parse_xml_captions(&raw);
+        if !xml_segs.is_empty() {
+            return Ok(xml_segs);
+        }
+    }
+
+    Err("Phụ đề video trống.".to_string())
+}
+
+#[derive(Debug, Clone)]
+struct TimedWord {
+    start_sec: f64,
+    end_sec: f64,
+    text: String,
+}
+
+fn parse_json3_captions(json: &Value) -> Vec<ListeningSegment> {
+    let Some(events) = json.get("events").and_then(Value::as_array) else {
+        return Vec::new();
+    };
+
+    let mut words: Vec<TimedWord> = Vec::new();
+    for ev in events {
+        let Some(start_ms) = ev.get("tStartMs").and_then(Value::as_f64) else {
+            continue;
+        };
+        let dur_ms = ev.get("dDurationMs").and_then(Value::as_f64).unwrap_or(2500.0);
+        let Some(segs) = ev.get("segs").and_then(Value::as_array) else {
+            continue;
+        };
+
+        for seg in segs {
+            let Some(piece) = seg.get("utf8").and_then(Value::as_str) else {
+                continue;
+            };
+            let cleaned = clean_caption_text(piece);
+            if cleaned.is_empty() {
+                continue;
+            }
+            let offset_ms = seg.get("tOffsetMs").and_then(Value::as_f64).unwrap_or(0.0);
+            let w_start = ((start_ms + offset_ms) / 1000.0).max(0.0);
+            let w_end = ((start_ms + dur_ms.max(800.0)) / 1000.0).max(w_start + 0.35);
+
+            for token in cleaned.split_whitespace() {
+                words.push(TimedWord {
+                    start_sec: w_start,
+                    end_sec: w_end,
+                    text: token.to_string(),
+                });
+            }
+        }
+    }
+
+    build_period_split_sentences(words)
+}
+
+/// Parses YouTube timedtext format="3" (`<p t="ms" d="ms"><s t="offset_ms">word</s></p>`)
+/// with word-level timestamps, as well as legacy `<text start="s" dur="s">`.
+fn parse_xml_captions(xml: &str) -> Vec<ListeningSegment> {
+    let mut words: Vec<TimedWord> = Vec::new();
+
+    if xml.contains("<p ") {
+        let mut cursor = 0;
+        while let Some(rel_start) = xml[cursor..].find("<p ") {
+            let tag_start = cursor + rel_start;
+            let Some(rel_tag_end) = xml[tag_start..].find('>') else {
+                break;
+            };
+            let attr_str = &xml[tag_start + 3..tag_start + rel_tag_end];
+            if attr_str.ends_with('/') {
+                cursor = tag_start + rel_tag_end + 1;
+                continue;
+            }
+            let body_start = tag_start + rel_tag_end + 1;
+            let Some(rel_close) = xml[body_start..].find("</p>") else {
+                break;
+            };
+            let body = &xml[body_start..body_start + rel_close];
+            cursor = body_start + rel_close + 4;
+
+            let Some(p_start_ms) =
+                extract_xml_attr(attr_str, "t").and_then(|v| v.parse::<f64>().ok())
+            else {
+                continue;
+            };
+            let p_dur_ms = extract_xml_attr(attr_str, "d")
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or(3000.0);
+            let p_end_sec = ((p_start_ms + p_dur_ms.max(800.0)) / 1000.0).max(0.5);
+
+            if body.contains("<s") {
+                let mut s_cursor = 0;
+                while let Some(rel_s) = body[s_cursor..].find("<s") {
+                    let s_tag_start = s_cursor + rel_s;
+                    let Some(rel_s_end) = body[s_tag_start..].find('>') else {
+                        break;
+                    };
+                    let s_attrs = &body[s_tag_start + 2..s_tag_start + rel_s_end];
+                    let s_body_start = s_tag_start + rel_s_end + 1;
+                    let Some(rel_s_close) = body[s_body_start..].find("</s>") else {
+                        break;
+                    };
+                    let s_body = &body[s_body_start..s_body_start + rel_s_close];
+                    s_cursor = s_body_start + rel_s_close + 4;
+
+                    let offset_ms = extract_xml_attr(s_attrs, "t")
+                        .and_then(|v| v.parse::<f64>().ok())
+                        .unwrap_or(0.0);
+                    let w_start = ((p_start_ms + offset_ms) / 1000.0).max(0.0);
+                    let cleaned = clean_caption_text(&decode_html_entities(s_body));
+                    for tok in cleaned.split_whitespace() {
+                        words.push(TimedWord {
+                            start_sec: w_start,
+                            end_sec: p_end_sec.max(w_start + 0.35),
+                            text: tok.to_string(),
+                        });
+                    }
+                }
+            } else {
+                let cleaned = clean_caption_text(&decode_html_entities(body));
+                if !cleaned.is_empty() {
+                    let tokens: Vec<&str> = cleaned.split_whitespace().collect();
+                    push_interpolated_tokens(
+                        &mut words,
+                        &tokens,
+                        (p_start_ms / 1000.0).max(0.0),
+                        p_end_sec,
+                    );
+                }
+            }
+        }
+    }
+
+    if words.is_empty() && xml.contains("<text ") {
+        let mut cursor = 0;
+        while let Some(rel_start) = xml[cursor..].find("<text ") {
+            let tag_start = cursor + rel_start;
+            let Some(rel_tag_end) = xml[tag_start..].find('>') else {
+                break;
+            };
+            let attr_str = &xml[tag_start + 6..tag_start + rel_tag_end];
+            let body_start = tag_start + rel_tag_end + 1;
+            let Some(rel_close) = xml[body_start..].find("</text>") else {
+                break;
+            };
+            let body = &xml[body_start..body_start + rel_close];
+            cursor = body_start + rel_close + 7;
+
+            let start = extract_xml_attr(attr_str, "start")
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or(0.0);
+            let dur = extract_xml_attr(attr_str, "dur")
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or(3.0);
+
+            let cleaned = clean_caption_text(&decode_html_entities(body));
+            if !cleaned.is_empty() {
+                let tokens: Vec<&str> = cleaned.split_whitespace().collect();
+                push_interpolated_tokens(&mut words, &tokens, start, start + dur.max(1.0));
+            }
+        }
+    }
+
+    build_period_split_sentences(words)
+}
+
+fn push_interpolated_tokens(words: &mut Vec<TimedWord>, tokens: &[&str], start: f64, end: f64) {
+    if tokens.is_empty() {
+        return;
+    }
+    let span = (end - start).max(0.4);
+    let step = span / (tokens.len() as f64);
+    for (i, tok) in tokens.iter().enumerate() {
+        let w_start = start + step * (i as f64);
+        let w_end = start + step * ((i + 1) as f64);
+        words.push(TimedWord {
+            start_sec: w_start,
+            end_sec: w_end,
+            text: (*tok).to_string(),
+        });
+    }
+}
+
+/// Groups timed words into sentences strictly separated by sentence-ending punctuation (`.`, `?`, `!`).
+fn build_period_split_sentences(mut words: Vec<TimedWord>) -> Vec<ListeningSegment> {
+    if words.is_empty() {
+        return Vec::new();
+    }
+
+    // Refine each word's end_sec to not overshoot the next word's start_sec
+    for i in 0..words.len().saturating_sub(1) {
+        let next_start = words[i + 1].start_sec;
+        if next_start > words[i].start_sec + 0.05 {
+            words[i].end_sec = next_start;
+        }
+    }
+
+    let mut sentences: Vec<ListeningSegment> = Vec::new();
+    let mut cur_words: Vec<String> = Vec::new();
+    let mut cur_start = 0.0f64;
+    let mut cur_end = 0.0f64;
+
+    for (idx, w) in words.iter().enumerate() {
+        if cur_words.is_empty() {
+            cur_start = w.start_sec;
+        }
+        cur_words.push(w.text.clone());
+        cur_end = w.end_sec.max(cur_start + 0.6);
+
+        let next_start = words.get(idx + 1).map(|nw| nw.start_sec);
+        let big_pause = next_start.map_or(false, |ns| ns - w.start_sec > 3.5);
+        let ends_here = is_sentence_ender(&w.text) || big_pause || cur_words.len() >= 28;
+
+        if ends_here {
+            // Give a small natural tail cushion without spilling into the next sentence
+            let padded_end = match next_start {
+                Some(ns) if ns > cur_start + 0.4 => cur_end.min(ns + 0.08).max(cur_start + 0.6),
+                _ => cur_end + 0.25,
+            };
+            sentences.push(ListeningSegment {
+                index: sentences.len(),
+                start_sec: (cur_start * 100.0).round() / 100.0,
+                end_sec: (padded_end * 100.0).round() / 100.0,
+                text: cur_words.join(" "),
+                translation: String::new(),
+            });
+            cur_words.clear();
+        }
+    }
+
+    if !cur_words.is_empty() {
+        sentences.push(ListeningSegment {
+            index: sentences.len(),
+            start_sec: (cur_start * 100.0).round() / 100.0,
+            end_sec: ((cur_end + 0.25) * 100.0).round() / 100.0,
+            text: cur_words.join(" "),
+            translation: String::new(),
+        });
+    }
+
+    sentences.truncate(160);
+    sentences
+}
+
+fn is_sentence_ender(token: &str) -> bool {
+    let stripped = token.trim_end_matches(|c| c == '"' || c == '\'' || c == ')' || c == ']');
+    if stripped.ends_with('?') || stripped.ends_with('!') {
+        return true;
+    }
+    if !stripped.ends_with('.') {
+        return false;
+    }
+    // Avoid splitting on common abbreviations like Mr., Dr., St., U.S.
+    let lower = stripped.to_ascii_lowercase();
+    let abbrevs = [
+        "mr.", "mrs.", "ms.", "dr.", "prof.", "sr.", "jr.", "st.", "vs.", "etc.", "e.g.", "i.e.",
+        "u.s.", "u.k.", "a.m.", "p.m.",
+    ];
+    if abbrevs.contains(&lower.as_str()) {
+        return false;
+    }
+    // Single-letter initial like "J."
+    if stripped.len() == 2 && stripped.chars().next().map_or(false, |c| c.is_ascii_alphabetic()) {
+        return false;
+    }
+    true
+}
+
+fn extract_xml_attr<'a>(attrs: &'a str, name: &str) -> Option<&'a str> {
+    let pattern = format!("{name}=\"");
+    let pos = attrs.find(&pattern)? + pattern.len();
+    let rest = &attrs[pos..];
+    let end = rest.find('"')?;
+    Some(&rest[..end])
+}
+
+/// Parses manual pasted captions: supports SRT/VTT timestamps OR plain line-by-line text,
+/// and splits multi-sentence blocks cleanly by `.` / `?` / `!`.
+pub fn parse_manual_transcript(raw: &str) -> Vec<ListeningSegment> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Vec::new();
+    }
+
+    let mut words: Vec<TimedWord> = Vec::new();
+
+    if trimmed.contains("-->") {
+        let blocks: Vec<&str> = trimmed.split("\n\n").collect();
+        for block in blocks {
+            let lines: Vec<&str> = block
+                .lines()
+                .map(str::trim)
+                .filter(|l| !l.is_empty())
+                .collect();
+            let Some(ts_pos) = lines.iter().position(|l| l.contains("-->")) else {
+                continue;
+            };
+            let parts: Vec<&str> = lines[ts_pos].split("-->").collect();
+            if parts.len() != 2 {
+                continue;
+            }
+            let Some(start) = parse_timestamp_sec(parts[0]) else {
+                continue;
+            };
+            let Some(end) = parse_timestamp_sec(parts[1]) else {
+                continue;
+            };
+            let cleaned = clean_caption_text(&lines[ts_pos + 1..].join(" "));
+            if !cleaned.is_empty() {
+                let tokens: Vec<&str> = cleaned.split_whitespace().collect();
+                push_interpolated_tokens(&mut words, &tokens, start, end.max(start + 1.0));
+            }
+        }
+        if !words.is_empty() {
+            return build_period_split_sentences(words);
+        }
+    }
+
+    // Plain line-by-line format (supports optional "[mm:ss] text" or "mm:ss text" prefix)
+    let mut raw_lines: Vec<(Option<f64>, String)> = Vec::new();
+    for line in trimmed.lines() {
+        let l = line.trim();
+        if l.is_empty() {
+            continue;
+        }
+        let (ts, text_part) = extract_leading_timestamp(l);
+        let cleaned = clean_caption_text(text_part);
+        if !cleaned.is_empty() {
+            raw_lines.push((ts, cleaned));
+        }
+    }
+
+    let mut auto_time = 0.0f64;
+    for i in 0..raw_lines.len() {
+        let (ts, ref text) = raw_lines[i];
+        let tokens: Vec<&str> = text.split_whitespace().collect();
+        let est_dur = ((tokens.len() as f64) * 0.45).clamp(2.0, 9.0);
+        let start = ts.unwrap_or(auto_time);
+        let next_ts = raw_lines.get(i + 1).and_then(|(t, _)| *t);
+        let end = match next_ts {
+            Some(nt) if nt > start + 0.5 && nt < start + 25.0 => nt,
+            _ => start + est_dur,
+        };
+        auto_time = end;
+        push_interpolated_tokens(&mut words, &tokens, start, end);
+    }
+
+    build_period_split_sentences(words)
+}
+
+fn extract_leading_timestamp(line: &str) -> (Option<f64>, &str) {
+    let trimmed = line.trim();
+    if let Some(rest) = trimmed.strip_prefix('[') {
+        if let Some(close) = rest.find(']') {
+            if let Some(sec) = parse_timestamp_sec(&rest[..close]) {
+                return (Some(sec), rest[close + 1..].trim());
+            }
+        }
+    }
+    if let Some((first, rest)) = trimmed.split_once(' ') {
+        if first.contains(':') {
+            if let Some(sec) = parse_timestamp_sec(first) {
+                return (Some(sec), rest.trim());
+            }
+        }
+    }
+    (None, trimmed)
+}
+
+fn parse_timestamp_sec(raw: &str) -> Option<f64> {
+    let token = raw.trim().split_whitespace().next()?.replace(',', ".");
+    let parts: Vec<&str> = token.split(':').collect();
+    match parts.len() {
+        2 => {
+            let m: f64 = parts[0].parse().ok()?;
+            let s: f64 = parts[1].parse().ok()?;
+            Some(m * 60.0 + s)
+        }
+        3 => {
+            let h: f64 = parts[0].parse().ok()?;
+            let m: f64 = parts[1].parse().ok()?;
+            let s: f64 = parts[2].parse().ok()?;
+            Some(h * 3600.0 + m * 60.0 + s)
+        }
+        _ => None,
+    }
+}
+
+fn clean_caption_text(raw: &str) -> String {
+    let mut s = raw
+        .replace('\n', " ")
+        .replace('\r', " ")
+        .replace('\u{200b}', "")
+        .replace("♪", "");
+    while let Some(open) = s.find('<') {
+        if let Some(rel_close) = s[open..].find('>') {
+            s.replace_range(open..open + rel_close + 1, "");
+        } else {
+            break;
+        }
+    }
+    let collapsed = s.split_whitespace().collect::<Vec<_>>().join(" ");
+    if collapsed.starts_with('[') && collapsed.ends_with(']') {
+        return String::new();
+    }
+    collapsed
+}
+
+fn decode_html_entities(input: &str) -> String {
+    input
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&apos;", "'")
+        .replace("&#x27;", "'")
+}

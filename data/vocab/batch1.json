@@ -1,0 +1,2042 @@
+[
+  {
+    "name": "Gia đình",
+    "description": "Từ vựng về các thành viên, quan hệ họ hàng và sinh hoạt trong gia đình.",
+    "category": "Gia đình",
+    "level": "A1",
+    "words": [
+      {
+        "w": "family",
+        "p": "/ˈfæm.ə.li/",
+        "pos": "noun",
+        "m": "gia đình",
+        "e": "I love spending weekends with my family.",
+        "ev": "Tôi thích dành những ngày cuối tuần bên gia đình."
+      },
+      {
+        "w": "parent",
+        "p": "/ˈper.ənt/",
+        "pos": "noun",
+        "m": "cha hoặc mẹ; phụ huynh",
+        "e": "My parents live in a small town near the sea.",
+        "ev": "Bố mẹ tôi sống ở một thị trấn nhỏ gần biển."
+      },
+      {
+        "w": "mother",
+        "p": "/ˈmʌð.ər/",
+        "pos": "noun",
+        "m": "mẹ",
+        "e": "My mother cooks delicious soup every Sunday.",
+        "ev": "Mẹ tôi nấu món súp rất ngon vào mỗi Chủ nhật."
+      },
+      {
+        "w": "father",
+        "p": "/ˈfɑː.ðər/",
+        "pos": "noun",
+        "m": "cha, bố",
+        "e": "Her father drives her to school every morning.",
+        "ev": "Bố cô ấy chở cô ấy đến trường mỗi sáng."
+      },
+      {
+        "w": "mom",
+        "p": "/mɑːm/",
+        "pos": "noun",
+        "m": "mẹ (thân mật)",
+        "e": "Can I call my mom after class?",
+        "ev": "Tôi có thể gọi cho mẹ sau giờ học không?"
+      },
+      {
+        "w": "dad",
+        "p": "/dæd/",
+        "pos": "noun",
+        "m": "bố, ba (thân mật)",
+        "e": "My dad taught me how to ride a bike.",
+        "ev": "Bố tôi đã dạy tôi cách đi xe đạp."
+      },
+      {
+        "w": "child",
+        "p": "/tʃaɪld/",
+        "pos": "noun",
+        "m": "đứa trẻ, con",
+        "e": "They have one child who is five years old.",
+        "ev": "Họ có một đứa con năm tuổi."
+      },
+      {
+        "w": "son",
+        "p": "/sʌn/",
+        "pos": "noun",
+        "m": "con trai",
+        "e": "Their son plays soccer in the park.",
+        "ev": "Con trai họ chơi bóng đá ở công viên."
+      },
+      {
+        "w": "daughter",
+        "p": "/ˈdɔː.tər/",
+        "pos": "noun",
+        "m": "con gái",
+        "e": "Her daughter is learning to play the piano.",
+        "ev": "Con gái cô ấy đang học chơi đàn piano."
+      },
+      {
+        "w": "brother",
+        "p": "/ˈbrʌð.ər/",
+        "pos": "noun",
+        "m": "anh trai, em trai",
+        "e": "My older brother works in Ho Chi Minh City.",
+        "ev": "Anh trai tôi làm việc ở Thành phố Hồ Chí Minh."
+      },
+      {
+        "w": "sister",
+        "p": "/ˈsɪs.tər/",
+        "pos": "noun",
+        "m": "chị gái, em gái",
+        "e": "I share a bedroom with my younger sister.",
+        "ev": "Tôi dùng chung phòng ngủ với em gái mình."
+      },
+      {
+        "w": "sibling",
+        "p": "/ˈsɪb.lɪŋ/",
+        "pos": "noun",
+        "m": "anh chị em ruột",
+        "e": "Do you have any siblings?",
+        "ev": "Bạn có anh chị em ruột nào không?"
+      },
+      {
+        "w": "twin",
+        "p": "/twɪn/",
+        "pos": "noun",
+        "m": "anh chị em sinh đôi",
+        "e": "My twin brother and I look almost the same.",
+        "ev": "Anh em sinh đôi của tôi và tôi trông gần giống hệt nhau."
+      },
+      {
+        "w": "baby",
+        "p": "/ˈbeɪ.bi/",
+        "pos": "noun",
+        "m": "em bé, trẻ sơ sinh",
+        "e": "The baby is sleeping quietly in the crib.",
+        "ev": "Em bé đang ngủ yên tĩnh trong nôi."
+      },
+      {
+        "w": "husband",
+        "p": "/ˈhʌz.bənd/",
+        "pos": "noun",
+        "m": "chồng",
+        "e": "Her husband helps her wash the dishes after dinner.",
+        "ev": "Chồng cô ấy giúp cô ấy rửa bát sau bữa tối."
+      },
+      {
+        "w": "wife",
+        "p": "/waɪf/",
+        "pos": "noun",
+        "m": "vợ",
+        "e": "He bought flowers for his wife on her birthday.",
+        "ev": "Anh ấy đã mua hoa cho vợ nhân ngày sinh nhật cô ấy."
+      },
+      {
+        "w": "couple",
+        "p": "/ˈkʌp.əl/",
+        "pos": "noun",
+        "m": "cặp đôi, đôi vợ chồng",
+        "e": "The young couple just moved into a new apartment.",
+        "ev": "Cặp đôi trẻ vừa chuyển vào một căn hộ mới."
+      },
+      {
+        "w": "grandparent",
+        "p": "/ˈɡræn.per.ənt/",
+        "pos": "noun",
+        "m": "ông hoặc bà",
+        "e": "We visit our grandparents during summer vacation.",
+        "ev": "Chúng tôi đến thăm ông bà vào kỳ nghỉ hè."
+      },
+      {
+        "w": "grandmother",
+        "p": "/ˈɡræn.mʌð.ər/",
+        "pos": "noun",
+        "m": "bà nội, bà ngoại",
+        "e": "My grandmother tells wonderful old stories.",
+        "ev": "Bà tôi kể những câu chuyện xưa rất hay."
+      },
+      {
+        "w": "grandfather",
+        "p": "/ˈɡræn.fɑː.ðər/",
+        "pos": "noun",
+        "m": "ông nội, ông ngoại",
+        "e": "My grandfather likes drinking hot tea in the garden.",
+        "ev": "Ông tôi thích uống trà nóng ở ngoài vườn."
+      },
+      {
+        "w": "grandchild",
+        "p": "/ˈɡræn.tʃaɪld/",
+        "pos": "noun",
+        "m": "cháu (của ông bà)",
+        "e": "She has six grandchildren and loves them all.",
+        "ev": "Bà ấy có sáu người cháu và yêu thương tất cả chúng."
+      },
+      {
+        "w": "grandson",
+        "p": "/ˈɡræn.sʌn/",
+        "pos": "noun",
+        "m": "cháu trai (của ông bà)",
+        "e": "His grandson visits him every Saturday afternoon.",
+        "ev": "Cháu trai của ông ấy đến thăm ông mỗi chiều thứ Bảy."
+      },
+      {
+        "w": "granddaughter",
+        "p": "/ˈɡræn.dɔː.tər/",
+        "pos": "noun",
+        "m": "cháu gái (của ông bà)",
+        "e": "My grandmother knitted a scarf for her granddaughter.",
+        "ev": "Bà tôi đã đan một chiếc khăn quàng cho cháu gái của bà."
+      },
+      {
+        "w": "uncle",
+        "p": "/ˈʌŋ.kəl/",
+        "pos": "noun",
+        "m": "chú, bác, cậu, dượng",
+        "e": "My uncle lives on a farm in the countryside.",
+        "ev": "Chú tôi sống ở một trang trại tại vùng quê."
+      },
+      {
+        "w": "aunt",
+        "p": "/ænt/",
+        "pos": "noun",
+        "m": "cô, dì, bác gái, mợ, thím",
+        "e": "My aunt makes the best birthday cakes.",
+        "ev": "Dì tôi làm những chiếc bánh sinh nhật ngon nhất."
+      },
+      {
+        "w": "cousin",
+        "p": "/ˈkʌz.ən/",
+        "pos": "noun",
+        "m": "anh chị em họ",
+        "e": "I am going to the cinema with my cousin tonight.",
+        "ev": "Tối nay tôi sẽ đi xem phim với anh họ của mình."
+      },
+      {
+        "w": "nephew",
+        "p": "/ˈnef.juː/",
+        "pos": "noun",
+        "m": "cháu trai (con của anh/chị/em)",
+        "e": "She bought a toy train for her little nephew.",
+        "ev": "Cô ấy đã mua một đoàn tàu đồ chơi cho cháu trai nhỏ."
+      },
+      {
+        "w": "niece",
+        "p": "/niːs/",
+        "pos": "noun",
+        "m": "cháu gái (con của anh/chị/em)",
+        "e": "My niece just started first grade this year.",
+        "ev": "Cháu gái tôi vừa bắt đầu vào lớp một năm nay."
+      },
+      {
+        "w": "relative",
+        "p": "/ˈrel.ə.tɪv/",
+        "pos": "noun",
+        "m": "họ hàng, người thân",
+        "e": "Many relatives come to our house for Tet.",
+        "ev": "Nhiều người họ hàng đến nhà chúng tôi vào dịp Tết."
+      },
+      {
+        "w": "stepfather",
+        "p": "/ˈstep.fɑː.ðər/",
+        "pos": "noun",
+        "m": "bố dượng",
+        "e": "His stepfather is very kind and patient with him.",
+        "ev": "Bố dượng của cậu ấy rất tốt bụng và kiên nhẫn với cậu."
+      },
+      {
+        "w": "stepmother",
+        "p": "/ˈstep.mʌð.ər/",
+        "pos": "noun",
+        "m": "mẹ kế",
+        "e": "She goes shopping with her stepmother every weekend.",
+        "ev": "Cô ấy đi mua sắm với mẹ kế mỗi cuối tuần."
+      },
+      {
+        "w": "father-in-law",
+        "p": "/ˈfɑː.ðər.ɪn.lɔː/",
+        "pos": "noun",
+        "m": "bố vợ, bố chồng",
+        "e": "He enjoys playing chess with his father-in-law.",
+        "ev": "Anh ấy thích chơi cờ vua với bố vợ của mình."
+      },
+      {
+        "w": "mother-in-law",
+        "p": "/ˈmʌð.ər.ɪn.lɔː/",
+        "pos": "noun",
+        "m": "mẹ vợ, mẹ chồng",
+        "e": "Her mother-in-law gave her a lovely recipe book.",
+        "ev": "Mẹ chồng cô ấy đã tặng cô một cuốn sách công thức nấu ăn rất hay."
+      },
+      {
+        "w": "marriage",
+        "p": "/ˈmer.ɪdʒ/",
+        "pos": "noun",
+        "m": "hôn nhân, cuộc hôn nhân",
+        "e": "They have had a happy marriage for twenty years.",
+        "ev": "Họ đã có một cuộc hôn nhân hạnh phúc suốt hai mươi năm."
+      },
+      {
+        "w": "wedding",
+        "p": "/ˈwed.ɪŋ/",
+        "pos": "noun",
+        "m": "đám cưới, lễ cưới",
+        "e": "My sister's wedding will be next month.",
+        "ev": "Đám cưới của chị gái tôi sẽ diễn ra vào tháng tới."
+      },
+      {
+        "w": "marry",
+        "p": "/ˈmer.i/",
+        "pos": "verb",
+        "m": "kết hôn, cưới",
+        "e": "He wants to marry his girlfriend next spring.",
+        "ev": "Anh ấy muốn kết hôn với bạn gái vào mùa xuân tới."
+      },
+      {
+        "w": "love",
+        "p": "/lʌv/",
+        "pos": "verb",
+        "m": "yêu, yêu thương",
+        "e": "Parents always love their children deeply.",
+        "ev": "Cha mẹ luôn yêu thương con cái của họ sâu sắc."
+      },
+      {
+        "w": "care",
+        "p": "/ker/",
+        "pos": "verb",
+        "m": "quan tâm, chăm sóc",
+        "e": "Everyone in my family cares about each other.",
+        "ev": "Mọi người trong gia đình tôi đều quan tâm lẫn nhau."
+      },
+      {
+        "w": "hug",
+        "p": "/hʌɡ/",
+        "pos": "verb",
+        "m": "ôm",
+        "e": "She hugged her mother tightly at the airport.",
+        "ev": "Cô ấy ôm chặt mẹ mình ở sân bay."
+      },
+      {
+        "w": "kiss",
+        "p": "/kɪs/",
+        "pos": "verb",
+        "m": "hôn",
+        "e": "The mother kissed her child goodnight.",
+        "ev": "Người mẹ hôn chúc con ngủ ngon."
+      },
+      {
+        "w": "home",
+        "p": "/hoʊm/",
+        "pos": "noun",
+        "m": "nhà, tổ ấm",
+        "e": "It feels so good to come home after a long day.",
+        "ev": "Thật dễ chịu khi được về nhà sau một ngày dài."
+      },
+      {
+        "w": "household",
+        "p": "/ˈhaʊs.hoʊld/",
+        "pos": "noun",
+        "m": "hộ gia đình, gia đình",
+        "e": "There are four people in our household.",
+        "ev": "Có bốn người trong hộ gia đình của chúng tôi."
+      },
+      {
+        "w": "dinner",
+        "p": "/ˈdɪn.ər/",
+        "pos": "noun",
+        "m": "bữa tối",
+        "e": "Our family always eats dinner together at seven.",
+        "ev": "Gia đình chúng tôi luôn ăn tối cùng nhau lúc bảy giờ."
+      },
+      {
+        "w": "chore",
+        "p": "/tʃɔːr/",
+        "pos": "noun",
+        "m": "việc nhà",
+        "e": "We share the household chores every weekend.",
+        "ev": "Chúng tôi chia nhau làm việc nhà vào mỗi cuối tuần."
+      },
+      {
+        "w": "pet",
+        "p": "/pet/",
+        "pos": "noun",
+        "m": "thú cưng",
+        "e": "Our family has a friendly pet dog named Milo.",
+        "ev": "Gia đình chúng tôi có một chú chó cưng thân thiện tên là Milo."
+      },
+      {
+        "w": "birthday",
+        "p": "/ˈbɜːrθ.deɪ/",
+        "pos": "noun",
+        "m": "sinh nhật",
+        "e": "We had a small party for my dad's birthday.",
+        "ev": "Chúng tôi đã tổ chức một bữa tiệc nhỏ cho sinh nhật bố tôi."
+      },
+      {
+        "w": "grow up",
+        "p": "/ɡroʊ ʌp/",
+        "pos": "phrasal verb",
+        "m": "lớn lên, trưởng thành",
+        "e": "I grew up in a big and noisy family.",
+        "ev": "Tôi lớn lên trong một gia đình đông đúc và vui vẻ."
+      },
+      {
+        "w": "take care of",
+        "p": "/teɪk ker əv/",
+        "pos": "phrasal verb",
+        "m": "chăm sóc",
+        "e": "My older sister takes care of me when our parents are busy.",
+        "ev": "Chị gái chăm sóc tôi khi bố mẹ bận."
+      },
+      {
+        "w": "get along",
+        "p": "/ɡet əˈlɔːŋ/",
+        "pos": "phrasal verb",
+        "m": "hòa thuận, hợp nhau",
+        "e": "My brother and I get along very well.",
+        "ev": "Anh trai tôi và tôi rất hòa thuận với nhau."
+      }
+    ]
+  },
+  {
+    "name": "Trường học",
+    "description": "Từ vựng lớp học, môn học, dụng cụ học tập và hoạt động ở trường.",
+    "category": "Trường học",
+    "level": "A1",
+    "words": [
+      {
+        "w": "school",
+        "p": "/skuːl/",
+        "pos": "noun",
+        "m": "trường học",
+        "e": "My school is ten minutes away from my house.",
+        "ev": "Trường học của tôi cách nhà mười phút đi lại."
+      },
+      {
+        "w": "classroom",
+        "p": "/ˈklæs.ruːm/",
+        "pos": "noun",
+        "m": "phòng học, lớp học",
+        "e": "Our classroom is bright and clean.",
+        "ev": "Phòng học của chúng tôi sáng sủa và sạch sẽ."
+      },
+      {
+        "w": "student",
+        "p": "/ˈstuː.dənt/",
+        "pos": "noun",
+        "m": "học sinh, sinh viên",
+        "e": "There are thirty students in my class.",
+        "ev": "Có ba mươi học sinh trong lớp tôi."
+      },
+      {
+        "w": "pupil",
+        "p": "/ˈpjuː.pəl/",
+        "pos": "noun",
+        "m": "học sinh (tiểu học, trung học)",
+        "e": "The pupils raised their hands to answer the question.",
+        "ev": "Các học sinh giơ tay để trả lời câu hỏi."
+      },
+      {
+        "w": "teacher",
+        "p": "/ˈtiː.tʃər/",
+        "pos": "noun",
+        "m": "giáo viên",
+        "e": "Our English teacher is very helpful and friendly.",
+        "ev": "Giáo viên tiếng Anh của chúng tôi rất nhiệt tình và thân thiện."
+      },
+      {
+        "w": "principal",
+        "p": "/ˈprɪn.sə.pəl/",
+        "pos": "noun",
+        "m": "hiệu trưởng",
+        "e": "The principal spoke to all students on Monday morning.",
+        "ev": "Thầy hiệu trưởng đã phát biểu trước toàn thể học sinh vào sáng thứ Hai."
+      },
+      {
+        "w": "classmate",
+        "p": "/ˈklæs.meɪt/",
+        "pos": "noun",
+        "m": "bạn cùng lớp",
+        "e": "I often study with my classmates after school.",
+        "ev": "Tôi thường học bài cùng các bạn cùng lớp sau giờ tan trường."
+      },
+      {
+        "w": "subject",
+        "p": "/ˈsʌb.dʒekt/",
+        "pos": "noun",
+        "m": "môn học",
+        "e": "What is your favorite school subject?",
+        "ev": "Môn học yêu thích ở trường của bạn là gì?"
+      },
+      {
+        "w": "math",
+        "p": "/mæθ/",
+        "pos": "noun",
+        "m": "môn toán",
+        "e": "We have a math class every Tuesday and Thursday.",
+        "ev": "Chúng tôi có tiết toán vào mỗi thứ Ba và thứ Năm."
+      },
+      {
+        "w": "science",
+        "p": "/ˈsaɪ.əns/",
+        "pos": "noun",
+        "m": "môn khoa học",
+        "e": "She loves doing simple experiments in science class.",
+        "ev": "Cô ấy thích làm những thí nghiệm đơn giản trong giờ khoa học."
+      },
+      {
+        "w": "history",
+        "p": "/ˈhɪs.tər.i/",
+        "pos": "noun",
+        "m": "môn lịch sử",
+        "e": "In history class, we learn about the past.",
+        "ev": "Trong giờ lịch sử, chúng tôi học về quá khứ."
+      },
+      {
+        "w": "geography",
+        "p": "/dʒiˈɑː.ɡrə.fi/",
+        "pos": "noun",
+        "m": "môn địa lý",
+        "e": "We use maps a lot in our geography lessons.",
+        "ev": "Chúng tôi dùng bản đồ rất nhiều trong các tiết địa lý."
+      },
+      {
+        "w": "English",
+        "p": "/ˈɪŋ.ɡlɪʃ/",
+        "pos": "noun",
+        "m": "môn tiếng Anh",
+        "e": "I practice speaking English with my friends every day.",
+        "ev": "Tôi luyện nói tiếng Anh với bạn bè mỗi ngày."
+      },
+      {
+        "w": "literature",
+        "p": "/ˈlɪt.ər.ə.tʃər/",
+        "pos": "noun",
+        "m": "môn ngữ văn, văn học",
+        "e": "We read poems and short stories in literature class.",
+        "ev": "Chúng tôi đọc thơ và truyện ngắn trong giờ ngữ văn."
+      },
+      {
+        "w": "art",
+        "p": "/ɑːrt/",
+        "pos": "noun",
+        "m": "môn mỹ thuật, nghệ thuật",
+        "e": "He drew a colorful house during art class.",
+        "ev": "Cậu ấy đã vẽ một ngôi nhà đầy màu sắc trong giờ mỹ thuật."
+      },
+      {
+        "w": "music",
+        "p": "/ˈmjuː.zɪk/",
+        "pos": "noun",
+        "m": "môn âm nhạc",
+        "e": "We sang a new song in music class today.",
+        "ev": "Hôm nay chúng tôi đã hát một bài hát mới trong giờ âm nhạc."
+      },
+      {
+        "w": "lesson",
+        "p": "/ˈles.ən/",
+        "pos": "noun",
+        "m": "bài học, tiết học",
+        "e": "Today's lesson is about animals and nature.",
+        "ev": "Bài học hôm nay nói về động vật và thiên nhiên."
+      },
+      {
+        "w": "course",
+        "p": "/kɔːrs/",
+        "pos": "noun",
+        "m": "khóa học",
+        "e": "She is taking a beginner computer course.",
+        "ev": "Cô ấy đang tham gia một khóa học tin học cơ bản."
+      },
+      {
+        "w": "timetable",
+        "p": "/ˈtaɪm.teɪ.bəl/",
+        "pos": "noun",
+        "m": "thời khóa biểu",
+        "e": "Please check your timetable before packing your bag.",
+        "ev": "Hãy kiểm tra thời khóa biểu trước khi soạn cặp sách nhé."
+      },
+      {
+        "w": "homework",
+        "p": "/ˈhoʊm.wɜːrk/",
+        "pos": "noun",
+        "m": "bài tập về nhà",
+        "e": "I finish my homework before watching TV.",
+        "ev": "Tôi làm xong bài tập về nhà trước khi xem tivi."
+      },
+      {
+        "w": "exam",
+        "p": "/ɪɡˈzæm/",
+        "pos": "noun",
+        "m": "kỳ thi, bài thi",
+        "e": "Our final exam starts next Monday.",
+        "ev": "Kỳ thi cuối kỳ của chúng tôi bắt đầu vào thứ Hai tới."
+      },
+      {
+        "w": "test",
+        "p": "/test/",
+        "pos": "noun",
+        "m": "bài kiểm tra",
+        "e": "We have a spelling test every Friday.",
+        "ev": "Chúng tôi có một bài kiểm tra chính tả vào mỗi thứ Sáu."
+      },
+      {
+        "w": "quiz",
+        "p": "/kwɪz/",
+        "pos": "noun",
+        "m": "bài kiểm tra ngắn, câu đố",
+        "e": "The teacher gave us a short quiz on new words.",
+        "ev": "Giáo viên đã cho chúng tôi một bài kiểm tra ngắn về từ mới."
+      },
+      {
+        "w": "grade",
+        "p": "/ɡreɪd/",
+        "pos": "noun",
+        "m": "điểm số; lớp (khối lớp)",
+        "e": "She worked hard and got a good grade in math.",
+        "ev": "Cô ấy học hành chăm chỉ và đạt điểm cao môn toán."
+      },
+      {
+        "w": "score",
+        "p": "/skɔːr/",
+        "pos": "noun",
+        "m": "điểm số",
+        "e": "He got a high score on his English test.",
+        "ev": "Cậu ấy đạt điểm cao trong bài kiểm tra tiếng Anh."
+      },
+      {
+        "w": "book",
+        "p": "/bʊk/",
+        "pos": "noun",
+        "m": "quyển sách",
+        "e": "Open your book to page twelve, please.",
+        "ev": "Làm ơn mở sách của các em ra trang mười hai."
+      },
+      {
+        "w": "textbook",
+        "p": "/ˈtekst.bʊk/",
+        "pos": "noun",
+        "m": "sách giáo khoa",
+        "e": "Do not forget to bring your history textbook tomorrow.",
+        "ev": "Đừng quên mang sách giáo khoa lịch sử vào ngày mai nhé."
+      },
+      {
+        "w": "notebook",
+        "p": "/ˈnoʊt.bʊk/",
+        "pos": "noun",
+        "m": "quyển vở, sổ ghi chép",
+        "e": "Write the new words neatly in your notebook.",
+        "ev": "Hãy viết các từ mới gọn gàng vào vở của bạn."
+      },
+      {
+        "w": "dictionary",
+        "p": "/ˈdɪk.ʃə.ner.i/",
+        "pos": "noun",
+        "m": "từ điển",
+        "e": "You can use a dictionary to look up new words.",
+        "ev": "Bạn có thể dùng từ điển để tra các từ mới."
+      },
+      {
+        "w": "pen",
+        "p": "/pen/",
+        "pos": "noun",
+        "m": "bút mực, bút bi",
+        "e": "May I borrow your blue pen for a moment?",
+        "ev": "Tôi có thể mượn bút bi xanh của bạn một lát không?"
+      },
+      {
+        "w": "pencil",
+        "p": "/ˈpen.səl/",
+        "pos": "noun",
+        "m": "bút chì",
+        "e": "I draw shapes with a pencil first.",
+        "ev": "Tôi vẽ các hình khối bằng bút chì trước."
+      },
+      {
+        "w": "eraser",
+        "p": "/ɪˈreɪ.sər/",
+        "pos": "noun",
+        "m": "cục tẩy, gôm",
+        "e": "She used an eraser to fix a small mistake.",
+        "ev": "Cô ấy dùng cục tẩy để sửa một lỗi nhỏ."
+      },
+      {
+        "w": "ruler",
+        "p": "/ˈruː.lər/",
+        "pos": "noun",
+        "m": "cây thước kẻ",
+        "e": "Use a ruler to draw a straight line.",
+        "ev": "Hãy dùng thước kẻ để vẽ một đường thẳng."
+      },
+      {
+        "w": "sharpener",
+        "p": "/ˈʃɑːr.pə.nər/",
+        "pos": "noun",
+        "m": "đồ gọt bút chì",
+        "e": "My pencil broke, so I need a sharpener.",
+        "ev": "Bút chì của tôi bị gãy nên tôi cần một cái gọt bút chì."
+      },
+      {
+        "w": "backpack",
+        "p": "/ˈbæk.pæk/",
+        "pos": "noun",
+        "m": "ba lô, cặp sách",
+        "e": "My backpack is heavy because it is full of books.",
+        "ev": "Ba lô của tôi nặng vì đựng đầy sách."
+      },
+      {
+        "w": "desk",
+        "p": "/desk/",
+        "pos": "noun",
+        "m": "bàn học",
+        "e": "Keep your desk tidy during class.",
+        "ev": "Hãy giữ bàn học của bạn gọn gàng trong giờ học."
+      },
+      {
+        "w": "chair",
+        "p": "/tʃer/",
+        "pos": "noun",
+        "m": "cái ghế",
+        "e": "Please push your chair under the desk before leaving.",
+        "ev": "Làm ơn đẩy ghế vào dưới bàn trước khi ra về."
+      },
+      {
+        "w": "board",
+        "p": "/bɔːrd/",
+        "pos": "noun",
+        "m": "cái bảng",
+        "e": "The teacher wrote the date on the board.",
+        "ev": "Giáo viên viết ngày tháng lên bảng."
+      },
+      {
+        "w": "chalk",
+        "p": "/tʃɔːk/",
+        "pos": "noun",
+        "m": "phấn viết bảng",
+        "e": "There is a box of white chalk near the board.",
+        "ev": "Có một hộp phấn trắng ở gần bảng."
+      },
+      {
+        "w": "library",
+        "p": "/ˈlaɪ.brer.i/",
+        "pos": "noun",
+        "m": "thư viện",
+        "e": "The school library is a quiet place to read.",
+        "ev": "Thư viện trường là một nơi yên tĩnh để đọc sách."
+      },
+      {
+        "w": "playground",
+        "p": "/ˈpleɪ.ɡraʊnd/",
+        "pos": "noun",
+        "m": "sân chơi, sân trường",
+        "e": "The children run and play in the playground at break time.",
+        "ev": "Bọn trẻ chạy nhảy và vui chơi ngoài sân trường vào giờ ra chơi."
+      },
+      {
+        "w": "uniform",
+        "p": "/ˈjuː.nə.fɔːrm/",
+        "pos": "noun",
+        "m": "đồng phục",
+        "e": "All students wear a white shirt as part of their uniform.",
+        "ev": "Tất cả học sinh mặc áo sơ mi trắng như một phần của đồng phục."
+      },
+      {
+        "w": "study",
+        "p": "/ˈstʌd.i/",
+        "pos": "verb",
+        "m": "học bài, nghiên cứu",
+        "e": "I study for two hours every evening.",
+        "ev": "Tôi học bài hai tiếng vào mỗi buổi tối."
+      },
+      {
+        "w": "learn",
+        "p": "/lɜːrn/",
+        "pos": "verb",
+        "m": "học, tiếp thu",
+        "e": "We learn something new in every lesson.",
+        "ev": "Chúng tôi học được điều gì đó mới mẻ trong mỗi tiết học."
+      },
+      {
+        "w": "teach",
+        "p": "/tiːtʃ/",
+        "pos": "verb",
+        "m": "dạy, giảng dạy",
+        "e": "Mr. Nam teaches math at our school.",
+        "ev": "Thầy Nam dạy môn toán ở trường chúng tôi."
+      },
+      {
+        "w": "read",
+        "p": "/riːd/",
+        "pos": "verb",
+        "m": "đọc",
+        "e": "Please read the short text aloud.",
+        "ev": "Làm ơn đọc to đoạn văn ngắn này lên."
+      },
+      {
+        "w": "write",
+        "p": "/raɪt/",
+        "pos": "verb",
+        "m": "viết",
+        "e": "Write your name at the top of the page.",
+        "ev": "Hãy viết tên của bạn ở đầu trang giấy."
+      },
+      {
+        "w": "answer",
+        "p": "/ˈæn.sər/",
+        "pos": "verb",
+        "m": "trả lời",
+        "e": "Can you answer question number three?",
+        "ev": "Bạn có thể trả lời câu hỏi số ba không?"
+      },
+      {
+        "w": "pass",
+        "p": "/pæs/",
+        "pos": "verb",
+        "m": "đỗ, vượt qua (kỳ thi)",
+        "e": "I hope I will pass the final exam.",
+        "ev": "Tôi hy vọng mình sẽ vượt qua kỳ thi cuối kỳ."
+      },
+      {
+        "w": "fail",
+        "p": "/feɪl/",
+        "pos": "verb",
+        "m": "trượt, không đạt (kỳ thi)",
+        "e": "If you do not study, you might fail the test.",
+        "ev": "Nếu bạn không học bài, bạn có thể sẽ trượt bài kiểm tra."
+      }
+    ]
+  },
+  {
+    "name": "Công việc",
+    "description": "Từ vựng môi trường công sở, dự án, họp hành và hiệu suất làm việc.",
+    "category": "Công việc",
+    "level": "B1",
+    "words": [
+      {
+        "w": "office",
+        "p": "/ˈɑː.fɪs/",
+        "pos": "noun",
+        "m": "văn phòng",
+        "e": "Our office is located on the tenth floor of the building.",
+        "ev": "Văn phòng của chúng tôi nằm ở tầng mười của tòa nhà."
+      },
+      {
+        "w": "workplace",
+        "p": "/ˈwɜːrk.pleɪs/",
+        "pos": "noun",
+        "m": "nơi làm việc, môi trường công sở",
+        "e": "Good communication makes the workplace much healthier.",
+        "ev": "Giao tiếp tốt giúp môi trường công sở lành mạnh hơn nhiều."
+      },
+      {
+        "w": "colleague",
+        "p": "/ˈkɑː.liːɡ/",
+        "pos": "noun",
+        "m": "đồng nghiệp",
+        "e": "I discussed the new design with my colleagues this morning.",
+        "ev": "Sáng nay tôi đã thảo luận về thiết kế mới với các đồng nghiệp."
+      },
+      {
+        "w": "coworker",
+        "p": "/ˈkoʊ.wɜːr.kər/",
+        "pos": "noun",
+        "m": "đồng nghiệp (cùng làm việc)",
+        "e": "My coworkers organized a small lunch to welcome me.",
+        "ev": "Các đồng nghiệp đã tổ chức một bữa trưa nhỏ để chào đón tôi."
+      },
+      {
+        "w": "supervisor",
+        "p": "/ˈsuː.pər.vaɪ.zər/",
+        "pos": "noun",
+        "m": "người giám sát, quản lý trực tiếp",
+        "e": "Please send the draft to your supervisor for approval.",
+        "ev": "Hãy gửi bản nháp cho người giám sát của bạn để duyệt."
+      },
+      {
+        "w": "manager",
+        "p": "/ˈmæn.ə.dʒər/",
+        "pos": "noun",
+        "m": "người quản lý, trưởng phòng",
+        "e": "The project manager kept everyone informed about the schedule.",
+        "ev": "Người quản lý dự án luôn cập nhật lịch trình cho mọi người."
+      },
+      {
+        "w": "employee",
+        "p": "/ɪmˈplɔɪ.iː/",
+        "pos": "noun",
+        "m": "nhân viên",
+        "e": "The company provides free training for all new employees.",
+        "ev": "Công ty cung cấp khóa đào tạo miễn phí cho tất cả nhân viên mới."
+      },
+      {
+        "w": "employer",
+        "p": "/ɪmˈplɔɪ.ər/",
+        "pos": "noun",
+        "m": "nhà tuyển dụng, chủ doanh nghiệp",
+        "e": "Many employers now offer flexible working hours.",
+        "ev": "Nhiều nhà tuyển dụng hiện nay cung cấp giờ làm việc linh hoạt."
+      },
+      {
+        "w": "department",
+        "p": "/dɪˈpɑːrt.mənt/",
+        "pos": "noun",
+        "m": "phòng ban, bộ phận",
+        "e": "She was recently transferred to the marketing department.",
+        "ev": "Cô ấy mới được chuyển sang phòng tiếp thị gần đây."
+      },
+      {
+        "w": "project",
+        "p": "/ˈprɑː.dʒekt/",
+        "pos": "noun",
+        "m": "dự án",
+        "e": "Our team is launching an important software project next week.",
+        "ev": "Nhóm chúng tôi sẽ khởi động một dự án phần mềm quan trọng vào tuần tới."
+      },
+      {
+        "w": "task",
+        "p": "/tæsk/",
+        "pos": "noun",
+        "m": "nhiệm vụ, đầu việc",
+        "e": "I list my daily tasks every morning to stay focused.",
+        "ev": "Tôi liệt kê các đầu việc hàng ngày vào mỗi sáng để giữ tập trung."
+      },
+      {
+        "w": "deadline",
+        "p": "/ˈded.laɪn/",
+        "pos": "noun",
+        "m": "hạn chót",
+        "e": "We have to submit the final report before the Friday deadline.",
+        "ev": "Chúng ta phải nộp báo cáo cuối cùng trước hạn chót ngày thứ Sáu."
+      },
+      {
+        "w": "schedule",
+        "p": "/ˈskedʒ.uːl/",
+        "pos": "noun",
+        "m": "lịch trình, kế hoạch làm việc",
+        "e": "Despite a few delays, the project is still on schedule.",
+        "ev": "Mặc dù có vài sự chậm trễ, dự án vẫn đang đúng tiến độ."
+      },
+      {
+        "w": "meeting",
+        "p": "/ˈmiː.tɪŋ/",
+        "pos": "noun",
+        "m": "cuộc họp",
+        "e": "We hold a weekly meeting every Monday at nine o'clock.",
+        "ev": "Chúng tôi tổ chức một cuộc họp hàng tuần vào chín giờ mỗi thứ Hai."
+      },
+      {
+        "w": "conference",
+        "p": "/ˈkɑːn.fər.əns/",
+        "pos": "noun",
+        "m": "hội nghị",
+        "e": "Two engineers will attend the annual tech conference in Singapore.",
+        "ev": "Hai kỹ sư sẽ tham dự hội nghị công nghệ thường niên tại Singapore."
+      },
+      {
+        "w": "presentation",
+        "p": "/ˌprez.ənˈteɪ.ʃən/",
+        "pos": "noun",
+        "m": "bài thuyết trình",
+        "e": "Her presentation about quarterly sales was clear and persuasive.",
+        "ev": "Bài thuyết trình của cô ấy về doanh số theo quý rất rõ ràng và thuyết phục."
+      },
+      {
+        "w": "report",
+        "p": "/rɪˈpɔːrt/",
+        "pos": "noun",
+        "m": "báo cáo",
+        "e": "He spent the afternoon preparing the monthly financial report.",
+        "ev": "Anh ấy dành cả buổi chiều để chuẩn bị báo cáo tài chính hàng tháng."
+      },
+      {
+        "w": "proposal",
+        "p": "/prəˈpoʊ.zəl/",
+        "pos": "noun",
+        "m": "bản đề xuất",
+        "e": "The client liked our proposal and asked to start soon.",
+        "ev": "Khách hàng thích bản đề xuất của chúng tôi và đề nghị bắt đầu sớm."
+      },
+      {
+        "w": "contract",
+        "p": "/ˈkɑːn.trækt/",
+        "pos": "noun",
+        "m": "hợp đồng",
+        "e": "Always read the contract carefully before signing it.",
+        "ev": "Hãy luôn đọc kỹ hợp đồng trước khi ký."
+      },
+      {
+        "w": "budget",
+        "p": "/ˈbʌdʒ.ɪt/",
+        "pos": "noun",
+        "m": "ngân sách",
+        "e": "We managed to complete the campaign within the approved budget.",
+        "ev": "Chúng tôi đã hoàn thành chiến dịch trong phạm vi ngân sách được duyệt."
+      },
+      {
+        "w": "target",
+        "p": "/ˈtɑːr.ɡɪt/",
+        "pos": "noun",
+        "m": "chỉ tiêu, mục tiêu cụ thể",
+        "e": "The sales team exceeded its monthly target by ten percent.",
+        "ev": "Đội ngũ bán hàng đã vượt chỉ tiêu hàng tháng mười phần trăm."
+      },
+      {
+        "w": "goal",
+        "p": "/ɡoʊl/",
+        "pos": "noun",
+        "m": "mục tiêu",
+        "e": "Setting clear goals helps the whole team move in the same direction.",
+        "ev": "Đặt ra mục tiêu rõ ràng giúp cả đội đi cùng một hướng."
+      },
+      {
+        "w": "strategy",
+        "p": "/ˈstræt.ə.dʒi/",
+        "pos": "noun",
+        "m": "chiến lược",
+        "e": "We need a better strategy to reach younger customers.",
+        "ev": "Chúng ta cần một chiến lược tốt hơn để tiếp cận khách hàng trẻ."
+      },
+      {
+        "w": "productivity",
+        "p": "/ˌproʊ.dʌkˈtɪv.ə.ti/",
+        "pos": "noun",
+        "m": "năng suất làm việc",
+        "e": "Reducing unnecessary meetings improved our team's productivity.",
+        "ev": "Giảm bớt các cuộc họp không cần thiết đã cải thiện năng suất của nhóm chúng tôi."
+      },
+      {
+        "w": "efficiency",
+        "p": "/ɪˈfɪʃ.ən.si/",
+        "pos": "noun",
+        "m": "hiệu suất, tính hiệu quả",
+        "e": "The new software increased office efficiency significantly.",
+        "ev": "Phần mềm mới đã làm tăng hiệu suất văn phòng lên đáng kể."
+      },
+      {
+        "w": "performance",
+        "p": "/pərˈfɔːr.məns/",
+        "pos": "noun",
+        "m": "hiệu suất, thành tích công việc",
+        "e": "Employees receive a performance review twice a year.",
+        "ev": "Nhân viên nhận được đánh giá hiệu suất công việc hai lần một năm."
+      },
+      {
+        "w": "feedback",
+        "p": "/ˈfiːd.bæk/",
+        "pos": "noun",
+        "m": "phản hồi, góp ý",
+        "e": "Constructive feedback helps us improve our work quickly.",
+        "ev": "Những góp ý mang tính xây dựng giúp chúng tôi cải thiện công việc nhanh chóng."
+      },
+      {
+        "w": "promotion",
+        "p": "/prəˈmoʊ.ʃən/",
+        "pos": "noun",
+        "m": "sự thăng chức",
+        "e": "After three years of hard work, she earned a well-deserved promotion.",
+        "ev": "Sau ba năm làm việc chăm chỉ, cô ấy đã nhận được sự thăng chức xứng đáng."
+      },
+      {
+        "w": "salary",
+        "p": "/ˈsæl.ər.i/",
+        "pos": "noun",
+        "m": "tiền lương (hàng tháng/năm)",
+        "e": "The position offers a competitive salary and health insurance.",
+        "ev": "Vị trí này đưa ra mức lương cạnh tranh và bảo hiểm y tế."
+      },
+      {
+        "w": "bonus",
+        "p": "/ˈboʊ.nəs/",
+        "pos": "noun",
+        "m": "tiền thưởng",
+        "e": "All staff received a year-end bonus for the company's strong results.",
+        "ev": "Tất cả nhân viên đều nhận được tiền thưởng cuối năm nhờ kết quả tốt của công ty."
+      },
+      {
+        "w": "overtime",
+        "p": "/ˈoʊ.vər.taɪm/",
+        "pos": "noun",
+        "m": "giờ làm thêm, tăng ca",
+        "e": "He had to work overtime to finish the urgent client order.",
+        "ev": "Anh ấy phải làm thêm giờ để hoàn thành đơn hàng gấp của khách."
+      },
+      {
+        "w": "shift",
+        "p": "/ʃɪft/",
+        "pos": "noun",
+        "m": "ca làm việc",
+        "e": "My morning shift begins at seven and ends at three.",
+        "ev": "Ca làm sáng của tôi bắt đầu lúc bảy giờ và kết thúc lúc ba giờ."
+      },
+      {
+        "w": "workload",
+        "p": "/ˈwɜːrk.loʊd/",
+        "pos": "noun",
+        "m": "khối lượng công việc",
+        "e": "We hired an assistant to help manage the heavy workload.",
+        "ev": "Chúng tôi đã thuê một trợ lý để giúp xử lý khối lượng công việc lớn."
+      },
+      {
+        "w": "teamwork",
+        "p": "/ˈtiːm.wɜːrk/",
+        "pos": "noun",
+        "m": "làm việc nhóm",
+        "e": "Strong teamwork allowed us to solve the problem in one day.",
+        "ev": "Sự làm việc nhóm ăn ý đã giúp chúng tôi giải quyết vấn đề trong một ngày."
+      },
+      {
+        "w": "collaboration",
+        "p": "/kəˌlæb.əˈreɪ.ʃən/",
+        "pos": "noun",
+        "m": "sự hợp tác, cộng tác",
+        "e": "This product is the result of close collaboration between two teams.",
+        "ev": "Sản phẩm này là kết quả của sự hợp tác chặt chẽ giữa hai nhóm."
+      },
+      {
+        "w": "leadership",
+        "p": "/ˈliː.dər.ʃɪp/",
+        "pos": "noun",
+        "m": "khả năng lãnh đạo, sự lãnh đạo",
+        "e": "Under her leadership, the branch doubled its revenue.",
+        "ev": "Dưới sự lãnh đạo của cô ấy, chi nhánh đã tăng gấp đôi doanh thu."
+      },
+      {
+        "w": "responsibility",
+        "p": "/rɪˌspɑːn.səˈbɪl.ə.ti/",
+        "pos": "noun",
+        "m": "trách nhiệm",
+        "e": "Managing customer support is my main responsibility.",
+        "ev": "Quản lý bộ phận hỗ trợ khách hàng là trách nhiệm chính của tôi."
+      },
+      {
+        "w": "experience",
+        "p": "/ɪkˈspɪr.i.əns/",
+        "pos": "noun",
+        "m": "kinh nghiệm",
+        "e": "She has over five years of experience in digital marketing.",
+        "ev": "Cô ấy có hơn năm năm kinh nghiệm trong lĩnh vực tiếp thị số."
+      },
+      {
+        "w": "qualification",
+        "p": "/ˌkwɑː.lə.fəˈkeɪ.ʃən/",
+        "pos": "noun",
+        "m": "bằng cấp, trình độ chuyên môn",
+        "e": "He has all the qualifications required for the senior role.",
+        "ev": "Anh ấy có đầy đủ bằng cấp và chuyên môn cần thiết cho vị trí cấp cao."
+      },
+      {
+        "w": "interview",
+        "p": "/ˈɪn.tər.vjuː/",
+        "pos": "noun",
+        "m": "buổi phỏng vấn",
+        "e": "I have a job interview with a tech startup tomorrow morning.",
+        "ev": "Sáng mai tôi có buổi phỏng vấn xin việc với một công ty khởi nghiệp công nghệ."
+      },
+      {
+        "w": "resume",
+        "p": "/ˈrez.ə.meɪ/",
+        "pos": "noun",
+        "m": "sơ yếu lý lịch, CV xin việc",
+        "e": "Make sure to update your resume before applying for the job.",
+        "ev": "Hãy nhớ cập nhật sơ yếu lý lịch của bạn trước khi ứng tuyển."
+      },
+      {
+        "w": "hire",
+        "p": "/haɪər/",
+        "pos": "verb",
+        "m": "thuê, tuyển dụng",
+        "e": "The company plans to hire twenty new engineers this year.",
+        "ev": "Công ty dự định tuyển thêm hai mươi kỹ sư mới trong năm nay."
+      },
+      {
+        "w": "resign",
+        "p": "/rɪˈzaɪn/",
+        "pos": "verb",
+        "m": "từ chức, nghỉ việc",
+        "e": "He decided to resign from his job to start his own business.",
+        "ev": "Anh ấy quyết định nghỉ việc để tự mở công ty riêng."
+      },
+      {
+        "w": "negotiate",
+        "p": "/nəˈɡoʊ.ʃi.eɪt/",
+        "pos": "verb",
+        "m": "đàm phán, thương lượng",
+        "e": "They are negotiating the terms of the partnership agreement.",
+        "ev": "Họ đang đàm phán các điều khoản của thỏa thuận hợp tác."
+      },
+      {
+        "w": "delegate",
+        "p": "/ˈdel.ə.ɡeɪt/",
+        "pos": "verb",
+        "m": "ủy quyền, giao việc",
+        "e": "A good manager knows how to delegate tasks effectively.",
+        "ev": "Một người quản lý giỏi biết cách giao việc một cách hiệu quả."
+      },
+      {
+        "w": "prioritize",
+        "p": "/praɪˈɔːr.ə.taɪz/",
+        "pos": "verb",
+        "m": "ưu tiên",
+        "e": "When you are busy, you need to prioritize the most urgent work.",
+        "ev": "Khi bận rộn, bạn cần ưu tiên những công việc khẩn cấp nhất."
+      },
+      {
+        "w": "collaborate",
+        "p": "/kəˈlæb.ə.reɪt/",
+        "pos": "verb",
+        "m": "hợp tác, phối hợp",
+        "e": "Designers and developers collaborate closely on every feature.",
+        "ev": "Các nhà thiết kế và lập trình viên phối hợp chặt chẽ trong từng tính năng."
+      },
+      {
+        "w": "meet a deadline",
+        "p": "/miːt ə ˈded.laɪn/",
+        "pos": "phrase",
+        "m": "hoàn thành đúng hạn",
+        "e": "Everyone stayed focused so we could meet the deadline.",
+        "ev": "Mọi người đều giữ tập trung để chúng tôi có thể hoàn thành đúng hạn."
+      },
+      {
+        "w": "take over",
+        "p": "/teɪk ˈoʊ.vər/",
+        "pos": "phrasal verb",
+        "m": "tiếp quản, đảm nhận thay",
+        "e": "Linh will take over my projects while I am on leave.",
+        "ev": "Linh sẽ tiếp quản các dự án của tôi trong lúc tôi nghỉ phép."
+      },
+      {
+        "w": "follow up",
+        "p": "/ˈfɑː.loʊ ʌp/",
+        "pos": "phrasal verb",
+        "m": "theo sát, liên hệ lại để cập nhật",
+        "e": "I will follow up with the client by email tomorrow afternoon.",
+        "ev": "Chiều mai tôi sẽ gửi email liên hệ lại với khách hàng để cập nhật."
+      }
+    ]
+  },
+  {
+    "name": "Nghề nghiệp",
+    "description": "Tên các ngành nghề, vị trí công việc phổ biến trong xã hội.",
+    "category": "Nghề nghiệp",
+    "level": "A2",
+    "words": [
+      {
+        "w": "doctor",
+        "p": "/ˈdɑːk.tər/",
+        "pos": "noun",
+        "m": "bác sĩ",
+        "e": "The doctor checked my temperature and gave me some medicine.",
+        "ev": "Bác sĩ đã đo nhiệt độ cho tôi và kê cho tôi một ít thuốc."
+      },
+      {
+        "w": "nurse",
+        "p": "/nɜːrs/",
+        "pos": "noun",
+        "m": "y tá, điều dưỡng",
+        "e": "The nurse took good care of the patients in the hospital.",
+        "ev": "Cô y tá đã chăm sóc chu đáo các bệnh nhân trong bệnh viện."
+      },
+      {
+        "w": "dentist",
+        "p": "/ˈden.tɪst/",
+        "pos": "noun",
+        "m": "nha sĩ",
+        "e": "You should visit the dentist twice a year to keep your teeth healthy.",
+        "ev": "Bạn nên đi khám nha sĩ hai lần một năm để giữ răng khỏe mạnh."
+      },
+      {
+        "w": "pharmacist",
+        "p": "/ˈfɑːr.mə.sɪst/",
+        "pos": "noun",
+        "m": "dược sĩ",
+        "e": "The pharmacist explained how to take the medicine safely.",
+        "ev": "Dược sĩ đã giải thích cách uống thuốc an toàn."
+      },
+      {
+        "w": "surgeon",
+        "p": "/ˈsɜːr.dʒən/",
+        "pos": "noun",
+        "m": "bác sĩ phẫu thuật",
+        "e": "His aunt is a skilled heart surgeon at the city hospital.",
+        "ev": "Cô của anh ấy là một bác sĩ phẫu thuật tim giỏi tại bệnh viện thành phố."
+      },
+      {
+        "w": "engineer",
+        "p": "/ˌen.dʒəˈnɪr/",
+        "pos": "noun",
+        "m": "kỹ sư",
+        "e": "The civil engineer designed a safe bridge across the river.",
+        "ev": "Người kỹ sư xây dựng đã thiết kế một cây cầu an toàn bắc qua sông."
+      },
+      {
+        "w": "architect",
+        "p": "/ˈɑːr.kə.tekt/",
+        "pos": "noun",
+        "m": "kiến trúc sư",
+        "e": "An architect drew the plans for our new family house.",
+        "ev": "Một kiến trúc sư đã vẽ bản thiết kế cho ngôi nhà mới của gia đình tôi."
+      },
+      {
+        "w": "programmer",
+        "p": "/ˈproʊ.ɡræm.ər/",
+        "pos": "noun",
+        "m": "lập trình viên",
+        "e": "My brother works as a computer programmer for an international firm.",
+        "ev": "Anh trai tôi làm lập trình viên máy tính cho một công ty quốc tế."
+      },
+      {
+        "w": "developer",
+        "p": "/dɪˈvel.ə.pər/",
+        "pos": "noun",
+        "m": "nhà phát triển (phần mềm, ứng dụng)",
+        "e": "The app developer fixed the bug before the new release.",
+        "ev": "Nhà phát triển ứng dụng đã sửa lỗi trước khi phát hành phiên bản mới."
+      },
+      {
+        "w": "designer",
+        "p": "/dɪˈzaɪ.nər/",
+        "pos": "noun",
+        "m": "nhà thiết kế",
+        "e": "She is a graphic designer who creates posters and logos.",
+        "ev": "Cô ấy là một nhà thiết kế đồ họa chuyên tạo áp phích và logo."
+      },
+      {
+        "w": "accountant",
+        "p": "/əˈkaʊn.tənt/",
+        "pos": "noun",
+        "m": "kế toán viên",
+        "e": "Our accountant checks all invoices at the end of each month.",
+        "ev": "Kế toán viên của chúng tôi kiểm tra toàn bộ hóa đơn vào cuối mỗi tháng."
+      },
+      {
+        "w": "banker",
+        "p": "/ˈbæŋ.kər/",
+        "pos": "noun",
+        "m": "nhân viên ngân hàng, chủ ngân hàng",
+        "e": "He works as a banker and helps people manage their savings.",
+        "ev": "Anh ấy làm nhân viên ngân hàng và giúp mọi người quản lý tiền tiết kiệm."
+      },
+      {
+        "w": "lawyer",
+        "p": "/ˈlɔː.jər/",
+        "pos": "noun",
+        "m": "luật sư",
+        "e": "They asked a lawyer for advice before signing the business deal.",
+        "ev": "Họ đã xin lời khuyên từ một luật sư trước khi ký thỏa thuận kinh doanh."
+      },
+      {
+        "w": "judge",
+        "p": "/dʒʌdʒ/",
+        "pos": "noun",
+        "m": "thẩm phán",
+        "e": "The judge listened carefully to both sides in court.",
+        "ev": "Vị thẩm phán lắng nghe kỹ lưỡng cả hai bên tại tòa."
+      },
+      {
+        "w": "police officer",
+        "p": "/pəˈliːs ˈɑː.fɪ.sər/",
+        "pos": "noun",
+        "m": "cảnh sát",
+        "e": "The police officer helped the tourists find the train station.",
+        "ev": "Người cảnh sát đã giúp các du khách tìm đường đến ga tàu."
+      },
+      {
+        "w": "firefighter",
+        "p": "/ˈfaɪr.faɪ.tər/",
+        "pos": "noun",
+        "m": "lính cứu hỏa",
+        "e": "Brave firefighters arrived quickly to put out the fire.",
+        "ev": "Những người lính cứu hỏa dũng cảm đã đến nhanh chóng để dập tắt đám cháy."
+      },
+      {
+        "w": "soldier",
+        "p": "/ˈsoʊl.dʒər/",
+        "pos": "noun",
+        "m": "người lính, quân nhân",
+        "e": "The soldiers helped local people rebuild houses after the storm.",
+        "ev": "Các chiến sĩ đã giúp người dân địa phương xây dựng lại nhà cửa sau cơn bão."
+      },
+      {
+        "w": "pilot",
+        "p": "/ˈpaɪ.lət/",
+        "pos": "noun",
+        "m": "phi công",
+        "e": "The pilot welcomed passengers before the plane took off.",
+        "ev": "Phi công đã chào đón hành khách trước khi máy bay cất cánh."
+      },
+      {
+        "w": "flight attendant",
+        "p": "/ˈflaɪt əˌten.dənt/",
+        "pos": "noun",
+        "m": "tiếp viên hàng không",
+        "e": "The flight attendant brought me a glass of water during the flight.",
+        "ev": "Tiếp viên hàng không đã mang cho tôi một ly nước trong chuyến bay."
+      },
+      {
+        "w": "driver",
+        "p": "/ˈdraɪ.vər/",
+        "pos": "noun",
+        "m": "tài xế, người lái xe",
+        "e": "The bus driver always greets passengers with a smile.",
+        "ev": "Bác tài xế xe buýt luôn chào hành khách bằng một nụ cười."
+      },
+      {
+        "w": "mechanic",
+        "p": "/məˈkæn.ɪk/",
+        "pos": "noun",
+        "m": "thợ cơ khí, thợ sửa xe",
+        "e": "I took my motorbike to the mechanic because the brakes were noisy.",
+        "ev": "Tôi mang xe máy ra thợ sửa xe vì phanh kêu to."
+      },
+      {
+        "w": "electrician",
+        "p": "/ɪˌlekˈtrɪʃ.ən/",
+        "pos": "noun",
+        "m": "thợ điện",
+        "e": "We called an electrician to fix the broken light switch.",
+        "ev": "Chúng tôi đã gọi thợ điện đến sửa công tắc đèn bị hỏng."
+      },
+      {
+        "w": "plumber",
+        "p": "/ˈplʌm.ər/",
+        "pos": "noun",
+        "m": "thợ sửa ống nước",
+        "e": "The plumber repaired the leaking pipe under our kitchen sink.",
+        "ev": "Thợ sửa ống nước đã sửa đường ống bị rò rỉ dưới bồn rửa bếp nhà tôi."
+      },
+      {
+        "w": "carpenter",
+        "p": "/ˈkɑːr.pən.tər/",
+        "pos": "noun",
+        "m": "thợ mộc",
+        "e": "A local carpenter made this strong wooden dining table.",
+        "ev": "Một người thợ mộc địa phương đã đóng chiếc bàn ăn bằng gỗ chắc chắn này."
+      },
+      {
+        "w": "builder",
+        "p": "/ˈbɪl.dər/",
+        "pos": "noun",
+        "m": "thợ xây dựng",
+        "e": "The builders finished the new school roof before the rainy season.",
+        "ev": "Các thợ xây đã hoàn thành mái trường mới trước mùa mưa."
+      },
+      {
+        "w": "farmer",
+        "p": "/ˈfɑːr.mər/",
+        "pos": "noun",
+        "m": "nông dân",
+        "e": "The farmer grows fresh rice and vegetables in his fields.",
+        "ev": "Người nông dân trồng lúa và rau tươi trên những cánh đồng của ông."
+      },
+      {
+        "w": "gardener",
+        "p": "/ˈɡɑːr.də.nər/",
+        "pos": "noun",
+        "m": "người làm vườn",
+        "e": "The gardener waters the flowers in the city park every morning.",
+        "ev": "Người làm vườn tưới hoa trong công viên thành phố mỗi sáng."
+      },
+      {
+        "w": "chef",
+        "p": "/ʃef/",
+        "pos": "noun",
+        "m": "đầu bếp",
+        "e": "The chef prepared a special seafood dish for our dinner.",
+        "ev": "Đầu bếp đã chuẩn bị một món hải sản đặc biệt cho bữa tối của chúng tôi."
+      },
+      {
+        "w": "baker",
+        "p": "/ˈbeɪ.kər/",
+        "pos": "noun",
+        "m": "thợ làm bánh",
+        "e": "The baker wakes up early every day to bake fresh bread.",
+        "ev": "Người thợ làm bánh dậy sớm mỗi ngày để nướng bánh mì tươi."
+      },
+      {
+        "w": "waiter",
+        "p": "/ˈweɪ.tər/",
+        "pos": "noun",
+        "m": "nhân viên phục vụ bàn",
+        "e": "The waiter handed us the menu and asked what we wanted to drink.",
+        "ev": "Nhân viên phục vụ đưa thực đơn cho chúng tôi và hỏi chúng tôi muốn uống gì."
+      },
+      {
+        "w": "barista",
+        "p": "/bəˈriː.stə/",
+        "pos": "noun",
+        "m": "nhân viên pha chế cà phê",
+        "e": "The barista drew a cute heart on top of my latte.",
+        "ev": "Nhân viên pha chế đã vẽ một hình trái tim dễ thương lên ly latte của tôi."
+      },
+      {
+        "w": "cashier",
+        "p": "/kæʃˈɪr/",
+        "pos": "noun",
+        "m": "thu ngân",
+        "e": "The cashier scanned my items and gave me the receipt.",
+        "ev": "Nhân viên thu ngân quét các món hàng của tôi và đưa tôi hóa đơn."
+      },
+      {
+        "w": "salesperson",
+        "p": "/ˈseɪlz.pɜːr.sən/",
+        "pos": "noun",
+        "m": "nhân viên bán hàng",
+        "e": "The salesperson helped me choose the right shoe size.",
+        "ev": "Nhân viên bán hàng đã giúp tôi chọn đúng cỡ giày."
+      },
+      {
+        "w": "receptionist",
+        "p": "/rɪˈsep.ʃən.ɪst/",
+        "pos": "noun",
+        "m": "nhân viên lễ tân",
+        "e": "The hotel receptionist gave us the key to our room.",
+        "ev": "Nhân viên lễ tân khách sạn đã đưa cho chúng tôi chìa khóa phòng."
+      },
+      {
+        "w": "secretary",
+        "p": "/ˈsek.rə.ter.i/",
+        "pos": "noun",
+        "m": "thư ký",
+        "e": "The secretary answers phone calls and arranges daily appointments.",
+        "ev": "Thư ký trả lời điện thoại và sắp xếp các cuộc hẹn hàng ngày."
+      },
+      {
+        "w": "journalist",
+        "p": "/ˈdʒɜːr.nə.lɪst/",
+        "pos": "noun",
+        "m": "nhà báo, phóng viên",
+        "e": "The journalist wrote an interesting article about local street food.",
+        "ev": "Nhà báo đã viết một bài báo thú vị về ẩm thực đường phố địa phương."
+      },
+      {
+        "w": "photographer",
+        "p": "/fəˈtɑː.ɡrə.fər/",
+        "pos": "noun",
+        "m": "nhiếp ảnh gia",
+        "e": "We hired a professional photographer to take pictures at the wedding.",
+        "ev": "Chúng tôi đã thuê một nhiếp ảnh gia chuyên nghiệp chụp ảnh cho đám cưới."
+      },
+      {
+        "w": "actor",
+        "p": "/ˈæk.tər/",
+        "pos": "noun",
+        "m": "diễn viên",
+        "e": "That famous actor plays the main role in the new movie.",
+        "ev": "Diễn viên nổi tiếng đó đóng vai chính trong bộ phim mới."
+      },
+      {
+        "w": "singer",
+        "p": "/ˈsɪŋ.ər/",
+        "pos": "noun",
+        "m": "ca sĩ",
+        "e": "Her favorite singer is performing live in Hanoi this weekend.",
+        "ev": "Ca sĩ yêu thích của cô ấy sẽ biểu diễn trực tiếp tại Hà Nội cuối tuần này."
+      },
+      {
+        "w": "musician",
+        "p": "/mjuːˈzɪʃ.ən/",
+        "pos": "noun",
+        "m": "nhạc sĩ, nhạc công",
+        "e": "The street musician played a lovely melody on his guitar.",
+        "ev": "Người nhạc công đường phố đã chơi một giai điệu du dương trên cây đàn guitar."
+      },
+      {
+        "w": "painter",
+        "p": "/ˈpeɪn.tər/",
+        "pos": "noun",
+        "m": "họa sĩ; thợ sơn",
+        "e": "The painter showed his landscape paintings at a small gallery.",
+        "ev": "Người họa sĩ trưng bày các bức tranh phong cảnh tại một phòng tranh nhỏ."
+      },
+      {
+        "w": "writer",
+        "p": "/ˈraɪ.tər/",
+        "pos": "noun",
+        "m": "nhà văn, tác giả",
+        "e": "She became a children's book writer after teaching for ten years.",
+        "ev": "Cô ấy trở thành nhà văn viết sách thiếu nhi sau mười năm đi dạy."
+      },
+      {
+        "w": "translator",
+        "p": "/trænsˈleɪ.tər/",
+        "pos": "noun",
+        "m": "biên dịch viên, người dịch thuật",
+        "e": "He works as a freelance translator from English into Vietnamese.",
+        "ev": "Anh ấy làm biên dịch viên tự do từ tiếng Anh sang tiếng Việt."
+      },
+      {
+        "w": "scientist",
+        "p": "/ˈsaɪ.ən.tɪst/",
+        "pos": "noun",
+        "m": "nhà khoa học",
+        "e": "Scientists are studying ways to produce cleaner energy.",
+        "ev": "Các nhà khoa học đang nghiên cứu cách tạo ra năng lượng sạch hơn."
+      },
+      {
+        "w": "researcher",
+        "p": "/rɪˈsɜːr.tʃər/",
+        "pos": "noun",
+        "m": "nhà nghiên cứu",
+        "e": "The medical researcher shared her findings at the university.",
+        "ev": "Nhà nghiên cứu y học đã chia sẻ phát hiện của cô tại trường đại học."
+      },
+      {
+        "w": "librarian",
+        "p": "/laɪˈbrer.i.ən/",
+        "pos": "noun",
+        "m": "thủ thư, nhân viên thư viện",
+        "e": "The librarian helped me find a good book on world history.",
+        "ev": "Cô thủ thư đã giúp tôi tìm một cuốn sách hay về lịch sử thế giới."
+      },
+      {
+        "w": "hairdresser",
+        "p": "/ˈher.dres.ər/",
+        "pos": "noun",
+        "m": "thợ làm tóc, thợ cắt tóc",
+        "e": "I am going to the hairdresser this afternoon to get a haircut.",
+        "ev": "Chiều nay tôi sẽ đến tiệm của thợ làm tóc để cắt tóc."
+      },
+      {
+        "w": "tailor",
+        "p": "/ˈteɪ.lər/",
+        "pos": "noun",
+        "m": "thợ may",
+        "e": "The tailor made a fitted suit for my father in three days.",
+        "ev": "Người thợ may đã may một bộ vest vừa vặn cho bố tôi trong ba ngày."
+      },
+      {
+        "w": "veterinarian",
+        "p": "/ˌvet.ər.əˈner.i.ən/",
+        "pos": "noun",
+        "m": "bác sĩ thú y",
+        "e": "We took our sick cat to the veterinarian this morning.",
+        "ev": "Sáng nay chúng tôi đã đưa chú mèo bị ốm đến bác sĩ thú y."
+      },
+      {
+        "w": "tour guide",
+        "p": "/tʊr ɡaɪd/",
+        "pos": "noun",
+        "m": "hướng dẫn viên du lịch",
+        "e": "Our tour guide told us fascinating facts about the ancient temple.",
+        "ev": "Hướng dẫn viên du lịch đã kể cho chúng tôi những thông tin thú vị về ngôi đền cổ."
+      }
+    ]
+  },
+  {
+    "name": "Đồ ăn & Thức uống",
+    "description": "Từ vựng món ăn, nguyên liệu, đồ uống và khẩu vị quen thuộc.",
+    "category": "Đồ ăn & Thức uống",
+    "level": "A1",
+    "words": [
+      {
+        "w": "food",
+        "p": "/fuːd/",
+        "pos": "noun",
+        "m": "đồ ăn, thực phẩm",
+        "e": "Vietnamese food is fresh and full of flavor.",
+        "ev": "Đồ ăn Việt Nam rất tươi ngon và đậm đà hương vị."
+      },
+      {
+        "w": "drink",
+        "p": "/drɪŋk/",
+        "pos": "noun",
+        "m": "đồ uống, thức uống",
+        "e": "Would you like a cold drink after your walk?",
+        "ev": "Bạn có muốn một thức uống mát lạnh sau khi đi bộ không?"
+      },
+      {
+        "w": "meal",
+        "p": "/miːl/",
+        "pos": "noun",
+        "m": "bữa ăn",
+        "e": "We usually have three main meals a day.",
+        "ev": "Chúng tôi thường ăn ba bữa chính mỗi ngày."
+      },
+      {
+        "w": "breakfast",
+        "p": "/ˈbrek.fəst/",
+        "pos": "noun",
+        "m": "bữa sáng",
+        "e": "I eat bread and eggs for breakfast every morning.",
+        "ev": "Tôi ăn bánh mì và trứng vào bữa sáng mỗi ngày."
+      },
+      {
+        "w": "lunch",
+        "p": "/lʌntʃ/",
+        "pos": "noun",
+        "m": "bữa trưa",
+        "e": "Let's have lunch together at the cafe near school.",
+        "ev": "Chúng ta hãy ăn trưa cùng nhau ở quán ăn gần trường nhé."
+      },
+      {
+        "w": "snack",
+        "p": "/snæk/",
+        "pos": "noun",
+        "m": "đồ ăn vặt, bữa ăn nhẹ",
+        "e": "I often eat fruit as an afternoon snack.",
+        "ev": "Tôi thường ăn trái cây như một bữa ăn nhẹ buổi chiều."
+      },
+      {
+        "w": "bread",
+        "p": "/bred/",
+        "pos": "noun",
+        "m": "bánh mì",
+        "e": "She bought a warm loaf of bread from the bakery.",
+        "ev": "Cô ấy đã mua một ổ bánh mì nóng hổi ở tiệm bánh."
+      },
+      {
+        "w": "rice",
+        "p": "/raɪs/",
+        "pos": "noun",
+        "m": "cơm, gạo",
+        "e": "Most families in Vietnam eat rice every day.",
+        "ev": "Hầu hết các gia đình ở Việt Nam đều ăn cơm mỗi ngày."
+      },
+      {
+        "w": "noodle",
+        "p": "/ˈnuː.dəl/",
+        "pos": "noun",
+        "m": "mì, bún, phở",
+        "e": "He loves eating a hot bowl of beef noodles in the morning.",
+        "ev": "Anh ấy thích ăn một tô phở bò nóng vào buổi sáng."
+      },
+      {
+        "w": "pasta",
+        "p": "/ˈpɑː.stə/",
+        "pos": "noun",
+        "m": "mì Ý",
+        "e": "We cooked pasta with tomato sauce for dinner.",
+        "ev": "Chúng tôi đã nấu mì Ý sốt cà chua cho bữa tối."
+      },
+      {
+        "w": "soup",
+        "p": "/suːp/",
+        "pos": "noun",
+        "m": "súp, canh",
+        "e": "Hot chicken soup feels great on a rainy day.",
+        "ev": "Một bát súp gà nóng thật tuyệt vào ngày mưa."
+      },
+      {
+        "w": "salad",
+        "p": "/ˈsæl.əd/",
+        "pos": "noun",
+        "m": "rau trộn, sa lát",
+        "e": "She ordered a fresh green salad with olive oil.",
+        "ev": "Cô ấy gọi một đĩa sa lát rau xanh tươi với dầu ô liu."
+      },
+      {
+        "w": "sandwich",
+        "p": "/ˈsæn.wɪtʃ/",
+        "pos": "noun",
+        "m": "bánh mì kẹp",
+        "e": "I made a cheese sandwich to take to work.",
+        "ev": "Tôi đã làm một chiếc bánh mì kẹp phô mai để mang đi làm."
+      },
+      {
+        "w": "pizza",
+        "p": "/ˈpiːt.sə/",
+        "pos": "noun",
+        "m": "bánh pizza",
+        "e": "We shared a large pizza with our friends on Saturday.",
+        "ev": "Chúng tôi đã ăn chung một chiếc pizza lớn với bạn bè vào thứ Bảy."
+      },
+      {
+        "w": "burger",
+        "p": "/ˈbɜːr.ɡər/",
+        "pos": "noun",
+        "m": "bánh mì kẹp thịt, bánh burger",
+        "e": "He ordered a beef burger and some fries.",
+        "ev": "Cậu ấy gọi một chiếc burger bò và một ít khoai tây chiên."
+      },
+      {
+        "w": "meat",
+        "p": "/miːt/",
+        "pos": "noun",
+        "m": "thịt",
+        "e": "My sister does not eat meat because she is vegetarian.",
+        "ev": "Chị gái tôi không ăn thịt vì chị ấy ăn chay."
+      },
+      {
+        "w": "beef",
+        "p": "/biːf/",
+        "pos": "noun",
+        "m": "thịt bò",
+        "e": "My mom bought fresh beef at the market this morning.",
+        "ev": "Sáng nay mẹ tôi đã mua thịt bò tươi ở chợ."
+      },
+      {
+        "w": "pork",
+        "p": "/pɔːrk/",
+        "pos": "noun",
+        "m": "thịt lợn, thịt heo",
+        "e": "Grilled pork with rice is a popular lunch dish here.",
+        "ev": "Cơm thịt heo nướng là một món ăn trưa phổ biến ở đây."
+      },
+      {
+        "w": "chicken",
+        "p": "/ˈtʃɪk.ɪn/",
+        "pos": "noun",
+        "m": "thịt gà",
+        "e": "We are having roast chicken and vegetables tonight.",
+        "ev": "Tối nay chúng tôi sẽ ăn gà quay và rau củ."
+      },
+      {
+        "w": "fish",
+        "p": "/fɪʃ/",
+        "pos": "noun",
+        "m": "cá",
+        "e": "Eating fish twice a week is good for your health.",
+        "ev": "Ăn cá hai lần một tuần rất tốt cho sức khỏe của bạn."
+      },
+      {
+        "w": "seafood",
+        "p": "/ˈsiː.fuːd/",
+        "pos": "noun",
+        "m": "hải sản",
+        "e": "This coastal town is famous for its fresh seafood.",
+        "ev": "Thị trấn ven biển này nổi tiếng với hải sản tươi sống."
+      },
+      {
+        "w": "egg",
+        "p": "/eɡ/",
+        "pos": "noun",
+        "m": "trứng",
+        "e": "How do you like your eggs, boiled or fried?",
+        "ev": "Bạn thích ăn trứng kiểu nào, luộc hay chiên?"
+      },
+      {
+        "w": "cheese",
+        "p": "/tʃiːz/",
+        "pos": "noun",
+        "m": "phô mai",
+        "e": "Could I have extra cheese on my pasta?",
+        "ev": "Tôi có thể thêm phô mai lên món mì Ý của mình không?"
+      },
+      {
+        "w": "butter",
+        "p": "/ˈbʌt.ər/",
+        "pos": "noun",
+        "m": "bơ (từ sữa)",
+        "e": "He spread a little butter on his toast.",
+        "ev": "Anh ấy phết một chút bơ lên lát bánh mì nướng."
+      },
+      {
+        "w": "milk",
+        "p": "/mɪlk/",
+        "pos": "noun",
+        "m": "sữa",
+        "e": "She drinks a glass of warm milk before bed.",
+        "ev": "Cô ấy uống một ly sữa ấm trước khi đi ngủ."
+      },
+      {
+        "w": "yogurt",
+        "p": "/ˈjoʊ.ɡərt/",
+        "pos": "noun",
+        "m": "sữa chua",
+        "e": "I like eating cold yogurt with fresh fruit.",
+        "ev": "Tôi thích ăn sữa chua lạnh cùng trái cây tươi."
+      },
+      {
+        "w": "vegetable",
+        "p": "/ˈvedʒ.tə.bəl/",
+        "pos": "noun",
+        "m": "rau củ",
+        "e": "Children should eat plenty of green vegetables every day.",
+        "ev": "Trẻ em nên ăn nhiều rau xanh mỗi ngày."
+      },
+      {
+        "w": "potato",
+        "p": "/pəˈteɪ.toʊ/",
+        "pos": "noun",
+        "m": "khoai tây",
+        "e": "Wash and peel the potatoes before boiling them.",
+        "ev": "Hãy rửa và gọt vỏ khoai tây trước khi luộc."
+      },
+      {
+        "w": "tomato",
+        "p": "/təˈmeɪ.toʊ/",
+        "pos": "noun",
+        "m": "cà chua",
+        "e": "These red tomatoes are ripe and juicy.",
+        "ev": "Những quả cà chua đỏ này chín mọng và nhiều nước."
+      },
+      {
+        "w": "carrot",
+        "p": "/ˈker.ət/",
+        "pos": "noun",
+        "m": "cà rốt",
+        "e": "She added sliced carrots to the vegetable soup.",
+        "ev": "Cô ấy cho thêm cà rốt thái lát vào nồi canh rau củ."
+      },
+      {
+        "w": "onion",
+        "p": "/ˈʌn.jən/",
+        "pos": "noun",
+        "m": "hành tây",
+        "e": "Cutting onions always makes my eyes water.",
+        "ev": "Thái hành tây lúc nào cũng làm tôi chảy nước mắt."
+      },
+      {
+        "w": "garlic",
+        "p": "/ˈɡɑːr.lɪk/",
+        "pos": "noun",
+        "m": "tỏi",
+        "e": "Fry the garlic in oil until it smells wonderful.",
+        "ev": "Hãy phi tỏi trong dầu cho đến khi dậy mùi thơm."
+      },
+      {
+        "w": "fruit",
+        "p": "/fruːt/",
+        "pos": "noun",
+        "m": "trái cây, hoa quả",
+        "e": "There is a bowl of fresh fruit on the kitchen table.",
+        "ev": "Có một đĩa trái cây tươi đặt trên bàn bếp."
+      },
+      {
+        "w": "apple",
+        "p": "/ˈæp.əl/",
+        "pos": "noun",
+        "m": "quả táo",
+        "e": "I put a red apple in my bag for lunch.",
+        "ev": "Tôi bỏ một quả táo đỏ vào túi để ăn trưa."
+      },
+      {
+        "w": "banana",
+        "p": "/bəˈnæn.ə/",
+        "pos": "noun",
+        "m": "quả chuối",
+        "e": "A banana is a quick and healthy snack.",
+        "ev": "Chuối là một món ăn nhẹ nhanh gọn và tốt cho sức khỏe."
+      },
+      {
+        "w": "orange",
+        "p": "/ˈɔːr.ɪndʒ/",
+        "pos": "noun",
+        "m": "quả cam",
+        "e": "This orange is very sweet and easy to peel.",
+        "ev": "Quả cam này rất ngọt và dễ bóc vỏ."
+      },
+      {
+        "w": "sugar",
+        "p": "/ˈʃʊɡ.ər/",
+        "pos": "noun",
+        "m": "đường",
+        "e": "Do you take sugar in your coffee?",
+        "ev": "Bạn có cho đường vào cà phê không?"
+      },
+      {
+        "w": "salt",
+        "p": "/sɔːlt/",
+        "pos": "noun",
+        "m": "muối",
+        "e": "Please pass me the salt; the soup needs a little more.",
+        "ev": "Làm ơn đưa giúp tôi lọ muối, món canh hơi nhạt một chút."
+      },
+      {
+        "w": "pepper",
+        "p": "/ˈpep.ər/",
+        "pos": "noun",
+        "m": "hạt tiêu, ớt chuông",
+        "e": "She sprinkled black pepper on top of the fried eggs.",
+        "ev": "Cô ấy rắc tiêu đen lên trên đĩa trứng chiên."
+      },
+      {
+        "w": "oil",
+        "p": "/ɔɪl/",
+        "pos": "noun",
+        "m": "dầu ăn",
+        "e": "Heat a spoonful of cooking oil in the pan.",
+        "ev": "Đun nóng một thìa dầu ăn trong chảo."
+      },
+      {
+        "w": "water",
+        "p": "/ˈwɔː.tər/",
+        "pos": "noun",
+        "m": "nước uống",
+        "e": "Remember to drink enough water every day.",
+        "ev": "Hãy nhớ uống đủ nước mỗi ngày."
+      },
+      {
+        "w": "tea",
+        "p": "/tiː/",
+        "pos": "noun",
+        "m": "trà",
+        "e": "My grandfather drinks green tea every morning.",
+        "ev": "Ông tôi uống trà xanh vào mỗi buổi sáng."
+      },
+      {
+        "w": "coffee",
+        "p": "/ˈkɑː.fi/",
+        "pos": "noun",
+        "m": "cà phê",
+        "e": "I usually drink iced milk coffee before work.",
+        "ev": "Tôi thường uống cà phê sữa đá trước khi đi làm."
+      },
+      {
+        "w": "juice",
+        "p": "/dʒuːs/",
+        "pos": "noun",
+        "m": "nước ép trái cây",
+        "e": "We ordered two glasses of fresh orange juice.",
+        "ev": "Chúng tôi đã gọi hai ly nước cam ép tươi."
+      },
+      {
+        "w": "soda",
+        "p": "/ˈsoʊ.də/",
+        "pos": "noun",
+        "m": "nước ngọt có ga",
+        "e": "I try not to drink too much sweet soda.",
+        "ev": "Tôi cố gắng không uống quá nhiều nước ngọt có ga."
+      },
+      {
+        "w": "cake",
+        "p": "/keɪk/",
+        "pos": "noun",
+        "m": "bánh ngọt, bánh kem",
+        "e": "Everyone enjoyed a slice of chocolate cake after dinner.",
+        "ev": "Mọi người đều thưởng thức một lát bánh sô cô la sau bữa tối."
+      },
+      {
+        "w": "sweet",
+        "p": "/swiːt/",
+        "pos": "adj",
+        "m": "ngọt",
+        "e": "This mango is very sweet and soft.",
+        "ev": "Quả xoài này rất ngọt và mềm."
+      },
+      {
+        "w": "salty",
+        "p": "/ˈsɔːl.ti/",
+        "pos": "adj",
+        "m": "mặn",
+        "e": "The fried snacks are a bit too salty for me.",
+        "ev": "Món đồ chiên ăn vặt hơi quá mặn đối với tôi."
+      },
+      {
+        "w": "sour",
+        "p": "/saʊər/",
+        "pos": "adj",
+        "m": "chua",
+        "e": "Lemons taste very sour, so we add sugar to lemonade.",
+        "ev": "Chanh có vị rất chua nên chúng ta thêm đường vào nước chanh."
+      },
+      {
+        "w": "spicy",
+        "p": "/ˈspaɪ.si/",
+        "pos": "adj",
+        "m": "cay",
+        "e": "Do you like spicy noodles with chili sauce?",
+        "ev": "Bạn có thích ăn mì cay với tương ớt không?"
+      },
+      {
+        "w": "delicious",
+        "p": "/dɪˈlɪʃ.əs/",
+        "pos": "adj",
+        "m": "ngon miệng, rất ngon",
+        "e": "Thank you for cooking such a delicious meal!",
+        "ev": "Cảm ơn bạn đã nấu một bữa ăn ngon tuyệt như vậy!"
+      }
+    ]
+  }
+]
