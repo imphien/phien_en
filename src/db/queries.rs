@@ -25,6 +25,7 @@ pub async fn load_all_users(pool: &PgPool) -> Result<Vec<UserAccount>, String> {
         ORDER BY created_at ASC
         "#,
     )
+        .persistent(false)
     .fetch_all(pool)
     .await
     .map_err(|e| format!("load_all_users: {e}"))?;
@@ -48,6 +49,7 @@ pub async fn insert_user(pool: &PgPool, user: &UserAccount) -> Result<(), String
         VALUES ($1, $2, $3, $4, $5)
         "#,
     )
+        .persistent(false)
     .bind(user.id)
     .bind(&user.username)
     .bind(&user.display_name)
@@ -76,6 +78,7 @@ pub async fn load_vocab(
         ORDER BY created_at ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -112,6 +115,7 @@ pub async fn load_vocab(
         ORDER BY created_at ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -153,6 +157,7 @@ pub async fn load_vocab(
         ORDER BY reviewed_at ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -197,6 +202,7 @@ pub async fn upsert_deck(pool: &PgPool, user_id: Uuid, deck: &Deck) -> Result<()
             completed_runs = EXCLUDED.completed_runs
         "#,
     )
+        .persistent(false)
     .bind(deck.id)
     .bind(user_id)
     .bind(&deck.name)
@@ -216,6 +222,7 @@ pub async fn upsert_deck(pool: &PgPool, user_id: Uuid, deck: &Deck) -> Result<()
 
 pub async fn delete_deck(pool: &PgPool, user_id: Uuid, deck_id: Uuid) -> Result<(), String> {
     sqlx::query("DELETE FROM public.decks WHERE id = $1 AND user_id = $2")
+        .persistent(false)
         .bind(deck_id)
         .bind(user_id)
         .execute(pool)
@@ -251,6 +258,7 @@ pub async fn upsert_card(pool: &PgPool, user_id: Uuid, card: &Card) -> Result<()
             srs_status = EXCLUDED.srs_status
         "#,
     )
+        .persistent(false)
     .bind(card.id)
     .bind(card.deck_id)
     .bind(user_id)
@@ -276,6 +284,7 @@ pub async fn upsert_card(pool: &PgPool, user_id: Uuid, card: &Card) -> Result<()
 
 pub async fn delete_card(pool: &PgPool, user_id: Uuid, card_id: Uuid) -> Result<(), String> {
     sqlx::query("DELETE FROM public.cards WHERE id = $1 AND user_id = $2")
+        .persistent(false)
         .bind(card_id)
         .bind(user_id)
         .execute(pool)
@@ -305,6 +314,7 @@ pub async fn insert_review_log(
         ON CONFLICT (id) DO NOTHING
         "#,
     )
+        .persistent(false)
     .bind(log.id)
     .bind(user_id)
     .bind(log.card_id)
@@ -334,6 +344,7 @@ pub async fn replace_all_vocab(
         .map_err(|e| format!("replace_all_vocab begin: {e}"))?;
 
     sqlx::query("DELETE FROM public.decks WHERE user_id = $1")
+        .persistent(false)
         .bind(user_id)
         .execute(&mut *tx)
         .await
@@ -364,6 +375,7 @@ pub async fn replace_all_vocab(
             )
             "#,
         )
+        .persistent(false)
         .bind(&ids)
         .bind(&uids)
         .bind(&names)
@@ -416,6 +428,7 @@ pub async fn replace_all_vocab(
             )
             "#,
         )
+        .persistent(false)
         .bind(&ids)
         .bind(&deck_ids)
         .bind(&uids)
@@ -471,6 +484,7 @@ pub async fn replace_all_vocab(
             )
             "#,
         )
+        .persistent(false)
         .bind(&ids)
         .bind(&uids)
         .bind(&card_ids)
@@ -503,6 +517,7 @@ pub async fn load_listening(pool: &PgPool, user_id: Uuid) -> Result<Vec<Listenin
         ORDER BY created_at DESC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -521,6 +536,7 @@ pub async fn load_listening(pool: &PgPool, user_id: Uuid) -> Result<Vec<Listenin
         ORDER BY s.lesson_id, s.segment_index ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -590,6 +606,7 @@ pub async fn upsert_listening_lesson(
             topic = EXCLUDED.topic
         "#,
     )
+        .persistent(false)
     .bind(lesson.id)
     .bind(user_id)
     .bind(&lesson.youtube_id)
@@ -605,6 +622,7 @@ pub async fn upsert_listening_lesson(
     .map_err(|e| format!("upsert_listening lesson: {e}"))?;
 
     sqlx::query("DELETE FROM public.listening_segments WHERE lesson_id = $1")
+        .persistent(false)
         .bind(lesson.id)
         .execute(&mut *tx)
         .await
@@ -637,6 +655,7 @@ pub async fn upsert_listening_lesson(
             )
             "#,
         )
+        .persistent(false)
         .bind(&lids)
         .bind(&idxs)
         .bind(&starts)
@@ -667,6 +686,7 @@ pub async fn mark_listening_segment(
         WHERE lesson_id = $1 AND segment_index = $2
         "#,
     )
+        .persistent(false)
     .bind(lesson_id)
     .bind(segment_index as i32)
     .execute(pool)
@@ -681,6 +701,7 @@ pub async fn delete_listening_lesson(
     lesson_id: Uuid,
 ) -> Result<(), String> {
     sqlx::query("DELETE FROM public.listening_lessons WHERE id = $1 AND user_id = $2")
+        .persistent(false)
         .bind(lesson_id)
         .bind(user_id)
         .execute(pool)
@@ -702,6 +723,7 @@ pub async fn load_speaking(pool: &PgPool, user_id: Uuid) -> Result<Vec<SpeakingS
         ORDER BY updated_at DESC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -722,6 +744,7 @@ pub async fn load_speaking(pool: &PgPool, user_id: Uuid) -> Result<Vec<SpeakingS
         ORDER BY m.session_id, m.turn_order ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -783,6 +806,7 @@ pub async fn insert_speaking_session(
         VALUES ($1, $2, $3, $4, $5, $6, $7)
         "#,
     )
+        .persistent(false)
     .bind(session.id)
     .bind(user_id)
     .bind(&session.topic_name)
@@ -806,6 +830,7 @@ pub async fn insert_speaking_session(
             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
             "#,
         )
+        .persistent(false)
         .bind(session.id)
         .bind(idx as i32)
         .bind(&msg.role)
@@ -860,6 +885,7 @@ pub async fn append_speaking_turn(
                 suggestions = EXCLUDED.suggestions
             "#,
         )
+        .persistent(false)
         .bind(session_id)
         .bind((start_turn_order + offset) as i32)
         .bind(&msg.role)
@@ -877,6 +903,7 @@ pub async fn append_speaking_turn(
     }
 
     sqlx::query("UPDATE public.speaking_sessions SET updated_at = $2 WHERE id = $1")
+        .persistent(false)
         .bind(session_id)
         .bind(updated_at)
         .execute(&mut *tx)
@@ -895,6 +922,7 @@ pub async fn delete_speaking_session(
     session_id: Uuid,
 ) -> Result<(), String> {
     sqlx::query("DELETE FROM public.speaking_sessions WHERE id = $1 AND user_id = $2")
+        .persistent(false)
         .bind(session_id)
         .bind(user_id)
         .execute(pool)
@@ -916,6 +944,7 @@ pub async fn load_writing(pool: &PgPool, user_id: Uuid) -> Result<Vec<WritingLes
         ORDER BY created_at DESC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -935,6 +964,7 @@ pub async fn load_writing(pool: &PgPool, user_id: Uuid) -> Result<Vec<WritingLes
         ORDER BY i.lesson_id, i.item_index ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -997,6 +1027,7 @@ pub async fn upsert_writing_lesson(
             style = EXCLUDED.style
         "#,
     )
+        .persistent(false)
     .bind(lesson.id)
     .bind(user_id)
     .bind(&lesson.topic)
@@ -1009,6 +1040,7 @@ pub async fn upsert_writing_lesson(
     .map_err(|e| format!("upsert_writing_lesson: {e}"))?;
 
     sqlx::query("DELETE FROM public.writing_items WHERE lesson_id = $1")
+        .persistent(false)
         .bind(lesson.id)
         .execute(&mut *tx)
         .await
@@ -1029,6 +1061,7 @@ pub async fn upsert_writing_lesson(
             VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
             "#,
         )
+        .persistent(false)
         .bind(lesson.id)
         .bind(it.index as i32)
         .bind(&it.speaker)
@@ -1063,6 +1096,7 @@ pub async fn update_writing_item_eval(
         WHERE lesson_id = $1 AND item_index = $2
         "#,
     )
+        .persistent(false)
     .bind(lesson_id)
     .bind(item_index as i32)
     .bind(user_answer)
@@ -1085,6 +1119,7 @@ pub async fn replace_writing_items(
         .map_err(|e| format!("replace_writing_items begin: {e}"))?;
 
     sqlx::query("UPDATE public.writing_lessons SET style = $2 WHERE id = $1")
+        .persistent(false)
         .bind(lesson_id)
         .bind(style)
         .execute(&mut *tx)
@@ -1092,6 +1127,7 @@ pub async fn replace_writing_items(
         .map_err(|e| format!("replace_writing_items style: {e}"))?;
 
     sqlx::query("DELETE FROM public.writing_items WHERE lesson_id = $1")
+        .persistent(false)
         .bind(lesson_id)
         .execute(&mut *tx)
         .await
@@ -1107,6 +1143,7 @@ pub async fn replace_writing_items(
             VALUES ($1, $2, $3, $4, $5, $6, '', NULL)
             "#,
         )
+        .persistent(false)
         .bind(lesson_id)
         .bind(it.index as i32)
         .bind(&it.speaker)
@@ -1130,6 +1167,7 @@ pub async fn delete_writing_lesson(
     lesson_id: Uuid,
 ) -> Result<(), String> {
     sqlx::query("DELETE FROM public.writing_lessons WHERE id = $1 AND user_id = $2")
+        .persistent(false)
         .bind(lesson_id)
         .bind(user_id)
         .execute(pool)
@@ -1152,6 +1190,7 @@ pub async fn load_reading(pool: &PgPool, user_id: Uuid) -> Result<Vec<ReadingPas
         ORDER BY created_at DESC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -1170,6 +1209,7 @@ pub async fn load_reading(pool: &PgPool, user_id: Uuid) -> Result<Vec<ReadingPas
         ORDER BY rp.passage_id, rp.paragraph_index ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -1192,6 +1232,7 @@ pub async fn load_reading(pool: &PgPool, user_id: Uuid) -> Result<Vec<ReadingPas
         ORDER BY g.passage_id, g.group_order ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -1207,6 +1248,7 @@ pub async fn load_reading(pool: &PgPool, user_id: Uuid) -> Result<Vec<ReadingPas
         ORDER BY q.group_id, q.question_number ASC
         "#,
     )
+        .persistent(false)
     .bind(user_id)
     .fetch_all(pool)
     .await
@@ -1301,6 +1343,7 @@ pub async fn insert_reading_passage(
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
         "#,
     )
+        .persistent(false)
     .bind(passage.id)
     .bind(user_id)
     .bind(&passage.title)
@@ -1327,6 +1370,7 @@ pub async fn insert_reading_passage(
             VALUES ($1, $2, $3, $4)
             "#,
         )
+        .persistent(false)
         .bind(passage.id)
         .bind(idx as i32)
         .bind(para)
@@ -1344,6 +1388,7 @@ pub async fn insert_reading_passage(
             VALUES ($1, $2, $3, $4, $5)
             "#,
         )
+        .persistent(false)
         .bind(group_id)
         .bind(passage.id)
         .bind(g_idx as i32)
@@ -1373,6 +1418,7 @@ pub async fn insert_reading_passage(
                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
                 "#,
             )
+        .persistent(false)
             .bind(group_id)
             .bind(passage.id)
             .bind(q.number as i32)
@@ -1413,6 +1459,7 @@ pub async fn save_reading_submission(
         WHERE id = $1 AND user_id = $2
         "#,
     )
+        .persistent(false)
     .bind(passage_id)
     .bind(user_id)
     .bind(score as i32)
@@ -1421,6 +1468,7 @@ pub async fn save_reading_submission(
     .map_err(|e| format!("save_reading_submission passage: {e}"))?;
 
     sqlx::query("UPDATE public.reading_questions SET user_answer = '' WHERE passage_id = $1")
+        .persistent(false)
         .bind(passage_id)
         .execute(&mut *tx)
         .await
@@ -1435,6 +1483,7 @@ pub async fn save_reading_submission(
                 WHERE passage_id = $1 AND question_number = $2
                 "#,
             )
+        .persistent(false)
             .bind(passage_id)
             .bind(q_num)
             .bind(ans)
@@ -1467,6 +1516,7 @@ pub async fn reset_reading_attempt(
         WHERE id = $1 AND user_id = $2
         "#,
     )
+        .persistent(false)
     .bind(passage_id)
     .bind(user_id)
     .execute(&mut *tx)
@@ -1474,6 +1524,7 @@ pub async fn reset_reading_attempt(
     .map_err(|e| format!("reset_reading_attempt passage: {e}"))?;
 
     sqlx::query("UPDATE public.reading_questions SET user_answer = '' WHERE passage_id = $1")
+        .persistent(false)
         .bind(passage_id)
         .execute(&mut *tx)
         .await
@@ -1501,6 +1552,7 @@ pub async fn save_reading_explanation(
         WHERE passage_id = $1 AND question_number = $2
         "#,
     )
+        .persistent(false)
     .bind(passage_id)
     .bind(question_number as i32)
     .bind(verified_answer)
@@ -1529,6 +1581,7 @@ pub async fn save_reading_translations(
             WHERE passage_id = $1 AND paragraph_index = $2
             "#,
         )
+        .persistent(false)
         .bind(passage_id)
         .bind(idx as i32)
         .bind(trans)
@@ -1549,6 +1602,7 @@ pub async fn delete_reading_passage(
     passage_id: Uuid,
 ) -> Result<(), String> {
     sqlx::query("DELETE FROM public.reading_passages WHERE id = $1 AND user_id = $2")
+        .persistent(false)
         .bind(passage_id)
         .bind(user_id)
         .execute(pool)
