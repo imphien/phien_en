@@ -14,11 +14,13 @@ use axum::response::{IntoResponse, Redirect, Response};
 use axum::Json;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::app::AppState;
 use crate::cache::memory::InMemoryCache;
 use crate::cache::VocabRepository;
+use crate::db::{queries, DbWriter};
 use crate::listening::store::ListeningStore;
 use crate::reading::store::ReadingStore;
 use crate::speaking::store::SpeakingStore;
@@ -76,6 +78,7 @@ pub struct AuthManager {
     users: Arc<RwLock<Vec<UserAccount>>>,
     stores_cache: Arc<RwLock<HashMap<Uuid, Arc<UserStores>>>>,
     session_secret: Arc<Vec<u8>>,
+    db_pool: Option<PgPool>,
 }
 
 impl AuthManager {
@@ -86,6 +89,7 @@ impl AuthManager {
             users: Arc::new(RwLock::new(Vec::new())),
             stores_cache: Arc::new(RwLock::new(HashMap::new())),
             session_secret: Arc::new(crypto::generate_random_secret().into_bytes()),
+            db_pool: None,
         }
     }
 
@@ -112,6 +116,34 @@ impl AuthManager {
             users: Arc::new(RwLock::new(users)),
             stores_cache: Arc::new(RwLock::new(HashMap::new())),
             session_secret: Arc::new(secret.into_bytes()),
+            db_pool: None,
+        }
+    }
+
+    /// Initializes AuthManager backed by Supabase PostgreSQL if `pool` is `Some`,
+    /// otherwise falls back cleanly to local per-user JSON files in `data_dir`.
+    pub async fn open_with_db(data_dir: impl Into<PathBuf>, pool: Option<PgPool>) -> Self {
+        let data_dir = data_dir.into();
+        let Some(pg_pool) = pool else {
+            return Self::open(data_dir);
+        };
+
+        let users = queries::load_all_users(&pg_pool).await.unwrap_or_else(|err| {
+            tracing::error!("Không thể nạp danh sách users từ PostgreSQL: {err}");
+            Vec::new()
+        });
+        tracing::info!("Đã nạp {} tài khoản từ Supabase PostgreSQL.", users.len());
+
+        let _ = fs::create_dir_all(&data_dir);
+        let secret = load_or_create_secret(&data_dir);
+
+        Self {
+            data_dir,
+            users_path: None,
+            users: Arc::new(RwLock::new(users)),
+            stores_cache: Arc::new(RwLock::new(HashMap::new())),
+            session_secret: Arc::new(secret.into_bytes()),
+            db_pool: Some(pg_pool),
         }
     }
 
@@ -146,7 +178,7 @@ impl AuthManager {
             .filter(|&n| n > 0)
     }
 
-    pub fn register(
+    pub async fn register(
         &self,
         raw_username: &str,
         raw_display_name: &str,
@@ -189,7 +221,7 @@ impl AuthManager {
         let password_hash = crypto::hash_password(password);
 
         let (account, is_first_user) = {
-            let mut guard = self.users.write().expect("users RwLock poisoned");
+            let guard = self.users.read().expect("users RwLock poisoned");
             if let Some(limit) = self.max_users_limit() {
                 if guard.len() >= limit {
                     return Err(format!(
@@ -209,9 +241,20 @@ impl AuthManager {
                 password_hash,
                 created_at: Utc::now(),
             };
-            guard.push(account.clone());
             (account, is_first)
         };
+
+        // Persist durably to PostgreSQL first if configured
+        if let Some(pool) = self.db_pool.as_ref() {
+            queries::insert_user(pool, &account)
+                .await
+                .map_err(|e| format!("Không thể lưu tài khoản lên cơ sở dữ liệu: {e}"))?;
+        }
+
+        {
+            let mut guard = self.users.write().expect("users RwLock poisoned");
+            guard.push(account.clone());
+        }
 
         self.persist_users();
 
@@ -252,8 +295,9 @@ impl AuthManager {
         self.get_user(user_id)
     }
 
-    /// Returns (and caches) the isolated 5 stores for `user_id`.
-    pub fn stores_for_user(&self, user_id: Uuid) -> Arc<UserStores> {
+    /// Returns (and caches) the isolated 5 stores for `user_id`, loading from
+    /// Supabase PostgreSQL when configured or from local per-user JSON files otherwise.
+    pub async fn stores_for_user(&self, user_id: Uuid) -> Arc<UserStores> {
         if let Some(existing) = self
             .stores_cache
             .read()
@@ -264,8 +308,47 @@ impl AuthManager {
             return existing;
         }
 
-        let user_dir = self.data_dir.join("users").join(user_id.to_string());
-        let stores = if self.users_path.is_some() {
+        let stores = if let Some(pool) = self.db_pool.as_ref() {
+            let (vocab_res, listen_res, speak_res, write_res, read_res) = tokio::join!(
+                queries::load_vocab(pool, user_id),
+                queries::load_listening(pool, user_id),
+                queries::load_speaking(pool, user_id),
+                queries::load_writing(pool, user_id),
+                queries::load_reading(pool, user_id),
+            );
+
+            let writer = DbWriter::spawn(pool.clone(), user_id);
+
+            let vocab_loaded = vocab_res.unwrap_or_else(|e| {
+                tracing::error!("Lỗi nạp vocab từ DB: {e}");
+                None
+            });
+            let listen_loaded = listen_res.unwrap_or_else(|e| {
+                tracing::error!("Lỗi nạp listening từ DB: {e}");
+                Vec::new()
+            });
+            let speak_loaded = speak_res.unwrap_or_else(|e| {
+                tracing::error!("Lỗi nạp speaking từ DB: {e}");
+                Vec::new()
+            });
+            let write_loaded = write_res.unwrap_or_else(|e| {
+                tracing::error!("Lỗi nạp writing từ DB: {e}");
+                Vec::new()
+            });
+            let read_loaded = read_res.unwrap_or_else(|e| {
+                tracing::error!("Lỗi nạp reading từ DB: {e}");
+                Vec::new()
+            });
+
+            Arc::new(UserStores {
+                repo: Arc::new(InMemoryCache::from_db(vocab_loaded, writer.clone())),
+                listening: Arc::new(ListeningStore::from_db(listen_loaded, writer.clone())),
+                speaking: Arc::new(SpeakingStore::from_db(speak_loaded, writer.clone())),
+                writing: Arc::new(WritingStore::from_db(write_loaded, writer.clone())),
+                reading: Arc::new(ReadingStore::from_db(read_loaded, writer)),
+            })
+        } else if self.users_path.is_some() {
+            let user_dir = self.data_dir.join("users").join(user_id.to_string());
             let _ = fs::create_dir_all(&user_dir);
             Arc::new(UserStores {
                 repo: Arc::new(InMemoryCache::open_or_seed(user_dir.join("vocab_state.json"))),
@@ -343,7 +426,7 @@ impl FromRequestParts<AppState> for CurrentUser {
         }
 
         if let Some(account) = state.auth.authenticate_headers(&parts.headers) {
-            let stores = state.auth.stores_for_user(account.id);
+            let stores = state.auth.stores_for_user(account.id).await;
             return Ok(CurrentUser { account, stores });
         }
 

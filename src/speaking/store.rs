@@ -6,6 +6,7 @@ use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use crate::db::{DbOp, DbWriter};
 use crate::error::AppError;
 use crate::speaking::{SpeakingMessage, SpeakingSession, SpeakingTopic};
 
@@ -19,6 +20,7 @@ struct SpeakingStoreData {
 pub struct SpeakingStore {
     sessions: Arc<RwLock<Vec<SpeakingSession>>>,
     path: Option<PathBuf>,
+    db: Option<DbWriter>,
 }
 
 impl SpeakingStore {
@@ -26,6 +28,15 @@ impl SpeakingStore {
         Self {
             sessions: Arc::new(RwLock::new(Vec::new())),
             path: None,
+            db: None,
+        }
+    }
+
+    pub fn from_db(loaded: Vec<SpeakingSession>, writer: DbWriter) -> Self {
+        Self {
+            sessions: Arc::new(RwLock::new(loaded)),
+            path: None,
+            db: Some(writer),
         }
     }
 
@@ -44,6 +55,7 @@ impl SpeakingStore {
         Self {
             sessions: Arc::new(RwLock::new(sessions)),
             path: Some(path),
+            db: None,
         }
     }
 
@@ -198,6 +210,12 @@ impl SpeakingStore {
             let mut guard = self.sessions.write().expect("speaking RwLock poisoned");
             guard.insert(0, session.clone());
         }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::InsertSpeakingSession {
+                user_id: db.user_id(),
+                session: session.clone(),
+            });
+        }
         self.persist();
         session
     }
@@ -208,7 +226,7 @@ impl SpeakingStore {
         user_msg: SpeakingMessage,
         teacher_msg: SpeakingMessage,
     ) -> Result<(), AppError> {
-        {
+        let (start_turn_order, updated_at) = {
             let mut guard = self.sessions.write().expect("speaking RwLock poisoned");
             let session = guard
                 .iter_mut()
@@ -216,9 +234,21 @@ impl SpeakingStore {
                 .ok_or_else(|| {
                     AppError::NotFound(format!("Không tìm thấy phiên luyện nói {session_id}"))
                 })?;
-            session.messages.push(user_msg);
-            session.messages.push(teacher_msg);
-            session.updated_at = Utc::now();
+            let start_order = session.messages.len();
+            session.messages.push(user_msg.clone());
+            session.messages.push(teacher_msg.clone());
+            let now = Utc::now();
+            session.updated_at = now;
+            (start_order, now)
+        };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::AppendSpeakingTurn {
+                session_id,
+                start_turn_order,
+                user_msg,
+                teacher_msg,
+                updated_at,
+            });
         }
         self.persist();
         Ok(())
@@ -234,6 +264,12 @@ impl SpeakingStore {
                     "Không tìm thấy phiên luyện nói {id}"
                 )));
             }
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::DeleteSpeakingSession {
+                user_id: db.user_id(),
+                session_id: id,
+            });
         }
         self.persist();
         Ok(())

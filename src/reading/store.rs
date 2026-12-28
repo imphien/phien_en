@@ -6,6 +6,7 @@ use std::sync::{Arc, RwLock};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use crate::db::{DbOp, DbWriter};
 use crate::error::AppError;
 use crate::reading::{ReadingExplanation, ReadingPassage};
 
@@ -19,6 +20,7 @@ struct ReadingStoreData {
 pub struct ReadingStore {
     passages: Arc<RwLock<Vec<ReadingPassage>>>,
     path: Option<PathBuf>,
+    db: Option<DbWriter>,
 }
 
 impl ReadingStore {
@@ -26,6 +28,15 @@ impl ReadingStore {
         Self {
             passages: Arc::new(RwLock::new(Vec::new())),
             path: None,
+            db: None,
+        }
+    }
+
+    pub fn from_db(loaded: Vec<ReadingPassage>, writer: DbWriter) -> Self {
+        Self {
+            passages: Arc::new(RwLock::new(loaded)),
+            path: None,
+            db: Some(writer),
         }
     }
 
@@ -44,6 +55,7 @@ impl ReadingStore {
         let store = Self {
             passages: Arc::new(RwLock::new(passages)),
             path: Some(path),
+            db: None,
         };
         store.persist();
         store
@@ -101,6 +113,12 @@ impl ReadingStore {
             let mut guard = self.passages.write().expect("reading passages RwLock poisoned");
             guard.insert(0, passage.clone());
         }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::InsertReadingPassage {
+                user_id: db.user_id(),
+                passage: passage.clone(),
+            });
+        }
         self.persist();
         passage
     }
@@ -113,6 +131,12 @@ impl ReadingStore {
             if guard.len() == before {
                 return Err(AppError::NotFound(format!("Không tìm thấy bài đọc {id}")));
             }
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::DeleteReadingPassage {
+                user_id: db.user_id(),
+                passage_id: id,
+            });
         }
         self.persist();
         Ok(())
@@ -130,9 +154,17 @@ impl ReadingStore {
                 .iter_mut()
                 .find(|p| p.id == id)
                 .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy bài đọc {id}")))?;
-            p.user_answers = user_answers;
+            p.user_answers = user_answers.clone();
             p.submitted = true;
             p.last_score = Some(score);
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::SaveReadingSubmission {
+                user_id: db.user_id(),
+                passage_id: id,
+                user_answers,
+                score,
+            });
         }
         self.persist();
         Ok(())
@@ -148,6 +180,12 @@ impl ReadingStore {
             p.user_answers.clear();
             p.submitted = false;
             p.last_score = None;
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::ResetReadingAttempt {
+                user_id: db.user_id(),
+                passage_id: id,
+            });
         }
         self.persist();
         Ok(())
@@ -191,6 +229,14 @@ impl ReadingStore {
             }
             target_ans
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::SaveReadingExplanation {
+                passage_id: id,
+                question_number,
+                verified_answer: verified.clone(),
+                explanation,
+            });
+        }
         self.persist();
         Ok(verified)
     }
@@ -202,7 +248,13 @@ impl ReadingStore {
                 .iter_mut()
                 .find(|p| p.id == id)
                 .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy bài đọc {id}")))?;
-            p.paragraph_translations = translations;
+            p.paragraph_translations = translations.clone();
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::SaveReadingTranslations {
+                passage_id: id,
+                translations,
+            });
         }
         self.persist();
         Ok(())

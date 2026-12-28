@@ -7,6 +7,7 @@ use tracing_subscriber::EnvFilter;
 
 use phien_en::app::build_app_multiuser;
 use phien_en::auth::AuthManager;
+use phien_en::db;
 
 /// Loads KEY=VALUE pairs from `.env` if present (does not overwrite existing shell env vars).
 fn load_dotenv(path: &str) {
@@ -50,7 +51,28 @@ async fn main() {
         .init();
 
     let data_dir = std::env::var("DATA_DIR").unwrap_or_else(|_| "data".to_string());
-    let auth_manager = Arc::new(AuthManager::open(&data_dir));
+    let db_pool = match std::env::var("DATABASE_URL") {
+        Ok(url) if !url.trim().is_empty() => {
+            let pool = db::connect_and_migrate(&url)
+                .await
+                .expect("Không thể khởi tạo cơ sở dữ liệu PostgreSQL");
+            Some(pool)
+        }
+        _ => {
+            tracing::info!(
+                "Chưa cấu hình DATABASE_URL — đang dùng lưu trữ JSON cục bộ tại {data_dir}"
+            );
+            None
+        }
+    };
+
+    let storage_label = if db_pool.is_some() {
+        "Supabase PostgreSQL"
+    } else {
+        "Local JSON"
+    };
+
+    let auth_manager = Arc::new(AuthManager::open_with_db(&data_dir, db_pool).await);
     let app = build_app_multiuser(auth_manager);
 
     let host: IpAddr = std::env::var("HOST")
@@ -67,7 +89,7 @@ async fn main() {
         .await
         .expect("không thể bind cổng server");
 
-    tracing::info!("phien_en đang chạy tại http://{addr} (DATA_DIR: {data_dir})");
+    tracing::info!("phien_en đang chạy tại http://{addr} (Storage: {storage_label})");
     axum::serve(listener, app)
         .await
         .expect("lỗi khi chạy server Axum");

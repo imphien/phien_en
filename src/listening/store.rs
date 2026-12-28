@@ -6,6 +6,7 @@ use chrono::{Duration, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use crate::db::{DbOp, DbWriter};
 use crate::error::AppError;
 use crate::listening::{ListeningLesson, ListeningSegment};
 
@@ -19,6 +20,7 @@ struct ListeningStoreData {
 pub struct ListeningStore {
     lessons: Arc<RwLock<Vec<ListeningLesson>>>,
     lessons_path: Option<PathBuf>,
+    db: Option<DbWriter>,
 }
 
 impl ListeningStore {
@@ -26,6 +28,27 @@ impl ListeningStore {
         Self {
             lessons: Arc::new(RwLock::new(build_starter_lessons())),
             lessons_path: None,
+            db: None,
+        }
+    }
+
+    pub fn from_db(loaded: Vec<ListeningLesson>, writer: DbWriter) -> Self {
+        let lessons = if loaded.is_empty() {
+            let starters = build_starter_lessons();
+            for l in &starters {
+                writer.send(DbOp::UpsertListeningLesson {
+                    user_id: writer.user_id(),
+                    lesson: l.clone(),
+                });
+            }
+            starters
+        } else {
+            loaded
+        };
+        Self {
+            lessons: Arc::new(RwLock::new(lessons)),
+            lessons_path: None,
+            db: Some(writer),
         }
     }
 
@@ -46,6 +69,7 @@ impl ListeningStore {
         let store = Self {
             lessons: Arc::new(RwLock::new(lessons)),
             lessons_path: Some(lessons_path),
+            db: None,
         };
         store.persist_lessons();
         store
@@ -112,6 +136,12 @@ impl ListeningStore {
             let mut guard = self.lessons.write().expect("listening lessons RwLock poisoned");
             guard.insert(0, lesson.clone());
         }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertListeningLesson {
+                user_id: db.user_id(),
+                lesson: lesson.clone(),
+            });
+        }
         self.persist_lessons();
         lesson
     }
@@ -126,6 +156,12 @@ impl ListeningStore {
                     "Không tìm thấy bài luyện nghe {id}"
                 )));
             }
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::DeleteListeningLesson {
+                user_id: db.user_id(),
+                lesson_id: id,
+            });
         }
         self.persist_lessons();
         Ok(())
@@ -144,6 +180,12 @@ impl ListeningStore {
             }
             lesson.completed_indices.len()
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::MarkListeningSegment {
+                lesson_id,
+                segment_index: seg_index,
+            });
+        }
         self.persist_lessons();
         Ok(completed_count)
     }

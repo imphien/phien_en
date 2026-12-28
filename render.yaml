@@ -2,23 +2,22 @@ services:
   - type: web
     name: phien-en
     runtime: docker
-    plan: starter
+    region: frankfurt
+    plan: free
     healthCheckPath: /health
-    disk:
-      name: phien-en-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: HOST
         value: 0.0.0.0
-      - key: DATA_DIR
-        value: /data
+      - key: DATABASE_URL
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: SESSION_SECRET
         generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
       - key: INVITE_CODE
         sync: false
       - key: MAX_USERS

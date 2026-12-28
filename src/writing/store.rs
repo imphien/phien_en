@@ -6,6 +6,7 @@ use chrono::{Duration, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use crate::db::{DbOp, DbWriter};
 use crate::error::AppError;
 use crate::writing::{WritingEvaluation, WritingItem, WritingLesson};
 
@@ -19,6 +20,7 @@ struct WritingStoreData {
 pub struct WritingStore {
     lessons: Arc<RwLock<Vec<WritingLesson>>>,
     path: Option<PathBuf>,
+    db: Option<DbWriter>,
 }
 
 impl WritingStore {
@@ -26,6 +28,27 @@ impl WritingStore {
         Self {
             lessons: Arc::new(RwLock::new(build_starter_lessons())),
             path: None,
+            db: None,
+        }
+    }
+
+    pub fn from_db(loaded: Vec<WritingLesson>, writer: DbWriter) -> Self {
+        let lessons = if loaded.is_empty() {
+            let starters = build_starter_lessons();
+            for l in &starters {
+                writer.send(DbOp::UpsertWritingLesson {
+                    user_id: writer.user_id(),
+                    lesson: l.clone(),
+                });
+            }
+            starters
+        } else {
+            loaded
+        };
+        Self {
+            lessons: Arc::new(RwLock::new(lessons)),
+            path: None,
+            db: Some(writer),
         }
     }
 
@@ -45,6 +68,7 @@ impl WritingStore {
         let store = Self {
             lessons: Arc::new(RwLock::new(lessons)),
             path: Some(path),
+            db: None,
         };
         store.persist();
         store
@@ -91,6 +115,12 @@ impl WritingStore {
             let mut guard = self.lessons.write().expect("writing lessons RwLock poisoned");
             guard.insert(0, lesson.clone());
         }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertWritingLesson {
+                user_id: db.user_id(),
+                lesson: lesson.clone(),
+            });
+        }
         self.persist();
         lesson
     }
@@ -113,8 +143,16 @@ impl WritingStore {
             let item = lesson.items.get_mut(item_index).ok_or_else(|| {
                 AppError::NotFound(format!("Không tìm thấy câu số {}", item_index + 1))
             })?;
-            item.user_answer = user_answer;
-            item.last_evaluation = Some(evaluation);
+            item.user_answer = user_answer.clone();
+            item.last_evaluation = Some(evaluation.clone());
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpdateWritingItemEval {
+                lesson_id,
+                item_index,
+                user_answer,
+                evaluation,
+            });
         }
         self.persist();
         Ok(())
@@ -134,10 +172,17 @@ impl WritingStore {
                 .ok_or_else(|| {
                     AppError::NotFound(format!("Không tìm thấy bài luyện viết {lesson_id}"))
                 })?;
-            lesson.style = style;
-            lesson.items = items;
+            lesson.style = style.clone();
+            lesson.items = items.clone();
             lesson.clone()
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::ReplaceWritingItems {
+                lesson_id,
+                style,
+                items,
+            });
+        }
         self.persist();
         Ok(updated)
     }
@@ -152,6 +197,12 @@ impl WritingStore {
                     "Không tìm thấy bài luyện viết {id}"
                 )));
             }
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::DeleteWritingLesson {
+                user_id: db.user_id(),
+                lesson_id: id,
+            });
         }
         self.persist();
         Ok(())

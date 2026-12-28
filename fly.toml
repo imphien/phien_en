@@ -1,5 +1,5 @@
 app = "phien-en"
-primary_region = "sin"
+primary_region = "lhr"
 
 [build]
   dockerfile = "Dockerfile"
@@ -7,8 +7,8 @@ primary_region = "sin"
 [env]
   HOST = "0.0.0.0"
   PORT = "3000"
-  DATA_DIR = "/data"
   GEMINI_MODEL = "gemini-3.5-flash-lite"
+  COOKIE_SECURE = "true"
   MAX_USERS = "2"
 
 [http_service]
@@ -24,10 +24,6 @@ primary_region = "sin"
     method = "GET"
     timeout = "5s"
     path = "/health"
-
-[[mounts]]
-  source = "phien_en_data"
-  destination = "/data"
 
 [[vm]]
   memory = "512mb"

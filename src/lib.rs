@@ -1,6 +1,7 @@
 pub mod app;
 pub mod auth;
 pub mod cache;
+pub mod db;
 pub mod domain;
 pub mod error;
 pub mod handlers;

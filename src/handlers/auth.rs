@@ -143,12 +143,16 @@ pub async fn register_submit(
         .into_response();
     }
 
-    match state.auth.register(
-        &form.username,
-        &form.display_name,
-        &form.password,
-        &form.invite_code,
-    ) {
+    match state
+        .auth
+        .register(
+            &form.username,
+            &form.display_name,
+            &form.password,
+            &form.invite_code,
+        )
+        .await
+    {
         Ok(account) => {
             let token = state.auth.create_session_token(account.id);
             let secure = is_https_request(&headers);

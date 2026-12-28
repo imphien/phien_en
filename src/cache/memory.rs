@@ -8,6 +8,7 @@ use uuid::Uuid;
 
 use crate::cache::seed::build_seed_data;
 use crate::cache::VocabRepository;
+use crate::db::{DbOp, DbWriter};
 use crate::domain::models::{
     CacheSnapshot, CacheStats, Card, CardFilter, CardStatus, CreateCardInput, CreateDeckInput,
     DashboardStats, Deck, DeckFilter, DeckSummary, ReviewLog, ReviewOverviewStats, ReviewRating,
@@ -28,6 +29,7 @@ pub struct InMemoryCache {
     state: Arc<RwLock<CacheState>>,
     started_at: DateTime<Utc>,
     storage_path: Option<PathBuf>,
+    db: Option<DbWriter>,
 }
 
 impl InMemoryCache {
@@ -36,6 +38,7 @@ impl InMemoryCache {
             state: Arc::new(RwLock::new(CacheState::default())),
             started_at: Utc::now(),
             storage_path: None,
+            db: None,
         }
     }
 
@@ -53,6 +56,52 @@ impl InMemoryCache {
             state: Arc::new(RwLock::new(state)),
             started_at: now,
             storage_path: None,
+            db: None,
+        }
+    }
+
+    /// Initializes from normalized PostgreSQL rows, or bulk-seeds a brand-new user into PostgreSQL.
+    pub fn from_db(loaded: Option<(Vec<Deck>, Vec<Card>, Vec<ReviewLog>)>, writer: DbWriter) -> Self {
+        let now = Utc::now();
+        match loaded {
+            Some((decks, cards, review_logs)) => {
+                let mut state = CacheState::default();
+                for deck in decks {
+                    state.decks.insert(deck.id, deck);
+                }
+                for card in cards {
+                    state.cards.insert(card.id, card);
+                }
+                state.review_logs = review_logs;
+                Self {
+                    state: Arc::new(RwLock::new(state)),
+                    started_at: now,
+                    storage_path: None,
+                    db: Some(writer),
+                }
+            }
+            None => {
+                let seed = build_seed_data(now);
+                writer.send(DbOp::ReplaceAllVocab {
+                    user_id: writer.user_id(),
+                    decks: seed.decks.clone(),
+                    cards: seed.cards.clone(),
+                    review_logs: Vec::new(),
+                });
+                let mut state = CacheState::default();
+                for deck in seed.decks {
+                    state.decks.insert(deck.id, deck);
+                }
+                for card in seed.cards {
+                    state.cards.insert(card.id, card);
+                }
+                Self {
+                    state: Arc::new(RwLock::new(state)),
+                    started_at: now,
+                    storage_path: None,
+                    db: Some(writer),
+                }
+            }
         }
     }
 
@@ -86,6 +135,7 @@ impl InMemoryCache {
                         state: Arc::new(RwLock::new(state)),
                         started_at: now,
                         storage_path: Some(path),
+                        db: None,
                     };
                 }
                 _ => {
@@ -344,20 +394,32 @@ impl VocabRepository for InMemoryCache {
             let cloned = deck.clone();
             Self::build_deck_summary(&cloned, &guard.cards, now)
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertDeck {
+                user_id: db.user_id(),
+                deck: summary.deck.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(summary)
     }
 
     fn increment_deck_completed_runs(&self, deck_id: Uuid) -> Result<u32, AppError> {
-        let runs = {
+        let (runs, deck_cloned) = {
             let mut guard = self.state.write().expect("cache RwLock poisoned");
             let deck = guard
                 .decks
                 .get_mut(&deck_id)
                 .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy bộ từ {deck_id}")))?;
             deck.completed_runs = deck.completed_runs.saturating_add(1);
-            deck.completed_runs
+            (deck.completed_runs, deck.clone())
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertDeck {
+                user_id: db.user_id(),
+                deck: deck_cloned,
+            });
+        }
         self.persist_if_configured();
         Ok(runs)
     }
@@ -367,7 +429,7 @@ impl VocabRepository for InMemoryCache {
         card_id: Uuid,
         target_deck_id: Option<Uuid>,
     ) -> Result<(Deck, bool), AppError> {
-        let result = {
+        let (result, created_deck, created_card) = {
             let mut guard = self.state.write().expect("cache RwLock poisoned");
             let source = guard
                 .cards
@@ -375,6 +437,7 @@ impl VocabRepository for InMemoryCache {
                 .cloned()
                 .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy thẻ từ {card_id}")))?;
 
+            let mut new_deck_opt = None;
             let target_deck = if let Some(tid) = target_deck_id {
                 guard
                     .decks
@@ -402,6 +465,7 @@ impl VocabRepository for InMemoryCache {
                     created_at: Utc::now(),
                 };
                 guard.decks.insert(new_deck.id, new_deck.clone());
+                new_deck_opt = Some(new_deck.clone());
                 new_deck
             };
 
@@ -411,7 +475,7 @@ impl VocabRepository for InMemoryCache {
             });
 
             if already_exists {
-                (target_deck, false)
+                ((target_deck, false), new_deck_opt, None)
             } else {
                 let now = Utc::now();
                 let copy = Card {
@@ -427,10 +491,24 @@ impl VocabRepository for InMemoryCache {
                     srs: SrsState::new_card(now),
                     created_at: now,
                 };
-                guard.cards.insert(copy.id, copy);
-                (target_deck, true)
+                guard.cards.insert(copy.id, copy.clone());
+                ((target_deck, true), new_deck_opt, Some(copy))
             }
         };
+        if let Some(db) = self.db.as_ref() {
+            if let Some(d) = created_deck {
+                db.send(DbOp::UpsertDeck {
+                    user_id: db.user_id(),
+                    deck: d,
+                });
+            }
+            if let Some(c) = created_card {
+                db.send(DbOp::UpsertCard {
+                    user_id: db.user_id(),
+                    card: c,
+                });
+            }
+        }
         self.persist_if_configured();
         Ok(result)
     }
@@ -485,6 +563,12 @@ impl VocabRepository for InMemoryCache {
             guard.decks.insert(deck.id, deck.clone());
             Self::build_deck_summary(&deck, &guard.cards, Utc::now())
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertDeck {
+                user_id: db.user_id(),
+                deck: summary.deck.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(summary)
     }
@@ -498,6 +582,12 @@ impl VocabRepository for InMemoryCache {
                 )));
             }
             guard.cards.retain(|_, card| card.deck_id != deck_id);
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::DeleteDeck {
+                user_id: db.user_id(),
+                deck_id,
+            });
         }
         self.persist_if_configured();
         Ok(())
@@ -586,6 +676,12 @@ impl VocabRepository for InMemoryCache {
             guard.cards.insert(card.id, card.clone());
             card
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertCard {
+                user_id: db.user_id(),
+                card: card.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(card)
     }
@@ -620,6 +716,12 @@ impl VocabRepository for InMemoryCache {
 
             card.clone()
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertCard {
+                user_id: db.user_id(),
+                card: updated.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(updated)
     }
@@ -632,6 +734,12 @@ impl VocabRepository for InMemoryCache {
                     "Không tìm thấy thẻ từ {card_id}"
                 )));
             }
+        }
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::DeleteCard {
+                user_id: db.user_id(),
+                card_id,
+            });
         }
         self.persist_if_configured();
         Ok(())
@@ -647,6 +755,12 @@ impl VocabRepository for InMemoryCache {
             card.srs = SrsState::new_card(now);
             card.clone()
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertCard {
+                user_id: db.user_id(),
+                card: updated.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(updated)
     }
@@ -733,6 +847,16 @@ impl VocabRepository for InMemoryCache {
             guard.review_logs.push(log.clone());
             (updated_card, log)
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertCard {
+                user_id: db.user_id(),
+                card: result.0.clone(),
+            });
+            db.send(DbOp::InsertReviewLog {
+                user_id: db.user_id(),
+                log: result.1.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(result)
     }
@@ -772,6 +896,16 @@ impl VocabRepository for InMemoryCache {
             guard.review_logs.push(log.clone());
             (updated_card, log)
         };
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::UpsertCard {
+                user_id: db.user_id(),
+                card: result.0.clone(),
+            });
+            db.send(DbOp::InsertReviewLog {
+                user_id: db.user_id(),
+                log: result.1.clone(),
+            });
+        }
         self.persist_if_configured();
         Ok(result)
     }
@@ -974,6 +1108,15 @@ impl VocabRepository for InMemoryCache {
             }
         }
 
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::ReplaceAllVocab {
+                user_id: db.user_id(),
+                decks: snapshot.decks.clone(),
+                cards: snapshot.cards.clone(),
+                review_logs: snapshot.review_logs.clone(),
+            });
+        }
+
         {
             let mut guard = self.state.write().expect("cache RwLock poisoned");
             guard.decks = snapshot.decks.into_iter().map(|d| (d.id, d)).collect();
@@ -988,6 +1131,14 @@ impl VocabRepository for InMemoryCache {
     fn reset_to_seed(&self) -> CacheStats {
         let now = Utc::now();
         let seed = build_seed_data(now);
+        if let Some(db) = self.db.as_ref() {
+            db.send(DbOp::ReplaceAllVocab {
+                user_id: db.user_id(),
+                decks: seed.decks.clone(),
+                cards: seed.cards.clone(),
+                review_logs: Vec::new(),
+            });
+        }
         {
             let mut guard = self.state.write().expect("cache RwLock poisoned");
             guard.decks = seed.decks.into_iter().map(|d| (d.id, d)).collect();
