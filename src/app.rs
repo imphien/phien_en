@@ -3,41 +3,73 @@ use std::sync::Arc;
 use axum::extract::DefaultBodyLimit;
 use axum::routing::{delete, get, post};
 use axum::Router;
+use chrono::Utc;
 use tower_http::services::ServeDir;
 use tower_http::trace::TraceLayer;
+use uuid::Uuid;
 
+use crate::auth::{AuthManager, CurrentUser, UserAccount, UserStores};
 use crate::cache::VocabRepository;
-use crate::handlers::{cache_ops, dashboard, deck, listening, review, speaking, study, tts};
+use crate::handlers::{
+    auth, cache_ops, dashboard, deck, listening, reading, review, speaking, study, tts, writing,
+};
 use crate::listening::store::ListeningStore;
+use crate::reading::store::ReadingStore;
 use crate::speaking::store::SpeakingStore;
+use crate::writing::store::WritingStore;
 
 #[derive(Clone)]
 pub struct AppState {
-    pub repo: Arc<dyn VocabRepository>,
-    pub listening: Arc<ListeningStore>,
-    pub speaking: Arc<SpeakingStore>,
+    pub auth: Arc<AuthManager>,
+    /// Used ONLY in automated unit/integration tests via `build_app(repo)`.
+    /// Always `None` in production (`build_app_multiuser`).
+    pub test_default_user: Option<CurrentUser>,
 }
 
+/// Builds an in-memory single-user router for automated tests.
 pub fn build_app(repo: Arc<dyn VocabRepository>) -> Router {
-    build_app_full(
-        repo,
-        Arc::new(ListeningStore::in_memory()),
-        Arc::new(SpeakingStore::in_memory()),
-    )
-}
-
-pub fn build_app_full(
-    repo: Arc<dyn VocabRepository>,
-    listening_store: Arc<ListeningStore>,
-    speaking_store: Arc<SpeakingStore>,
-) -> Router {
-    let state = AppState {
-        repo,
-        listening: listening_store,
-        speaking: speaking_store,
+    let default_user = CurrentUser {
+        account: UserAccount {
+            id: Uuid::nil(),
+            username: "test".to_string(),
+            display_name: "Test User".to_string(),
+            password_hash: String::new(),
+            created_at: Utc::now(),
+        },
+        stores: Arc::new(UserStores {
+            repo,
+            listening: Arc::new(ListeningStore::in_memory()),
+            speaking: Arc::new(SpeakingStore::in_memory()),
+            writing: Arc::new(WritingStore::in_memory()),
+            reading: Arc::new(ReadingStore::in_memory()),
+        }),
     };
 
+    build_router(AppState {
+        auth: Arc::new(AuthManager::in_memory()),
+        test_default_user: Some(default_user),
+    })
+}
+
+/// Builds the full multi-user web application router backed by per-user JSON persistence.
+pub fn build_app_multiuser(auth_manager: Arc<AuthManager>) -> Router {
+    build_router(AppState {
+        auth: auth_manager,
+        test_default_user: None,
+    })
+}
+
+fn build_router(state: AppState) -> Router {
     Router::new()
+        // Health check & Auth (public)
+        .route("/health", get(auth::health))
+        .route("/login", get(auth::login_page).post(auth::login_submit))
+        .route(
+            "/register",
+            get(auth::register_page).post(auth::register_submit),
+        )
+        .route("/logout", post(auth::logout))
+        .route("/api/me", get(auth::me))
         // Dashboard & Decks
         .route("/", get(dashboard::index))
         .route("/decks", post(dashboard::create_deck))
@@ -98,6 +130,29 @@ pub fn build_app_full(
             "/speaking/{id}/turn",
             post(speaking::send_turn).layer(DefaultBodyLimit::max(10 * 1024 * 1024)),
         )
+        // Writing (AI Sentence Translation & Grading)
+        .route("/writing", get(writing::hub))
+        .route("/writing/create", post(writing::create_lesson))
+        .route(
+            "/writing/{id}",
+            get(writing::room).delete(writing::delete_lesson),
+        )
+        .route("/writing/{id}/check", post(writing::check_answer))
+        .route("/writing/{id}/refresh", post(writing::refresh_lesson))
+        // Reading (AI Topic Passage Generator & User Passage Analyzer)
+        .route("/reading", get(reading::hub))
+        .route("/reading/generate", post(reading::generate_from_topic))
+        .route("/reading/from-text", post(reading::create_from_text))
+        .route("/reading/vocab/lookup", post(reading::lookup_vocab))
+        .route("/reading/vocab/save", post(reading::save_vocab_to_my_deck))
+        .route(
+            "/reading/{id}",
+            get(reading::room).delete(reading::delete_passage),
+        )
+        .route("/reading/{id}/submit", post(reading::submit_answers))
+        .route("/reading/{id}/reset", post(reading::reset_attempt))
+        .route("/reading/{id}/explain", post(reading::explain_question))
+        .route("/reading/{id}/translate", post(reading::translate_passage))
         // Clear MP3 TTS Audio
         .route("/api/tts", get(tts::synthesize))
         // In-Memory Cache Operations

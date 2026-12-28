@@ -7,6 +7,8 @@ use axum::response::{IntoResponse, Response};
 use serde::Deserialize;
 use tokio::process::Command;
 
+use crate::auth::CurrentUser;
+
 #[derive(Debug, Deserialize)]
 pub struct TtsQuery {
     pub text: String,
@@ -99,7 +101,7 @@ async fn fetch_tts_chunk(text: &str, lang: &str) -> Result<Vec<u8>, String> {
     Ok(out.stdout)
 }
 
-pub async fn synthesize(Query(query): Query<TtsQuery>) -> Response {
+pub async fn synthesize(_user: CurrentUser, Query(query): Query<TtsQuery>) -> Response {
     let text = query.text.trim();
     if text.is_empty() {
         return StatusCode::BAD_REQUEST.into_response();

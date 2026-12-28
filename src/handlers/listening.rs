@@ -1,4 +1,4 @@
-use axum::extract::{Form, Path, Query, State};
+use axum::extract::{Form, Path, Query};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::Json;
@@ -6,7 +6,7 @@ use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::error::AppError;
 use crate::listening::ai::analyze_shadowing_with_gemini;
 use crate::listening::youtube::{
@@ -57,7 +57,7 @@ struct JsonError {
 }
 
 pub async fn hub(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Query(query): Query<ListeningFilterQuery>,
 ) -> impl IntoResponse {
     let lessons = state.listening.list_lessons(&query.q, &query.level);
@@ -75,7 +75,7 @@ pub async fn hub(
 }
 
 pub async fn create_lesson(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Form(form): Form<CreateLessonForm>,
 ) -> Response {
     let url_trimmed = form.youtube_url.trim().to_string();
@@ -154,7 +154,7 @@ pub async fn create_lesson(
 }
 
 fn render_hub_with_error(
-    state: &AppState,
+    state: &CurrentUser,
     msg: &str,
     prefill_url: String,
     prefill_title: String,
@@ -176,7 +176,7 @@ fn render_hub_with_error(
 }
 
 pub async fn delete_lesson(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<StatusCode, AppError> {
     state.listening.delete_lesson(id)?;
@@ -184,7 +184,7 @@ pub async fn delete_lesson(
 }
 
 pub async fn lesson_view(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(id): Path<Uuid>,
     Query(query): Query<LessonModeQuery>,
 ) -> Result<impl IntoResponse, AppError> {
@@ -214,7 +214,7 @@ pub async fn lesson_view(
 }
 
 pub async fn mark_segment_complete(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path((lesson_id, seg_index)): Path<(Uuid, usize)>,
 ) -> Result<Json<serde_json::Value>, AppError> {
     let completed = state
@@ -224,7 +224,7 @@ pub async fn mark_segment_complete(
 }
 
 pub async fn analyze_shadowing(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Json(req): Json<ShadowingAnalyzeRequest>,
 ) -> Response {
     let target = req.target_text.trim();

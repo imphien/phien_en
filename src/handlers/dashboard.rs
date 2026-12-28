@@ -1,10 +1,10 @@
-use axum::extract::{Form, Path, Query, State};
+use axum::extract::{Form, Path, Query};
 use axum::response::IntoResponse;
 use chrono::Utc;
 use serde::Deserialize;
 use uuid::Uuid;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::domain::models::{CreateDeckInput, DeckFilter};
 use crate::error::AppError;
 use crate::templates::{
@@ -42,7 +42,7 @@ pub struct ToggleSaveQuery {
 }
 
 pub async fn index(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Query(query): Query<DeckFilterQuery>,
 ) -> impl IntoResponse {
     let now = Utc::now();
@@ -71,7 +71,7 @@ pub async fn index(
 }
 
 pub async fn filter_library_decks(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Query(query): Query<DeckFilterQuery>,
 ) -> impl IntoResponse {
     let now = Utc::now();
@@ -86,7 +86,7 @@ pub async fn filter_library_decks(
 }
 
 pub async fn create_deck(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Form(form): Form<CreateDeckForm>,
 ) -> Result<impl IntoResponse, AppError> {
     state.repo.create_deck(CreateDeckInput {
@@ -102,7 +102,7 @@ pub async fn create_deck(
 }
 
 pub async fn delete_deck(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(deck_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
     state.repo.delete_deck(deck_id)?;
@@ -111,7 +111,7 @@ pub async fn delete_deck(
 }
 
 pub async fn toggle_save_deck(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(deck_id): Path<Uuid>,
     Query(query): Query<ToggleSaveQuery>,
 ) -> Result<impl IntoResponse, AppError> {

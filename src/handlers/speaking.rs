@@ -1,4 +1,4 @@
-use axum::extract::{Form, Path, State};
+use axum::extract::{Form, Path};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::Json;
@@ -6,7 +6,7 @@ use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::error::AppError;
 use crate::speaking::ai::coach_speaking_turn;
 use crate::speaking::SpeakingMessage;
@@ -43,7 +43,7 @@ struct TurnSuccessJson {
     teacher_message: SpeakingMessage,
 }
 
-pub async fn hub(State(state): State<AppState>) -> impl IntoResponse {
+pub async fn hub(state: CurrentUser) -> impl IntoResponse {
     let topics = state.speaking.preset_topics();
     let sessions = state.speaking.list_sessions();
 
@@ -55,7 +55,7 @@ pub async fn hub(State(state): State<AppState>) -> impl IntoResponse {
 }
 
 pub async fn start_session(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Form(form): Form<StartSpeakingForm>,
 ) -> impl IntoResponse {
     let custom = form.custom_topic.trim();
@@ -96,7 +96,7 @@ pub async fn start_session(
 }
 
 pub async fn room(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
     let session = state.speaking.get_session(id)?;
@@ -112,7 +112,7 @@ pub async fn room(
 }
 
 pub async fn send_turn(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(id): Path<Uuid>,
     Json(req): Json<SpeakingTurnRequest>,
 ) -> Response {
@@ -241,7 +241,7 @@ pub async fn send_turn(
 }
 
 pub async fn delete_session(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<StatusCode, AppError> {
     state.speaking.delete_session(id)?;

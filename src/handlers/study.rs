@@ -1,10 +1,10 @@
-use axum::extract::{Form, Path, Query, State};
+use axum::extract::{Form, Path, Query};
 use axum::response::{IntoResponse, Response};
 use chrono::Utc;
 use serde::Deserialize;
 use uuid::Uuid;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::domain::models::ReviewRating;
 use crate::domain::srs::preview_intervals;
 use crate::error::AppError;
@@ -144,7 +144,7 @@ fn mask_word_in_example(example: &str, word: &str) -> MaskedExample {
 }
 
 fn build_study_view(
-    state: &AppState,
+    state: &CurrentUser,
     card: crate::domain::models::Card,
     now: chrono::DateTime<Utc>,
 ) -> StudyCardView {
@@ -165,7 +165,7 @@ fn build_study_view(
     }
 }
 
-fn total_cards_in_scope(state: &AppState, deck_id: Option<Uuid>) -> usize {
+fn total_cards_in_scope(state: &CurrentUser, deck_id: Option<Uuid>) -> usize {
     let now = Utc::now();
     match deck_id {
         Some(id) => state
@@ -181,14 +181,14 @@ fn total_cards_in_scope(state: &AppState, deck_id: Option<Uuid>) -> usize {
 }
 
 pub async fn study_all(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Query(query): Query<StudyQuery>,
 ) -> Result<impl IntoResponse, AppError> {
     render_study_page(&state, None, is_cram_enabled(&query.cram))
 }
 
 pub async fn study_deck(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(deck_id): Path<Uuid>,
     Query(query): Query<StudyQuery>,
 ) -> Result<impl IntoResponse, AppError> {
@@ -197,7 +197,7 @@ pub async fn study_deck(
 }
 
 fn render_study_page(
-    state: &AppState,
+    state: &CurrentUser,
     deck_id: Option<Uuid>,
     cram: bool,
 ) -> Result<HtmlTemplate<StudyPageTemplate>, AppError> {
@@ -234,7 +234,7 @@ fn render_study_page(
 }
 
 pub async fn submit_review(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Form(form): Form<SubmitReviewForm>,
 ) -> Result<Response, AppError> {
     let now = Utc::now();
@@ -330,7 +330,7 @@ pub async fn submit_review(
 }
 
 pub async fn add_to_my_deck(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(card_id): Path<Uuid>,
     Form(form): Form<AddToMyDeckForm>,
 ) -> Result<impl IntoResponse, AppError> {

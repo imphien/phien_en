@@ -1,14 +1,12 @@
 use std::fs;
-use std::net::SocketAddr;
+use std::net::{IpAddr, SocketAddr};
 use std::sync::Arc;
 
 use tokio::net::TcpListener;
 use tracing_subscriber::EnvFilter;
 
-use phien_en::app::build_app_full;
-use phien_en::cache::memory::InMemoryCache;
-use phien_en::listening::store::ListeningStore;
-use phien_en::speaking::store::SpeakingStore;
+use phien_en::app::build_app_multiuser;
+use phien_en::auth::AuthManager;
 
 /// Loads KEY=VALUE pairs from `.env` if present (does not overwrite existing shell env vars).
 fn load_dotenv(path: &str) {
@@ -51,28 +49,25 @@ async fn main() {
         )
         .init();
 
-    let data_path = std::env::var("VOCAB_DATA_PATH")
-        .unwrap_or_else(|_| "data/vocab_state.json".to_string());
-    let listening_path = std::env::var("LISTENING_DATA_PATH")
-        .unwrap_or_else(|_| "data/listening_lessons.json".to_string());
-    let speaking_path = std::env::var("SPEAKING_DATA_PATH")
-        .unwrap_or_else(|_| "data/speaking_sessions.json".to_string());
+    let data_dir = std::env::var("DATA_DIR").unwrap_or_else(|_| "data".to_string());
+    let auth_manager = Arc::new(AuthManager::open(&data_dir));
+    let app = build_app_multiuser(auth_manager);
 
-    let cache = Arc::new(InMemoryCache::open_or_seed(&data_path));
-    let listening_store = Arc::new(ListeningStore::open_or_seed(&listening_path));
-    let speaking_store = Arc::new(SpeakingStore::open_or_create(&speaking_path));
-    let app = build_app_full(cache, listening_store, speaking_store);
-
+    let host: IpAddr = std::env::var("HOST")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(IpAddr::from([0, 0, 0, 0]));
     let port: u16 = std::env::var("PORT")
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(3000);
-    let addr = SocketAddr::from(([127, 0, 0, 1], port));
+    let addr = SocketAddr::from((host, port));
+
     let listener = TcpListener::bind(addr)
         .await
         .expect("không thể bind cổng server");
 
-    tracing::info!("phien_en đang chạy tại http://{addr} (JSON store: {data_path})");
+    tracing::info!("phien_en đang chạy tại http://{addr} (DATA_DIR: {data_dir})");
     axum::serve(listener, app)
         .await
         .expect("lỗi khi chạy server Axum");

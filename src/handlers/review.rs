@@ -1,9 +1,9 @@
-use axum::extract::{Query, State};
+use axum::extract::Query;
 use axum::response::IntoResponse;
 use chrono::Utc;
 use serde::Deserialize;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::templates::{HtmlTemplate, ReviewHubTemplate, ReviewWordListPartial};
 
 #[derive(Debug, Default, Deserialize)]
@@ -25,7 +25,7 @@ fn normalize_filter(raw: &str) -> String {
 }
 
 pub async fn review_hub(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Query(query): Query<ReviewFilterQuery>,
 ) -> impl IntoResponse {
     let now = Utc::now();
@@ -42,7 +42,7 @@ pub async fn review_hub(
 }
 
 pub async fn review_word_list(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Query(query): Query<ReviewFilterQuery>,
 ) -> impl IntoResponse {
     let now = Utc::now();

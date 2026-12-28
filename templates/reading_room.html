@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}{{ passage.title }} · Luyện đọc{% endblock %}
+
+{% block main_width %}max-w-[1440px]{% endblock %}
+
+{% block content %}
+<div id="reading-studio" class="space-y-4">
+    <!-- Sticky Top Toolbar (matching reference screenshot) -->
+    <div class="ff-surface px-4 py-3 sticky top-3 z-20 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            <a href="/reading"
+               class="w-9 h-9 rounded-full border flex items-center justify-center ff-heading hover:bg-[#eaf6f4] transition shrink-0"
+               style="border-color: var(--ff-border);"
+               title="Quay lại danh sách bài đọc">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                </svg>
+            </a>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold ff-heading">Reading</span>
+                    <span id="status-badge"
+                          class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#eaf6f4] text-[#0a3d3b]">
+                        {% if passage.submitted %}XEM LẠI{% else %}{{ passage.level }}{% endif %}
+                    </span>
+                </div>
+                <p class="text-[11px] ff-muted font-medium truncate">
+                    Questions {{ passage.first_question_number() }}–{{ passage.last_question_number() }}
+                    <span id="score-summary-inline" class="font-bold text-[#0a3d3b] ml-1.5"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Numbered Question Pills -->
+        <div id="question-nav-pills" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5 px-1">
+            <!-- Rendered by reading.js -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 flex-wrap">
+            <button type="button"
+                    id="btn-highlighter"
+                    onclick="toggleHighlighterMode()"
+                    class="ff-pill-secondary px-3.5 py-2 text-xs cursor-pointer"
+                    title="Bật bút tô để bôi vàng đoạn chữ trong bài đọc">
+                <span>🖍 Bút tô</span>
+            </button>
+
+            <button type="button"
+                    id="btn-next-wrong"
+                    onclick="jumpToNextWrong()"
+                    class="hidden px-3.5 py-2 rounded-full text-xs font-extrabold border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+                Câu sai tiếp <span id="wrong-count-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px]">0</span> →
+            </button>
+
+            <button type="button"
+                    id="btn-explain-wrong"
+                    onclick="explainAllWrongQuestions()"
+                    class="hidden ff-pill-secondary px-3.5 py-2 text-xs cursor-pointer">
+                ✨ Phân tích câu sai
+            </button>
+
+            <button type="button"
+                    id="btn-reset-attempt"
+                    onclick="resetReadingAttempt()"
+                    class="hidden ff-pill-muted px-3.5 py-2 text-xs cursor-pointer">
+                Làm lại
+            </button>
+
+            <button type="button"
+                    id="btn-submit-reading"
+                    onclick="submitReadingAnswers()"
+                    class="ff-pill-primary px-5 py-2 text-xs cursor-pointer">
+                Nộp bài
+            </button>
+        </div>
+    </div>
+
+    <!-- Split-Pane Reading Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- LEFT PANE: Reading Passage -->
+        <section id="passage-pane"
+                 class="lg:col-span-6 ff-surface p-6 sm:p-7 lg:h-[calc(100vh-10.5rem)] lg:overflow-y-auto reading-scroll space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--ff-border);">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider ff-muted">
+                    READING PASSAGE · {{ passage.level }} · QUESTIONS {{ passage.first_question_number() }}–{{ passage.last_question_number() }}
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button"
+                            id="btn-clear-highlights"
+                            onclick="clearAllHighlights()"
+                            class="hidden text-xs font-semibold ff-muted hover:text-[#0a3d3b] cursor-pointer">
+                        Xoá nét tô
+                    </button>
+                    <button type="button"
+                            id="btn-toggle-translate"
+                            onclick="togglePassageTranslation()"
+                            class="ff-pill-secondary px-3.5 py-1.5 text-xs cursor-pointer">
+                        文A Bản dịch
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h1 class="text-2xl sm:text-[26px] font-extrabold ff-heading leading-tight">
+                    {{ passage.title }}
+                </h1>
+                {% if !passage.subtitle.is_empty() %}
+                <p class="text-sm italic ff-body leading-relaxed">{{ passage.subtitle }}</p>
+                {% endif %}
+            </div>
+
+            <div id="highlighter-hint"
+                 class="hidden rounded-xl px-3.5 py-2 text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800">
+                Chế độ Bút tô đang bật: bôi đen bất kỳ cụm từ nào trong bài đọc để tô vàng. Bấm vào đoạn đã tô để bỏ tô.
+            </div>
+
+            <div id="lookup-hint"
+                 class="rounded-xl px-3.5 py-2 text-xs font-medium bg-[#eaf6f4]/70 border border-[#cdeae5] text-[#0a3d3b] flex items-center gap-2">
+                <span>💡</span>
+                <span>Bôi đen hoặc nhấp đúp vào từ / cụm từ bất kỳ để xem nghĩa và lưu vào bộ từ cá nhân.</span>
+            </div>
+
+            <div id="passage-paragraphs" class="space-y-4">
+                <!-- Rendered by reading.js -->
+            </div>
+        </section>
+
+        <!-- RIGHT PANE: Questions & Step-by-Step Analysis -->
+        <section id="questions-pane"
+                 class="lg:col-span-6 ff-surface p-6 sm:p-7 lg:h-[calc(100vh-10.5rem)] lg:overflow-y-auto reading-scroll space-y-7">
+            <div id="questions-container" class="space-y-8">
+                <!-- Rendered by reading.js -->
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Floating Word Lookup & Save-to-Deck Popover -->
+<div id="vocab-lookup-popover"
+     class="hidden fixed z-50 w-[340px] sm:w-[370px] max-w-[calc(100vw-24px)] rounded-2xl bg-white border shadow-2xl p-4 space-y-3 vocab-popover-enter"
+     style="border-color: var(--ff-mint-border); box-shadow: 0 20px 45px -15px rgba(10, 61, 59, 0.22);">
+    <!-- Rendered dynamically by reading.js -->
+</div>
+
+<!-- Embedded Passage & Personal Decks State JSON -->
+<script id="reading-passage-data" type="application/json">{{ passage_json|safe }}</script>
+<script id="reading-custom-decks-data" type="application/json">{{ custom_decks_json|safe }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/reading.js"></script>
+{% endblock %}

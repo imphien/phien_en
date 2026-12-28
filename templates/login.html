@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập · phien_en</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body class="min-h-full antialiased flex items-center justify-center p-5">
+    <div class="w-full max-w-md space-y-6">
+        <div class="text-center space-y-1.5">
+            <a href="/login" class="text-3xl font-extrabold tracking-tight ff-heading inline-flex items-baseline">
+                <span>phien_en</span><span style="color: var(--ff-mint);">.</span>
+            </a>
+            <p class="text-sm ff-muted">Đăng nhập để học với tiến độ & bộ từ vựng riêng của bạn</p>
+        </div>
+
+        <section class="ff-surface p-7 sm:p-8 space-y-5 shadow-sm">
+            <h1 class="text-xl font-extrabold ff-heading">Đăng nhập</h1>
+
+            {% if !error_message.is_empty() %}
+            <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                {{ error_message }}
+            </div>
+            {% endif %}
+
+            {% if !has_users %}
+            <div class="rounded-2xl border border-[#cdeae5] bg-[#eaf6f4] px-4 py-3 text-xs font-semibold text-[#0a3d3b] leading-relaxed">
+                Chưa có tài khoản nào trên hệ thống. Hãy bấm <strong>Đăng ký tài khoản</strong> bên dưới để tạo tài khoản đầu tiên.
+            </div>
+            {% endif %}
+
+            <form action="/login" method="post" class="space-y-4">
+                <input type="hidden" name="next" value="{{ next }}" />
+
+                <div class="space-y-1.5">
+                    <label for="login-username" class="block text-xs font-bold ff-heading">Tên đăng nhập</label>
+                    <input type="text"
+                           id="login-username"
+                           name="username"
+                           required
+                           autofocus
+                           autocomplete="username"
+                           value="{{ prefill_username }}"
+                           placeholder="vd: phien"
+                           class="ff-input w-full px-4 py-3 text-sm font-medium" />
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="login-password" class="block text-xs font-bold ff-heading">Mật khẩu</label>
+                    <input type="password"
+                           id="login-password"
+                           name="password"
+                           required
+                           autocomplete="current-password"
+                           placeholder="Nhập mật khẩu..."
+                           class="ff-input w-full px-4 py-3 text-sm font-medium" />
+                </div>
+
+                <button type="submit" class="ff-pill-primary w-full py-3 text-sm cursor-pointer">
+                    Đăng nhập
+                </button>
+            </form>
+
+            <div class="pt-3 border-t text-center text-sm ff-body" style="border-color: var(--ff-border);">
+                Chưa có tài khoản?
+                <a href="/register" class="font-extrabold text-[#0a3d3b] hover:text-[#1eb8a6] transition ml-1">
+                    Đăng ký ngay →
+                </a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

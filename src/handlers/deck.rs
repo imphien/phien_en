@@ -1,11 +1,11 @@
-use axum::extract::{Form, Path, Query, State};
+use axum::extract::{Form, Path, Query};
 use axum::http::StatusCode;
 use axum::response::IntoResponse;
 use chrono::Utc;
 use serde::Deserialize;
 use uuid::Uuid;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::domain::models::{CardFilter, CardStatus, CreateCardInput, UpdateCardInput};
 use crate::error::AppError;
 use crate::templates::{
@@ -37,7 +37,7 @@ pub struct CardForm {
 }
 
 pub async fn deck_detail(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(deck_id): Path<Uuid>,
     Query(query): Query<CardFilterQuery>,
 ) -> Result<impl IntoResponse, AppError> {
@@ -59,7 +59,7 @@ pub async fn deck_detail(
 }
 
 pub async fn list_cards(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(deck_id): Path<Uuid>,
     Query(query): Query<CardFilterQuery>,
 ) -> Result<impl IntoResponse, AppError> {
@@ -72,7 +72,7 @@ pub async fn list_cards(
 }
 
 pub async fn create_card(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(deck_id): Path<Uuid>,
     Form(form): Form<CardForm>,
 ) -> Result<impl IntoResponse, AppError> {
@@ -91,7 +91,7 @@ pub async fn create_card(
 }
 
 pub async fn get_card_row(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
     let card = state.repo.get_card(card_id)?;
@@ -99,7 +99,7 @@ pub async fn get_card_row(
 }
 
 pub async fn edit_card_form(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
     let card = state.repo.get_card(card_id)?;
@@ -107,7 +107,7 @@ pub async fn edit_card_form(
 }
 
 pub async fn update_card(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(card_id): Path<Uuid>,
     Form(form): Form<CardForm>,
 ) -> Result<impl IntoResponse, AppError> {
@@ -128,7 +128,7 @@ pub async fn update_card(
 }
 
 pub async fn delete_card(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<StatusCode, AppError> {
     state.repo.delete_card(card_id)?;
@@ -136,7 +136,7 @@ pub async fn delete_card(
 }
 
 pub async fn reset_card(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
     let card = state.repo.reset_card_progress(card_id, Utc::now())?;

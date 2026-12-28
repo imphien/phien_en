@@ -7,7 +7,9 @@ use crate::domain::models::{
 };
 use crate::domain::srs::IntervalPreview;
 use crate::listening::ListeningLesson;
+use crate::reading::ReadingPassage;
 use crate::speaking::{SpeakingSession, SpeakingTopic};
+use crate::writing::WritingLesson;
 
 pub struct HtmlTemplate<T>(pub T);
 
@@ -216,4 +218,61 @@ pub struct SpeakingRoomTemplate {
     pub active_nav: &'static str,
     pub session: SpeakingSession,
     pub messages_json: String,
+}
+
+#[derive(Template)]
+#[template(path = "writing_hub.html")]
+pub struct WritingHubTemplate {
+    pub active_nav: &'static str,
+    pub lessons: Vec<WritingLesson>,
+    pub error_message: String,
+    pub prefill_topic: String,
+}
+
+#[derive(Template)]
+#[template(path = "writing_room.html")]
+pub struct WritingRoomTemplate {
+    pub active_nav: &'static str,
+    pub lesson: WritingLesson,
+    pub items_json: String,
+}
+
+#[derive(Template)]
+#[template(path = "reading_hub.html")]
+pub struct ReadingHubTemplate {
+    pub active_nav: &'static str,
+    pub passages: Vec<ReadingPassage>,
+    pub filter_q: String,
+    pub filter_level: String,
+    pub error_message: String,
+    pub prefill_topic: String,
+    pub prefill_mode: String,
+}
+
+#[derive(Template)]
+#[template(path = "reading_room.html")]
+pub struct ReadingRoomTemplate {
+    pub active_nav: &'static str,
+    pub passage: ReadingPassage,
+    pub passage_json: String,
+    pub custom_decks_json: String,
+}
+
+#[derive(Template)]
+#[template(path = "login.html")]
+pub struct LoginTemplate {
+    pub next: String,
+    pub prefill_username: String,
+    pub error_message: String,
+    pub has_users: bool,
+}
+
+#[derive(Template)]
+#[template(path = "register.html")]
+pub struct RegisterTemplate {
+    pub prefill_username: String,
+    pub prefill_display_name: String,
+    pub error_message: String,
+    pub requires_invite: bool,
+    pub is_first_user: bool,
 }

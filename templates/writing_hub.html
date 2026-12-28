@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Luyện viết — phien_en{% endblock %}
+
+{% block content %}
+<header class="mb-7">
+    <h1 class="text-2xl sm:text-3xl font-extrabold ff-heading">Luyện viết dịch câu cùng AI</h1>
+    <p class="mt-1 text-sm ff-body">
+        Nhập chủ đề bất kỳ — AI sẽ tạo một đoạn văn hoặc đoạn hội thoại có đầu có cuối bằng tiếng Việt để bạn dịch từng câu, chấm điểm và sửa lỗi chi tiết.
+    </p>
+</header>
+
+{% if !error_message.is_empty() %}
+<div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800">
+    {{ error_message }}
+</div>
+{% endif %}
+
+<!-- Generate Writing Exercise Card -->
+<section class="ff-surface p-6 sm:p-7 mb-10">
+    <h2 class="text-lg font-extrabold ff-heading mb-1">Tạo bài luyện viết mới</h2>
+    <p class="text-xs ff-body mb-4">Chọn kiểu đoạn văn hoặc hội thoại mạch lạc từ mở đầu đến kết thúc.</p>
+
+    <form method="post"
+          action="/writing/create"
+          onsubmit="const b=document.getElementById('writing-gen-btn'); if(b){ b.disabled=true; b.textContent='AI đang tạo...'; }"
+          class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-5">
+                <input id="writing-topic-input"
+                       type="text"
+                       name="topic"
+                       required
+                       value="{{ prefill_topic }}"
+                       placeholder="VD: Du lịch Nhật Bản, Phỏng vấn, Đặt món..."
+                       class="ff-input w-full px-4 py-3 text-sm" />
+            </div>
+
+            <div class="sm:col-span-2">
+                <select name="style" class="ff-input w-full px-3 py-3 text-sm font-semibold">
+                    <option value="paragraph" selected>Đoạn văn</option>
+                    <option value="dialogue">Hội thoại</option>
+                </select>
+            </div>
+
+            <div class="sm:col-span-2">
+                <select name="level" class="ff-input w-full px-3 py-3 text-sm font-semibold">
+                    <option value="A1">A1</option>
+                    <option value="A2" selected>A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                </select>
+            </div>
+
+            <div class="sm:col-span-1">
+                <select name="count" class="ff-input w-full px-2.5 py-3 text-sm font-semibold">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                </select>
+            </div>
+
+            <div class="sm:col-span-2">
+                <button id="writing-gen-btn" type="submit" class="ff-pill-primary w-full py-3 px-4 text-sm">
+                    Tạo bài
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Topic Suggestions -->
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold ff-muted">Gợi ý nhanh:</span>
+            <button type="button" onclick="document.getElementById('writing-topic-input').value='Du lịch'" class="ff-level-pill py-1 px-3 text-xs">Du lịch</button>
+            <button type="button" onclick="document.getElementById('writing-topic-input').value='Phỏng vấn xin việc'" class="ff-level-pill py-1 px-3 text-xs">Phỏng vấn xin việc</button>
+            <button type="button" onclick="document.getElementById('writing-topic-input').value='Giao tiếp nơi công sở'" class="ff-level-pill py-1 px-3 text-xs">Giao tiếp nơi công sở</button>
+            <button type="button" onclick="document.getElementById('writing-topic-input').value='Ẩm thực & Nhà hàng'" class="ff-level-pill py-1 px-3 text-xs">Ẩm thực &amp; Nhà hàng</button>
+            <button type="button" onclick="document.getElementById('writing-topic-input').value='Công nghệ & Lập trình'" class="ff-level-pill py-1 px-3 text-xs">Công nghệ &amp; Lập trình</button>
+            <button type="button" onclick="document.getElementById('writing-topic-input').value='Sức khỏe & Thể thao'" class="ff-level-pill py-1 px-3 text-xs">Sức khỏe &amp; Thể thao</button>
+        </div>
+    </form>
+</section>
+
+<!-- Lessons Grid -->
+<section>
+    <div class="mb-5">
+        <h2 class="text-2xl font-extrabold ff-heading">Danh sách bài luyện viết</h2>
+        <p class="mt-0.5 text-sm ff-body">{{ lessons.len() }} bài luyện dịch</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for lesson in lessons %}
+        <article class="ff-card group p-5 flex flex-col justify-between gap-4">
+            <div>
+                <div class="ff-mint-panel px-4 py-3 mb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold {{ lesson.level_badge_class() }}">
+                                {{ lesson.level }}
+                            </span>
+                            <span class="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold text-[#0a3d3b]">
+                                {{ lesson.style_label_vi() }}
+                            </span>
+                        </div>
+                        <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#0a3d3b]">
+                            {{ lesson.completed_count() }}/{{ lesson.total_count() }}
+                        </span>
+                    </div>
+                    <div class="mt-2.5 h-1.5 w-full rounded-full bg-[#d3ebe7] overflow-hidden">
+                        <div class="h-full rounded-full transition-all"
+                             style="width: {{ lesson.progress_percent() }}%; background-color: var(--ff-mint);"></div>
+                    </div>
+                </div>
+
+                <a href="/writing/{{ lesson.id }}" class="block text-lg font-extrabold ff-heading group-hover:text-[#0f5c58] transition">
+                    {{ lesson.topic }}
+                </a>
+
+                <div class="mt-2 flex items-center gap-2 text-xs font-medium ff-muted">
+                    <span>{{ lesson.total_count() }} câu</span>
+                    <span>·</span>
+                    {% if lesson.completed_count() > 0 %}
+                    <span class="text-[#0e6b5c] font-bold">Điểm TB: {{ lesson.average_score() }}/100</span>
+                    {% else %}
+                    <span>Chưa bắt đầu</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="pt-3.5 border-t flex items-center justify-between gap-2" style="border-color: var(--ff-border);">
+                <div class="flex items-center gap-2">
+                    <a href="/writing/{{ lesson.id }}" class="ff-pill-primary px-4 py-1.5 text-xs">
+                        Luyện viết
+                    </a>
+                    {% if lesson.is_custom %}
+                    <button type="button"
+                            hx-delete="/writing/{{ lesson.id }}"
+                            hx-target="closest article"
+                            hx-swap="outerHTML swap:160ms"
+                            hx-confirm="Xóa bài luyện viết '{{ lesson.topic }}'?"
+                            class="rounded-full px-2.5 py-1 text-xs font-medium ff-muted hover:text-rose-600 transition">
+                        Xóa
+                    </button>
+                    {% endif %}
+                </div>
+
+                <a href="/writing/{{ lesson.id }}"
+                   class="inline-flex items-center justify-center h-8 w-8 rounded-full transition group-hover:translate-x-0.5"
+                   style="color: var(--ff-mint);">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

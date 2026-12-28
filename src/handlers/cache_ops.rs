@@ -1,9 +1,9 @@
-use axum::extract::{Form, State};
+use axum::extract::Form;
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::IntoResponse;
 use serde::Deserialize;
 
-use crate::app::AppState;
+use crate::auth::CurrentUser;
 use crate::domain::models::CacheSnapshot;
 use crate::error::AppError;
 use crate::templates::{CachePanelTemplate, HtmlTemplate};
@@ -13,7 +13,7 @@ pub struct ImportCacheForm {
     pub snapshot_json: String,
 }
 
-pub async fn cache_panel(State(state): State<AppState>) -> impl IntoResponse {
+pub async fn cache_panel(state: CurrentUser) -> impl IntoResponse {
     let stats = state.repo.cache_stats();
     HtmlTemplate(CachePanelTemplate {
         active_nav: "cache",
@@ -23,7 +23,7 @@ pub async fn cache_panel(State(state): State<AppState>) -> impl IntoResponse {
     })
 }
 
-pub async fn export_cache(State(state): State<AppState>) -> Result<impl IntoResponse, AppError> {
+pub async fn export_cache(state: CurrentUser) -> Result<impl IntoResponse, AppError> {
     let snapshot = state.repo.export_snapshot();
     let json = serde_json::to_string_pretty(&snapshot)
         .map_err(|e| AppError::Internal(format!("Không thể serialize cache: {e}")))?;
@@ -44,7 +44,7 @@ pub async fn export_cache(State(state): State<AppState>) -> Result<impl IntoResp
 }
 
 pub async fn import_cache(
-    State(state): State<AppState>,
+    state: CurrentUser,
     Form(form): Form<ImportCacheForm>,
 ) -> impl IntoResponse {
     let trimmed = form.snapshot_json.trim();
@@ -83,7 +83,7 @@ pub async fn import_cache(
     }
 }
 
-pub async fn reset_cache(State(state): State<AppState>) -> impl IntoResponse {
+pub async fn reset_cache(state: CurrentUser) -> impl IntoResponse {
     let stats = state.repo.reset_to_seed();
     HtmlTemplate(CachePanelTemplate {
         active_nav: "cache",

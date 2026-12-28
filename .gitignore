@@ -8,5 +8,13 @@ data/listening_lessons.json
 data/listening_lessons.json.tmp
 data/speaking_sessions.json
 data/speaking_sessions.json.tmp
+data/writing_lessons.json
+data/writing_lessons.json.tmp
+data/reading_state.json
+data/reading_state.json.tmp
+data/users.json
+data/users.json.tmp
+data/.session_secret
+data/users/
 data/ai_config.json
 data/ai_config.json.tmp

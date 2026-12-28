@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Luyện đọc · phien_en{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Header -->
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-extrabold ff-heading">Luyện đọc</h1>
+            <p class="mt-1 text-sm ff-body">AI tạo bài đọc theo chủ đề từ A2 đến C2 hoặc phân tích đoạn văn bạn nhập, kèm câu hỏi và giải thích từng bước.</p>
+        </div>
+        {% if !passages.is_empty() %}
+        <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#eaf6f4] text-[#0a3d3b]">
+            {{ passages.len() }} bài đọc
+        </span>
+        {% endif %}
+    </div>
+
+    <!-- Creator Card: 2 Modes -->
+    <section class="ff-surface p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg font-extrabold ff-heading">Tạo bài luyện đọc mới</h2>
+            <div class="inline-flex rounded-full p-1 bg-[#f1f4f3]">
+                <button type="button"
+                        id="tab-btn-topic"
+                        onclick="switchReadingTab('topic')"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer {% if prefill_mode != "paste" %}bg-[#0a3d3b] text-white{% else %}ff-body{% endif %}">
+                    AI tạo theo chủ đề
+                </button>
+                <button type="button"
+                        id="tab-btn-paste"
+                        onclick="switchReadingTab('paste')"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer {% if prefill_mode == "paste" %}bg-[#0a3d3b] text-white{% else %}ff-body{% endif %}">
+                    Nhập đoạn văn
+                </button>
+            </div>
+        </div>
+
+        {% if !error_message.is_empty() %}
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+            {{ error_message }}
+        </div>
+        {% endif %}
+
+        <!-- Tab 1: AI Generate by Topic + Level (A2 -> C2) -->
+        <form id="reading-form-topic"
+              action="/reading/generate"
+              method="post"
+              onsubmit="showReadingLoading(this, 'Đang tạo bài đọc, câu hỏi và lời giải...')"
+              class="space-y-4 {% if prefill_mode == "paste" %}hidden{% endif %}">
+            <input type="hidden" name="level" id="topic-level-input" value="B1" />
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text"
+                       name="topic"
+                       id="topic-input"
+                       required
+                       value="{{ prefill_topic }}"
+                       placeholder="Nhập chủ đề bất kỳ (VD: Giấc ngủ và não bộ, Làm việc từ xa, Kiến trúc cổ...)"
+                       class="ff-input flex-1 px-4 py-3 text-sm font-medium" />
+                <button type="submit" class="ff-pill-primary px-6 py-3 text-sm shrink-0 cursor-pointer">
+                    <span class="submit-label">✨ Tạo bài đọc & câu hỏi</span>
+                </button>
+            </div>
+
+            <!-- Level Selector A2 -> C2 -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold ff-muted mr-1">Trình độ:</span>
+                <button type="button" data-topic-lv="A2" onclick="pickTopicLevel('A2')" class="ff-level-pill">A2</button>
+                <button type="button" data-topic-lv="B1" onclick="pickTopicLevel('B1')" class="ff-level-pill ff-level-pill-active">B1</button>
+                <button type="button" data-topic-lv="B2" onclick="pickTopicLevel('B2')" class="ff-level-pill">B2</button>
+                <button type="button" data-topic-lv="C1" onclick="pickTopicLevel('C1')" class="ff-level-pill">C1</button>
+                <button type="button" data-topic-lv="C2" onclick="pickTopicLevel('C2')" class="ff-level-pill">C2</button>
+            </div>
+
+            <!-- Quick Topic Suggestions -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-semibold ff-muted">Gợi ý chủ đề:</span>
+                <button type="button" onclick="pickReadingTopic('Artificial Intelligence in Everyday Life')"
+                        class="px-3 py-1 rounded-full bg-[#f1f4f3] hover:bg-[#eaf6f4] text-[#0a3d3b] font-semibold transition cursor-pointer">
+                    Công nghệ & AI
+                </button>
+                <button type="button" onclick="pickReadingTopic('The Science of Sleep and Memory')"
+                        class="px-3 py-1 rounded-full bg-[#f1f4f3] hover:bg-[#eaf6f4] text-[#0a3d3b] font-semibold transition cursor-pointer">
+                    Sức khoẻ & Giấc ngủ
+                </button>
+                <button type="button" onclick="pickReadingTopic('Sustainable Travel and Cultural Preservation')"
+                        class="px-3 py-1 rounded-full bg-[#f1f4f3] hover:bg-[#eaf6f4] text-[#0a3d3b] font-semibold transition cursor-pointer">
+                    Du lịch & Văn hoá
+                </button>
+                <button type="button" onclick="pickReadingTopic('Urban Green Spaces and Mental Well-being')"
+                        class="px-3 py-1 rounded-full bg-[#f1f4f3] hover:bg-[#eaf6f4] text-[#0a3d3b] font-semibold transition cursor-pointer">
+                    Môi trường & Tâm lý
+                </button>
+                <button type="button" onclick="pickReadingTopic('The Future of Remote Work and Productivity')"
+                        class="px-3 py-1 rounded-full bg-[#f1f4f3] hover:bg-[#eaf6f4] text-[#0a3d3b] font-semibold transition cursor-pointer">
+                    Công việc & Kinh tế
+                </button>
+                <button type="button" onclick="pickReadingTopic('Ancient Architectural Wonders Around the World')"
+                        class="px-3 py-1 rounded-full bg-[#f1f4f3] hover:bg-[#eaf6f4] text-[#0a3d3b] font-semibold transition cursor-pointer">
+                    Lịch sử & Kiến trúc
+                </button>
+            </div>
+        </form>
+
+        <!-- Tab 2: Paste Custom Passage -->
+        <form id="reading-form-paste"
+              action="/reading/from-text"
+              method="post"
+              onsubmit="showReadingLoading(this, 'Đang phân tích đoạn văn & tạo câu hỏi...')"
+              class="space-y-4 {% if prefill_mode != "paste" %}hidden{% endif %}">
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text"
+                       name="title"
+                       placeholder="Tiêu đề bài đọc (có thể để trống)"
+                       class="ff-input flex-1 px-4 py-2.5 text-sm font-medium" />
+                <select name="level" class="ff-input px-3.5 py-2.5 text-sm font-bold sm:w-28">
+                    <option value="A2">A2</option>
+                    <option value="B1" selected>B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                    <option value="C2">C2</option>
+                </select>
+            </div>
+
+            <textarea name="raw_text"
+                      rows="6"
+                      required
+                      placeholder="Nhập hoặc dán đoạn văn tiếng Anh vào đây (các đoạn cách nhau bằng dòng trống). AI sẽ tự tạo câu hỏi và giải thích chi tiết từng câu..."
+                      class="ff-input w-full px-4 py-3 text-sm leading-relaxed"></textarea>
+
+            <div class="flex justify-end">
+                <button type="submit" class="ff-pill-primary px-6 py-2.5 text-sm cursor-pointer">
+                    <span class="submit-label">✨ Phân tích & tạo câu hỏi</span>
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Saved Reading Library -->
+    <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <form method="get" action="/reading" class="flex-1 max-w-md flex gap-2">
+                <input type="text"
+                       name="q"
+                       value="{{ filter_q }}"
+                       placeholder="Tìm tiêu đề hoặc chủ đề..."
+                       class="ff-input flex-1 px-4 py-2.5 text-sm" />
+                <input type="hidden" name="level" value="{{ filter_level }}" />
+                <button type="submit" class="ff-pill-secondary px-4 py-2 text-xs cursor-pointer">Tìm</button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+                <a href="/reading?q={{ filter_q }}"
+                   class="ff-level-pill {% if filter_level.is_empty() %}ff-level-pill-active{% endif %}">
+                    Tất cả
+                </a>
+                <a href="/reading?q={{ filter_q }}&level=A2"
+                   class="ff-level-pill {% if filter_level == "A2" %}ff-level-pill-active{% endif %}">
+                    A2
+                </a>
+                <a href="/reading?q={{ filter_q }}&level=B1"
+                   class="ff-level-pill {% if filter_level == "B1" %}ff-level-pill-active{% endif %}">
+                    B1
+                </a>
+                <a href="/reading?q={{ filter_q }}&level=B2"
+                   class="ff-level-pill {% if filter_level == "B2" %}ff-level-pill-active{% endif %}">
+                    B2
+                </a>
+                <a href="/reading?q={{ filter_q }}&level=C1"
+                   class="ff-level-pill {% if filter_level == "C1" %}ff-level-pill-active{% endif %}">
+                    C1
+                </a>
+                <a href="/reading?q={{ filter_q }}&level=C2"
+                   class="ff-level-pill {% if filter_level == "C2" %}ff-level-pill-active{% endif %}">
+                    C2
+                </a>
+            </div>
+        </div>
+
+        {% if passages.is_empty() %}
+        <div class="ff-surface p-10 text-center space-y-2">
+            <p class="font-bold ff-heading">Chưa có bài đọc nào</p>
+            <p class="text-sm ff-muted">Chọn một chủ đề & trình độ (A2–C2) hoặc dán đoạn văn tiếng Anh ở trên để AI tạo bài đọc ngay.</p>
+        </div>
+        {% else %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for p in passages %}
+            <article id="passage-card-{{ p.id }}" class="ff-card p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#eaf6f4] text-[#0a3d3b]">
+                                {{ p.level }}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f1f4f3] ff-body">
+                                {{ p.source_name }}
+                            </span>
+                            {% if p.submitted %}
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                {{ p.last_score.unwrap_or(0) }}/{{ p.total_questions() }} đúng
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <button type="button"
+                                hx-delete="/reading/{{ p.id }}"
+                                hx-target="#passage-card-{{ p.id }}"
+                                hx-swap="outerHTML"
+                                hx-confirm="Xoá bài đọc này?"
+                                class="text-xs font-semibold text-red-500 hover:text-red-700 cursor-pointer">
+                            Xoá
+                        </button>
+                    </div>
+
+                    <a href="/reading/{{ p.id }}" class="block group">
+                        <h3 class="text-[17px] font-extrabold ff-heading group-hover:text-[#1eb8a6] transition leading-snug">
+                            {{ p.title }}
+                        </h3>
+                    </a>
+
+                    <p class="text-xs ff-muted">
+                        {{ p.paragraph_count() }} đoạn văn · {{ p.total_questions() }} câu hỏi
+                        {% if p.explained_count() > 0 %}
+                        · <span class="text-[#0a3d3b] font-semibold">{{ p.explained_count() }}/{{ p.total_questions() }} có phân tích</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--ff-border);">
+                    <span class="text-xs ff-muted truncate max-w-[55%]">
+                        {% if !p.topic.is_empty() %}{{ p.topic }}{% else %}Đoạn văn tiếng Anh{% endif %}
+                    </span>
+
+                    <a href="/reading/{{ p.id }}" class="ff-pill-primary px-4 py-2 text-xs">
+                        {% if p.submitted %}Xem lại & Chữa bài{% else %}Làm bài →{% endif %}
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function switchReadingTab(mode) {
+    const topicForm = document.getElementById('reading-form-topic');
+    const pasteForm = document.getElementById('reading-form-paste');
+    const btnTopic = document.getElementById('tab-btn-topic');
+    const btnPaste = document.getElementById('tab-btn-paste');
+    if (mode === 'paste') {
+        topicForm.classList.add('hidden');
+        pasteForm.classList.remove('hidden');
+        btnPaste.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-[#0a3d3b] text-white';
+        btnTopic.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ff-body';
+    } else {
+        pasteForm.classList.add('hidden');
+        topicForm.classList.remove('hidden');
+        btnTopic.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-[#0a3d3b] text-white';
+        btnPaste.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ff-body';
+    }
+}
+
+function pickTopicLevel(level) {
+    const hidden = document.getElementById('topic-level-input');
+    if (hidden) hidden.value = level;
+    document.querySelectorAll('[data-topic-lv]').forEach((btn) => {
+        if (btn.getAttribute('data-topic-lv') === level) {
+            btn.classList.add('ff-level-pill-active');
+        } else {
+            btn.classList.remove('ff-level-pill-active');
+        }
+    });
+}
+
+function pickReadingTopic(topic) {
+    switchReadingTab('topic');
+    const inp = document.getElementById('topic-input');
+    if (inp) {
+        inp.value = topic;
+        inp.focus();
+    }
+}
+
+function showReadingLoading(form, text) {
+    const btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    btn.disabled = true;
+    btn.classList.add('opacity-70', 'cursor-wait');
+    const label = btn.querySelector('.submit-label');
+    if (label) label.textContent = text;
+}
+</script>
+{% endblock %}
