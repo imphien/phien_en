@@ -43,13 +43,14 @@
 <!-- Recent Conversations -->
 {% if !sessions.is_empty() %}
 <section class="mb-10">
-    <div class="mb-4">
+    <div class="mb-4 flex items-center justify-between gap-2">
         <h2 class="text-xl font-extrabold ff-heading">Hội thoại gần đây</h2>
+        <span class="text-xs font-bold ff-muted" data-count-display="speaking" data-count-suffix="hội thoại">{{ sessions.len() }} hội thoại</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {% for s in sessions %}
-        <article class="ff-card p-5 flex flex-col justify-between gap-4">
+        <article data-count-item="speaking" class="ff-card p-5 flex flex-col justify-between gap-4">
             <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
                     {% if !s.level.is_empty() %}

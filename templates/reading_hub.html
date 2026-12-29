@@ -11,7 +11,9 @@
             <p class="mt-1 text-sm ff-body">AI tạo bài đọc theo chủ đề từ A2 đến C2 hoặc phân tích đoạn văn bạn nhập, kèm câu hỏi và giải thích từng bước.</p>
         </div>
         {% if !passages.is_empty() %}
-        <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#eaf6f4] text-[#0a3d3b]">
+        <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#eaf6f4] text-[#0a3d3b]"
+              data-count-display="reading"
+              data-count-suffix="bài đọc">
             {{ passages.len() }} bài đọc
         </span>
         {% endif %}
@@ -185,9 +187,13 @@
             <p class="text-sm ff-muted">Chọn một chủ đề & trình độ (A2–C2) hoặc dán đoạn văn tiếng Anh ở trên để AI tạo bài đọc ngay.</p>
         </div>
         {% else %}
+        <div data-empty-state="reading" class="hidden ff-surface p-10 text-center space-y-2">
+            <p class="font-bold ff-heading">Chưa có bài đọc nào</p>
+            <p class="text-sm ff-muted">Chọn một chủ đề &amp; trình độ (A2–C2) hoặc dán đoạn văn tiếng Anh ở trên để AI tạo bài đọc ngay.</p>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {% for p in passages %}
-            <article id="passage-card-{{ p.id }}" class="ff-card p-5 flex flex-col justify-between gap-4">
+            <article id="passage-card-{{ p.id }}" data-count-item="reading" class="ff-card p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 flex-wrap">

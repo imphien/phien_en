@@ -658,6 +658,20 @@
         }
     });
 
+    function syncDynamicItemCounts() {
+        document.querySelectorAll("[data-count-display]").forEach(function (label) {
+            const key = label.getAttribute("data-count-display");
+            const suffix = label.getAttribute("data-count-suffix") || "";
+            if (!key) return;
+            const remaining = document.querySelectorAll(`[data-count-item="${key}"]`).length;
+            label.textContent = suffix ? `${remaining} ${suffix}` : String(remaining);
+            if (remaining === 0) {
+                const emptyBox = document.querySelector(`[data-empty-state="${key}"]`);
+                if (emptyBox) emptyBox.classList.remove("hidden");
+            }
+        });
+    }
+
     document.addEventListener("htmx:beforeSwap", function () {
         stopPronunciationCheck();
     });
@@ -667,6 +681,18 @@
             hintRevealedCount = 0;
             wrongAttempts = 0;
             focusStudyInput();
+        }
+        syncDynamicItemCounts();
+    });
+
+    document.addEventListener("htmx:afterSettle", function () {
+        syncDynamicItemCounts();
+    });
+
+    // Reload fresh server data if browser restores a stale page from bfcache (Back/Forward button)
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            window.location.reload();
         }
     });
 

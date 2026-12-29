@@ -85,12 +85,16 @@
 <section>
     <div class="mb-5">
         <h2 class="text-2xl font-extrabold ff-heading">Danh sách bài luyện viết</h2>
-        <p class="mt-0.5 text-sm ff-body">{{ lessons.len() }} bài luyện dịch</p>
+        <p class="mt-0.5 text-sm ff-body" data-count-display="writing" data-count-suffix="bài luyện dịch">{{ lessons.len() }} bài luyện dịch</p>
     </div>
 
+    <div data-empty-state="writing" class="hidden ff-surface p-9 text-center">
+        <p class="text-base font-bold ff-heading">Chưa có bài luyện viết nào</p>
+        <p class="mt-1 text-sm ff-body">Nhập chủ đề ở phía trên để AI tạo bài mới.</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {% for lesson in lessons %}
-        <article class="ff-card group p-5 flex flex-col justify-between gap-4">
+        <article data-count-item="writing" class="ff-card group p-5 flex flex-col justify-between gap-4">
             <div>
                 <div class="ff-mint-panel px-4 py-3 mb-4">
                     <div class="flex items-center justify-between gap-2">

@@ -338,12 +338,26 @@
     }
 
     function maskWordForDifficulty(token) {
-        const cleanLen = Math.max(token.clean.length, 2);
+        const inner = (token.display || "").replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
+        if (!inner) return token.display || "";
+
+        // Exact 1-to-1 masking for every alphanumeric character while preserving internal apostrophes/hyphens:
+        // "a" -> "*", "I" -> "*", "to" -> "**", "I'm" -> "*'*", "don't" -> "***'*"
         if (difficulty === "normal") {
-            const firstLetter = token.display.replace(/^[^a-zA-Z0-9]+/, "").charAt(0) || "*";
-            return firstLetter + "*".repeat(Math.max(cleanLen - 1, 1));
+            // Never reveal a 1-letter word or add fake extra asterisks ("a" stays "*", not "a*")
+            if (token.clean.length <= 1) {
+                return inner.replace(/[a-zA-Z0-9]/g, "*");
+            }
+            let revealedFirst = false;
+            return inner.replace(/[a-zA-Z0-9]/g, function (ch) {
+                if (!revealedFirst) {
+                    revealedFirst = true;
+                    return ch;
+                }
+                return "*";
+            });
         }
-        return "*".repeat(cleanLen);
+        return inner.replace(/[a-zA-Z0-9]/g, "*");
     }
 
     function renderDictationChips() {

@@ -1,6 +1,9 @@
 use std::sync::Arc;
 
-use axum::extract::DefaultBodyLimit;
+use axum::extract::{DefaultBodyLimit, Request};
+use axum::http::{header, HeaderValue};
+use axum::middleware::{self, Next};
+use axum::response::Response;
 use axum::routing::{delete, get, post};
 use axum::Router;
 use chrono::Utc;
@@ -163,6 +166,23 @@ fn build_router(state: AppState) -> Router {
         .route("/cache/reset", post(cache_ops::reset_cache))
         // Static assets (CSS/JS)
         .nest_service("/static", ServeDir::new("static"))
+        .layer(middleware::from_fn(no_cache_dynamic_pages))
         .layer(TraceLayer::new_for_http())
         .with_state(state)
+}
+
+/// Prevents browser HTTP cache & Back-Forward Cache (bfcache) from serving stale HTML
+/// when navigating back after creating, editing, or deleting items.
+async fn no_cache_dynamic_pages(req: Request, next: Next) -> Response {
+    let path = req.uri().path().to_string();
+    let mut resp = next.run(req).await;
+    if !path.starts_with("/static/") && !path.starts_with("/api/tts") {
+        let headers = resp.headers_mut();
+        headers.insert(
+            header::CACHE_CONTROL,
+            HeaderValue::from_static("no-store, no-cache, must-revalidate, private"),
+        );
+        headers.insert(header::PRAGMA, HeaderValue::from_static("no-cache"));
+    }
+    resp
 }

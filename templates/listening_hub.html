@@ -91,7 +91,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
         <div>
             <h2 class="text-2xl font-extrabold ff-heading">Danh sách bài luyện nghe</h2>
-            <p class="mt-0.5 text-sm ff-body">{{ lessons.len() }} bài học có sẵn</p>
+            <p class="mt-0.5 text-sm ff-body" data-count-display="listening" data-count-suffix="bài học có sẵn">{{ lessons.len() }} bài học có sẵn</p>
         </div>
 
         <form method="get" action="/listening" class="flex flex-wrap items-center gap-2">
@@ -117,9 +117,13 @@
         <a href="/listening" class="mt-4 ff-pill-secondary px-5 py-2 text-xs">Xem tất cả</a>
     </div>
     {% else %}
+    <div data-empty-state="listening" class="hidden ff-surface p-9 text-center">
+        <p class="text-base font-bold ff-heading">Chưa có bài luyện nghe nào</p>
+        <p class="mt-1 text-sm ff-body">Dán link YouTube ở phía trên để tạo bài học mới.</p>
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {% for lesson in lessons %}
-        <article class="ff-card group overflow-hidden flex flex-col justify-between">
+        <article data-count-item="listening" class="ff-card group overflow-hidden flex flex-col justify-between">
             <div>
                 <a href="/listening/{{ lesson.id }}" class="block relative aspect-video bg-[#0a3d3b] overflow-hidden">
                     <img src="{{ lesson.thumbnail_url() }}"
