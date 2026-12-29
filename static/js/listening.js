@@ -26,6 +26,16 @@
     let dictVoiceRec = null;
     let dictVoiceActive = false;
 
+    // Personal Vocabulary Lookup & Save state
+    let customDecks = Array.isArray(boot.customDecks) ? boot.customDecks : [];
+    let selectedDeckId = customDecks.length > 0 ? customDecks[0].id : "";
+    const lookupCache = new Map();
+    const savedWordKeys = new Set(); // `${deckId}::${word.toLowerCase()}`
+    const savedWordsLower = new Set();
+    let currentLookup = null;
+    let lookupRequestSeq = 0;
+    const vocabPopoverEl = document.getElementById("listening-vocab-popover");
+
     // Shadowing Recording state
     let mediaRecorder = null;
     let mediaStream = null;
@@ -418,6 +428,10 @@
                 const isMatched = tok.matched;
                 const isRevealed = !isMatched && (tok.revealedByEye || tok.easyAnchor);
 
+                const isVisible = isMatched || isRevealed;
+                const cleanLower = (tok.clean || "").toLowerCase();
+                const isSavedWord = isVisible && cleanLower && savedWordsLower.has(cleanLower);
+
                 let chipClass = "dict-word-chip";
                 let chipText = maskWordForDifficulty(tok);
                 if (isMatched) {
@@ -436,6 +450,16 @@
                     ? "text-amber-600"
                     : "text-[#0a3d3b] hover:text-[#1eb8a6]";
 
+                const chipAction = isVisible
+                    ? `ListeningApp.lookupWordFromChip(${idx}, this)`
+                    : `ListeningApp.toggleWordEye(${idx})`;
+                const chipTitle = isVisible
+                    ? "Bấm để tra nghĩa & lưu vào bộ từ cá nhân"
+                    : "Bấm để hiện từ gợi ý";
+                const savedMark = isSavedWord
+                    ? '<span class="ml-1 inline-block text-[10px] text-emerald-700" title="Đã lưu vào bộ từ cá nhân">★</span>'
+                    : "";
+
                 return `
                     <div class="inline-flex flex-col items-center gap-1">
                         <button type="button"
@@ -448,9 +472,10 @@
                             </svg>
                         </button>
                         <button type="button"
-                                onclick="ListeningApp.toggleWordEye(${idx})"
-                                class="${chipClass} cursor-pointer">
-                            ${escapeHtml(chipText)}
+                                onclick="${chipAction}"
+                                title="${chipTitle}"
+                                class="${chipClass} cursor-pointer ${isVisible ? "hover:ring-2 hover:ring-[#1eb8a6]/40" : ""}">
+                            ${escapeHtml(chipText)}${savedMark}
                         </button>
                     </div>
                 `;
@@ -469,10 +494,355 @@
         const textEl = document.getElementById("dict-answer-text");
         const viEl = document.getElementById("dict-answer-vi");
         if (!seg || !box) return;
-        if (textEl) textEl.textContent = seg.text;
+        if (textEl) {
+            const words = (seg.text || "").split(/\s+/).filter(Boolean);
+            textEl.innerHTML = words
+                .map(function (w) {
+                    const clean = w.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
+                    if (!clean || !/[a-zA-Z]/.test(clean)) return escapeHtml(w);
+                    return `<span class="dict-answer-word rounded px-0.5 hover:bg-white/80 hover:text-[#0f5c58] cursor-pointer transition" data-word="${escapeHtml(clean)}" title="Bấm để tra nghĩa & lưu vào bộ từ cá nhân">${escapeHtml(w)}</span>`;
+                })
+                .join(" ");
+        }
         if (viEl) viEl.textContent = seg.translation || "";
         box.classList.remove("hidden");
     }
+
+    // ==================== WORD LOOKUP & SAVE TO PERSONAL DECK ====================
+    function posLabelVi(pos) {
+        const map = {
+            noun: "Danh từ",
+            n: "Danh từ",
+            verb: "Động từ",
+            v: "Động từ",
+            adj: "Tính từ",
+            adjective: "Tính từ",
+            adv: "Trạng từ",
+            adverb: "Trạng từ",
+            "phrasal verb": "Cụm động từ",
+            idiom: "Thành ngữ",
+            phrase: "Cụm từ",
+            prep: "Giới từ",
+            preposition: "Giới từ",
+            conjunction: "Liên từ"
+        };
+        return map[String(pos || "").trim().toLowerCase()] || "Từ vựng";
+    }
+
+    function closeVocabPopover() {
+        if (vocabPopoverEl) vocabPopoverEl.classList.add("hidden");
+        currentLookup = null;
+    }
+
+    function positionVocabPopover(rect) {
+        if (!vocabPopoverEl) return;
+        vocabPopoverEl.classList.remove("hidden");
+        const popW = vocabPopoverEl.offsetWidth || 365;
+        const popH = vocabPopoverEl.offsetHeight || 280;
+        const margin = 12;
+
+        let left = (window.innerWidth - popW) / 2;
+        let top = Math.max(margin, (window.innerHeight - popH) / 3);
+        if (rect && (rect.width > 0 || rect.height > 0)) {
+            left = rect.left + rect.width / 2 - popW / 2;
+            left = Math.max(margin, Math.min(left, window.innerWidth - popW - margin));
+            top = rect.bottom + 10;
+            if (top + popH > window.innerHeight - margin) {
+                top = Math.max(margin, rect.top - popH - 10);
+            }
+        }
+        vocabPopoverEl.style.left = `${Math.round(left)}px`;
+        vocabPopoverEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function buildDeckOptionsHtml() {
+        if (!customDecks.length) {
+            return `<option value="">Từ vựng đã lưu (tự tạo)</option>`;
+        }
+        return customDecks
+            .map(function (d) {
+                return `<option value="${escapeHtml(d.id)}" ${d.id === selectedDeckId ? "selected" : ""}>${escapeHtml(d.name)}</option>`;
+            })
+            .join("");
+    }
+
+    function renderVocabLoading(word, rect) {
+        if (!vocabPopoverEl) return;
+        vocabPopoverEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold ff-heading truncate">${escapeHtml(word)}</span>
+                <button type="button" onclick="ListeningApp.closeVocabPopover()" class="w-7 h-7 rounded-full hover:bg-[#f1f4f3] flex items-center justify-center ff-muted cursor-pointer" title="Đóng">✕</button>
+            </div>
+            <div class="flex items-center gap-2.5 py-2 text-xs font-semibold ff-body">
+                <span class="w-4 h-4 rounded-full border-2 border-[#1eb8a6] border-t-transparent animate-spin shrink-0"></span>
+                <span>Đang tra nghĩa theo ngữ cảnh câu nghe...</span>
+            </div>
+        `;
+        positionVocabPopover(rect);
+    }
+
+    function renderVocabManualForm(prefillWord, errorMsg, rect, feedback, prefillMeaning, prefillExample) {
+        if (!vocabPopoverEl) return;
+        const seg = currentSegment();
+        const wordVal = prefillWord || "";
+        const meaningVal = prefillMeaning || "";
+        const exampleVal = prefillExample !== undefined ? prefillExample : seg ? seg.text || "" : "";
+        const errHtml = errorMsg
+            ? `<p class="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">${escapeHtml(errorMsg)}</p>`
+            : "";
+        const fbHtml = feedback
+            ? `<p class="text-xs font-bold ${feedback.ok ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-red-600 bg-red-50 border-red-200"} border rounded-xl px-3 py-1.5">${escapeHtml(feedback.text)}</p>`
+            : "";
+
+        vocabPopoverEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold ff-heading">Lưu từ mới vào bộ từ cá nhân</span>
+                <button type="button" onclick="ListeningApp.closeVocabPopover()" class="w-7 h-7 rounded-full hover:bg-[#f1f4f3] flex items-center justify-center ff-muted cursor-pointer" title="Đóng (Esc)">✕</button>
+            </div>
+            ${errHtml}
+            <div class="space-y-2.5">
+                <div>
+                    <label class="block text-[11px] font-bold ff-muted mb-1">Từ hoặc cụm từ tiếng Anh</label>
+                    <div class="flex items-center gap-1.5">
+                        <input id="lv-manual-word" type="text" value="${escapeHtml(wordVal)}" placeholder="VD: figure out"
+                               class="ff-input flex-1 min-w-0 px-3 py-1.5 text-sm font-bold rounded-xl" />
+                        <button type="button" onclick="ListeningApp.lookupFromManualInput()"
+                                class="ff-pill-secondary px-3 py-1.5 text-xs shrink-0 cursor-pointer"
+                                title="Tự động tra nghĩa & phiên âm bằng AI">
+                            Tra AI
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold ff-muted mb-1">Nghĩa tiếng Việt</label>
+                    <input id="lv-manual-meaning" type="text" value="${escapeHtml(meaningVal)}" placeholder="Nhập nghĩa tiếng Việt..."
+                           class="ff-input w-full px-3 py-1.5 text-sm rounded-xl" />
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold ff-muted mb-1">Câu ví dụ (tuỳ chọn)</label>
+                    <input id="lv-manual-example" type="text" value="${escapeHtml(exampleVal)}" placeholder="Câu chứa từ này..."
+                           class="ff-input w-full px-3 py-1.5 text-xs rounded-xl" />
+                </div>
+                <div class="pt-1 flex items-center gap-2">
+                    <select id="lv-deck-select" onchange="ListeningApp.onChangeVocabDeck(this.value)"
+                            class="ff-input flex-1 min-w-0 px-2.5 py-1.5 text-xs font-semibold rounded-xl">
+                        ${buildDeckOptionsHtml()}
+                    </select>
+                    <button type="button" id="lv-save-manual-btn" onclick="ListeningApp.saveManualVocabWord()"
+                            class="ff-pill-primary px-3.5 py-1.5 text-xs shrink-0 cursor-pointer">
+                        + Lưu vào bộ từ
+                    </button>
+                </div>
+                ${fbHtml}
+            </div>
+        `;
+        if (rect) positionVocabPopover(rect);
+        const targetInput = document.getElementById(wordVal ? "lv-manual-meaning" : "lv-manual-word");
+        if (targetInput) targetInput.focus();
+    }
+
+    function renderVocabResult(res, rect, saveFeedback) {
+        if (!vocabPopoverEl) return;
+        currentLookup = res;
+
+        const deckKey = `${selectedDeckId || "__default__"}::${res.word.toLowerCase()}`;
+        const alreadySaved = savedWordKeys.has(deckKey);
+        const posTag = posLabelVi(res.part_of_speech);
+        const origBadge =
+            res.original && res.original.toLowerCase() !== res.word.toLowerCase()
+                ? `<span class="text-[11px] ff-muted font-medium">(${escapeHtml(res.original)})</span>`
+                : "";
+        const generalLine = res.general_meaning_vi
+            ? `<p class="text-xs ff-muted mt-1">Nghĩa khác: ${escapeHtml(res.general_meaning_vi)}</p>`
+            : "";
+        const defEnLine = res.definition_en
+            ? `<p class="text-xs ff-body leading-relaxed">${escapeHtml(res.definition_en)}</p>`
+            : "";
+        const seg = currentSegment();
+        const exampleEn = res.example_en || (seg ? seg.text : "");
+        const exampleVi = res.example_vi || (res.example_en ? "" : seg ? seg.translation : "");
+        const exampleBlock = exampleEn
+            ? `<div class="rounded-xl bg-[#faf9f6] border px-3 py-2 space-y-0.5" style="border-color: var(--ff-border);">
+                   <p class="text-xs font-semibold ff-heading leading-relaxed">${escapeHtml(exampleEn)}</p>
+                   ${exampleVi ? `<p class="text-[11.5px] ff-body leading-relaxed">${escapeHtml(exampleVi)}</p>` : ""}
+               </div>`
+            : "";
+        const feedbackBlock = saveFeedback
+            ? `<p class="text-xs font-bold ${saveFeedback.ok ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-red-600 bg-red-50 border-red-200"} border rounded-xl px-3 py-1.5">
+                   ${escapeHtml(saveFeedback.text)}
+               </p>`
+            : "";
+
+        const safeWordJs = escapeHtml(res.word).replace(/'/g, "\\'");
+
+        vocabPopoverEl.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-lg font-extrabold ff-heading leading-tight">${escapeHtml(res.word)}</span>
+                        ${origBadge}
+                        <button type="button"
+                                onclick="if (typeof window.speakWord === 'function') window.speakWord('${safeWordJs}')"
+                                class="w-7 h-7 rounded-full bg-[#eaf6f4] hover:bg-[#d5efea] text-[#0a3d3b] flex items-center justify-center text-xs transition cursor-pointer shrink-0"
+                                title="Nghe phát âm">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1 flex-wrap">
+                        ${res.phonetic ? `<span class="text-xs font-mono ff-muted">${escapeHtml(res.phonetic)}</span>` : ""}
+                        <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#eaf6f4] text-[#0a3d3b]">${escapeHtml(posTag)}</span>
+                    </div>
+                </div>
+                <button type="button"
+                        onclick="ListeningApp.closeVocabPopover()"
+                        class="w-7 h-7 rounded-full hover:bg-[#f1f4f3] flex items-center justify-center ff-muted cursor-pointer shrink-0"
+                        title="Đóng (Esc)">✕</button>
+            </div>
+
+            <div class="rounded-xl bg-[#eaf6f4]/75 border border-[#cdeae5] px-3 py-2">
+                <p class="text-sm font-extrabold text-[#0a3d3b] leading-snug">${escapeHtml(res.meaning_vi)}</p>
+                ${generalLine}
+            </div>
+
+            ${defEnLine}
+            ${exampleBlock}
+
+            <div class="pt-2.5 border-t space-y-2" style="border-color: var(--ff-border);">
+                <div class="flex items-center gap-2">
+                    <select id="lv-deck-select"
+                            onchange="ListeningApp.onChangeVocabDeck(this.value)"
+                            class="ff-input flex-1 min-w-0 px-2.5 py-1.5 text-xs font-semibold rounded-xl">
+                        ${buildDeckOptionsHtml()}
+                    </select>
+                    <button type="button"
+                            id="lv-save-word-btn"
+                            onclick="ListeningApp.saveCurrentLookupWord()"
+                            class="${alreadySaved ? "bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold" : "ff-pill-primary"} px-3.5 py-1.5 text-xs shrink-0 cursor-pointer transition">
+                        ${alreadySaved ? "✓ Đã lưu" : "+ Lưu vào bộ từ"}
+                    </button>
+                </div>
+                ${feedbackBlock}
+            </div>
+        `;
+        if (rect) positionVocabPopover(rect);
+    }
+
+    async function lookupWordForListening(rawWord, rect) {
+        const cleaned = String(rawWord || "")
+            .trim()
+            .replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "")
+            .replace(/\s+/g, " ");
+        if (!cleaned || cleaned.length > 75 || cleaned.split(" ").length > 7) return;
+        if (!/[a-zA-Z]/.test(cleaned)) return;
+
+        const seg = currentSegment();
+        const context = seg ? seg.text || cleaned : cleaned;
+        const cacheKey = `${cleaned.toLowerCase()}||${context.slice(0, 90).toLowerCase()}`;
+        if (lookupCache.has(cacheKey)) {
+            renderVocabResult(lookupCache.get(cacheKey), rect, null);
+            return;
+        }
+
+        const seq = ++lookupRequestSeq;
+        renderVocabLoading(cleaned, rect);
+
+        try {
+            const resp = await fetch("/reading/vocab/lookup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    text: cleaned,
+                    context: context,
+                    passage_title: boot.lessonTitle || "Luyện nghe chép chính tả"
+                })
+            });
+            const data = await resp.json();
+            if (seq !== lookupRequestSeq) return;
+            if (!resp.ok) {
+                renderVocabManualForm(
+                    cleaned,
+                    (data.error || "Không tra được tự động.") + " Bạn có thể nhập nghĩa rồi lưu ngay bên dưới.",
+                    rect,
+                    null
+                );
+                return;
+            }
+            lookupCache.set(cacheKey, data);
+            renderVocabResult(data, rect, null);
+        } catch (err) {
+            if (seq !== lookupRequestSeq) return;
+            renderVocabManualForm(
+                cleaned,
+                "Lỗi kết nối khi tra nghĩa. Bạn có thể nhập nghĩa rồi lưu ngay bên dưới.",
+                rect,
+                null
+            );
+        }
+    }
+
+    async function postSaveVocab(payload, onDone) {
+        try {
+            const resp = await fetch("/reading/vocab/save", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                onDone({ ok: false, text: data.error || "Không thể lưu từ." });
+                return;
+            }
+            if (Array.isArray(data.custom_decks)) {
+                customDecks = data.custom_decks;
+            }
+            if (data.deck_id) {
+                selectedDeckId = data.deck_id;
+            }
+            const lower = String(payload.word || "").trim().toLowerCase();
+            if (lower) {
+                savedWordKeys.add(`${selectedDeckId || "__default__"}::${lower}`);
+                savedWordsLower.add(lower);
+                if (currentLookup && currentLookup.original) {
+                    savedWordsLower.add(String(currentLookup.original).trim().toLowerCase());
+                }
+                renderDictationChips();
+            }
+            onDone({ ok: true, text: `✓ ${data.message}` });
+        } catch (err) {
+            onDone({ ok: false, text: "Lỗi kết nối khi lưu từ: " + err.message });
+        }
+    }
+
+    // Wire click & phrase-selection inside Dictation Answer Banner
+    const answerTextEl = document.getElementById("dict-answer-text");
+    if (answerTextEl) {
+        answerTextEl.addEventListener("mouseup", function () {
+            const sel = window.getSelection();
+            if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+            const text = sel.toString().trim();
+            if (!text) return;
+            const range = sel.getRangeAt(0);
+            if (!answerTextEl.contains(range.commonAncestorContainer)) return;
+            const rect = range.getBoundingClientRect();
+            lookupWordForListening(text, rect);
+        });
+        answerTextEl.addEventListener("click", function (e) {
+            const sel = window.getSelection();
+            if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+            const wordSpan = e.target.closest(".dict-answer-word");
+            if (!wordSpan) return;
+            const word = wordSpan.dataset.word || wordSpan.textContent;
+            lookupWordForListening(word, wordSpan.getBoundingClientRect());
+        });
+    }
+
+    // Close vocab popover when clicking outside
+    document.addEventListener("mousedown", function (e) {
+        if (!vocabPopoverEl || vocabPopoverEl.classList.contains("hidden")) return;
+        if (vocabPopoverEl.contains(e.target)) return;
+        if (e.target.closest(".dict-word-chip, .dict-answer-word")) return;
+        closeVocabPopover();
+    });
 
     function stopDictationVoice() {
         if (dictVoiceRec) {
@@ -894,6 +1264,7 @@
             if (idx < 0 || idx >= segments.length) return;
             if (isRecording) stopRecording();
             stopDictationVoice();
+            closeVocabPopover();
             currentIdx = idx;
             const seg = currentSegment();
             updateProgressUI();
@@ -1001,14 +1372,136 @@
             } else {
                 startRecording();
             }
+        },
+
+        lookupWordFromChip: function (wordIdx, el) {
+            const tok = targetTokens[wordIdx];
+            if (!tok) return;
+            const word = (tok.display || "").replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
+            if (!word) return;
+            const rect = el ? el.getBoundingClientRect() : null;
+            lookupWordForListening(word, rect);
+        },
+
+        openManualVocabModal: function (el) {
+            const rect = el ? el.getBoundingClientRect() : null;
+            // Pre-fill if user highlighted text in the page or typed a word
+            let prefill = "";
+            const sel = window.getSelection ? window.getSelection().toString().trim() : "";
+            if (sel && sel.length <= 60 && /[a-zA-Z]/.test(sel)) {
+                prefill = sel;
+            }
+            renderVocabManualForm(prefill, "", rect, null);
+        },
+
+        lookupFromManualInput: function () {
+            const input = document.getElementById("lv-manual-word");
+            const val = input ? input.value.trim() : "";
+            if (!val) {
+                if (input) input.focus();
+                return;
+            }
+            const rect = vocabPopoverEl ? vocabPopoverEl.getBoundingClientRect() : null;
+            lookupWordForListening(val, rect);
+        },
+
+        onChangeVocabDeck: function (deckId) {
+            selectedDeckId = deckId;
+            if (currentLookup) {
+                renderVocabResult(currentLookup, null, null);
+            }
+        },
+
+        saveCurrentLookupWord: async function () {
+            const res = currentLookup;
+            if (!res) return;
+            const btn = document.getElementById("lv-save-word-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Đang lưu...";
+            }
+            const seg = currentSegment();
+            await postSaveVocab(
+                {
+                    deck_id: selectedDeckId || "",
+                    word: res.word,
+                    phonetic: res.phonetic || "",
+                    part_of_speech: res.part_of_speech || "phrase",
+                    meaning: res.meaning_vi,
+                    example: res.example_en || (seg ? seg.text : ""),
+                    example_translation: res.example_vi || (res.example_en ? "" : seg ? seg.translation : ""),
+                    notes: res.definition_en || ""
+                },
+                function (feedback) {
+                    renderVocabResult(res, null, feedback);
+                }
+            );
+        },
+
+        saveManualVocabWord: async function () {
+            const wordEl = document.getElementById("lv-manual-word");
+            const meaningEl = document.getElementById("lv-manual-meaning");
+            const exampleEl = document.getElementById("lv-manual-example");
+            const word = wordEl ? wordEl.value.trim() : "";
+            const meaning = meaningEl ? meaningEl.value.trim() : "";
+            const example = exampleEl ? exampleEl.value.trim() : "";
+            if (!word || !meaning) {
+                renderVocabManualForm(
+                    word,
+                    "",
+                    null,
+                    {
+                        ok: false,
+                        text: "Vui lòng nhập đầy đủ từ tiếng Anh và nghĩa tiếng Việt."
+                    },
+                    meaning,
+                    example
+                );
+                return;
+            }
+            const btn = document.getElementById("lv-save-manual-btn");
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "Đang lưu...";
+            }
+            const seg = currentSegment();
+            await postSaveVocab(
+                {
+                    deck_id: selectedDeckId || "",
+                    word: word,
+                    phonetic: "",
+                    part_of_speech: word.includes(" ") ? "phrase" : "noun",
+                    meaning: meaning,
+                    example: example,
+                    example_translation: seg && example === seg.text ? seg.translation || "" : "",
+                    notes: ""
+                },
+                function (feedback) {
+                    if (feedback.ok) {
+                        renderVocabManualForm("", "", null, feedback);
+                    } else {
+                        renderVocabManualForm(word, "", null, feedback, meaning, example);
+                    }
+                }
+            );
+        },
+
+        closeVocabPopover: function () {
+            closeVocabPopover();
         }
     };
 
     // Global keyboard shortcuts (never steal typing inside textarea/inputs!)
     document.addEventListener("keydown", function (e) {
-        const tag = (e.target && e.target.tagName) || "";
+        if (e.key === "Escape") {
+            closeVocabPopover();
+            return;
+        }
 
-        if (e.key === "Tab" && !e.shiftKey) {
+        const tag = (e.target && e.target.tagName) || "";
+        const inPopover = vocabPopoverEl && vocabPopoverEl.contains(e.target);
+
+        if (e.key === "Tab" && !e.shiftKey && !inPopover) {
             e.preventDefault();
             playCurrentSegment();
             return;

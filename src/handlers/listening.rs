@@ -197,11 +197,29 @@ pub async fn lesson_view(
         "dictation".to_string()
     };
 
+    let lesson_title_json = serde_json::to_string(&lesson.title)
+        .unwrap_or_else(|_| "\"\"".to_string())
+        .replace("</", "<\\/");
     let segments_json = serde_json::to_string(&lesson.segments)
         .unwrap_or_else(|_| "[]".to_string())
         .replace("</", "<\\/");
     let completed_json = serde_json::to_string(&lesson.completed_indices)
         .unwrap_or_else(|_| "[]".to_string());
+
+    let custom_decks: Vec<serde_json::Value> = state
+        .repo
+        .list_custom_decks()
+        .into_iter()
+        .map(|d| {
+            serde_json::json!({
+                "id": d.id.to_string(),
+                "name": d.name
+            })
+        })
+        .collect();
+    let custom_decks_json = serde_json::to_string(&custom_decks)
+        .unwrap_or_else(|_| "[]".to_string())
+        .replace("</", "<\\/");
 
     let ai_configured = state.listening.effective_gemini_key().is_some();
 
@@ -209,8 +227,10 @@ pub async fn lesson_view(
         active_nav: "listening",
         lesson,
         initial_mode,
+        lesson_title_json,
         segments_json,
         completed_json,
+        custom_decks_json,
         ai_configured,
     }))
 }

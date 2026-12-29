@@ -199,8 +199,10 @@ pub struct ListeningLessonTemplate {
     pub active_nav: &'static str,
     pub lesson: ListeningLesson,
     pub initial_mode: String,
+    pub lesson_title_json: String,
     pub segments_json: String,
     pub completed_json: String,
+    pub custom_decks_json: String,
     pub ai_configured: bool,
 }
 

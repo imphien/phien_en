@@ -153,6 +153,12 @@
                         Lặp: Tắt
                     </button>
 
+                    <button type="button" onclick="ListeningApp.openManualVocabModal(this)"
+                            title="Tra nghĩa & thêm từ mới vào bộ từ cá nhân"
+                            class="rounded-full bg-[#eaf6f4] border border-[#cdeae5] px-3 py-1 text-xs font-extrabold text-[#0a3d3b] hover:bg-[#d5eeea] transition cursor-pointer">
+                        + Lưu từ
+                    </button>
+
                     <button type="button" onclick="ListeningApp.resetDictation()"
                             class="rounded-full px-3 py-1 text-xs font-bold ff-muted hover:text-[#0a3d3b] hover:bg-[#f1f4f3] transition cursor-pointer">
                         Làm lại
@@ -190,12 +196,15 @@
 
             <!-- Completion / Full Answer Banner -->
             <div id="dict-answer-box" class="hidden rounded-2xl ff-mint-panel p-4">
-                <div id="dict-answer-text" class="text-base font-extrabold ff-heading"></div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-[#0e6b5c]">Đáp án câu · Bấm từ hoặc bôi đen cụm từ để lưu</span>
+                </div>
+                <div id="dict-answer-text" class="text-base font-extrabold ff-heading leading-relaxed select-text"></div>
                 <div id="dict-answer-vi" class="mt-1 text-xs ff-body"></div>
             </div>
 
             <p class="text-xs ff-body">
-                Các từ được tiết lộ sẽ bị tính là gợi ý và ảnh hưởng đến điểm số của bạn. <span class="ff-muted">(Phím Tab: nghe lại)</span>
+                Bấm vào <strong class="text-[#0a3d3b]">từ đã hiện</strong> để tra nghĩa &amp; lưu vào bộ từ cá nhân. <span class="ff-muted">(Phím Tab: nghe lại)</span>
             </p>
 
             <!-- 2 Full-Width Stacked Buttons (matching screenshot) -->
@@ -288,20 +297,28 @@
     </section>
 </div>
 
+<!-- Floating Word Lookup & Save-to-Personal-Deck Popover -->
+<div id="listening-vocab-popover"
+     class="hidden fixed z-50 w-[340px] sm:w-[375px] max-w-[calc(100vw-24px)] rounded-2xl bg-white border shadow-2xl p-4 space-y-3"
+     style="border-color: var(--ff-mint-border); box-shadow: 0 20px 45px -15px rgba(10, 61, 59, 0.22);">
+</div>
+
 <!-- Boot Data for Listening Engine -->
 <script id="listening-boot-data" type="application/json">
 {
     "lessonId": "{{ lesson.id }}",
+    "lessonTitle": {{ lesson_title_json|safe }},
     "youtubeId": "{{ lesson.youtube_id }}",
     "initialMode": "{{ initial_mode }}",
     "aiConfigured": {{ ai_configured }},
     "segments": {{ segments_json|safe }},
-    "completedIndices": {{ completed_json|safe }}
+    "completedIndices": {{ completed_json|safe }},
+    "customDecks": {{ custom_decks_json|safe }}
 }
 </script>
 {% endblock %}
 
 {% block scripts %}
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="/static/js/listening.js?v=4"></script>
+<script src="/static/js/listening.js?v=5"></script>
 {% endblock %}
