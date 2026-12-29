@@ -87,30 +87,69 @@
         window.onYouTubeIframeAPIReady();
     }
 
-    function segmentStartWithCushion(seg) {
-        return Math.max(0, (Number(seg.start_sec) || 0) - 0.12);
+    function segmentStartWithCushion(seg, prevSeg) {
+        const start = Number(seg.start_sec) || 0;
+        let cushion = 0.15;
+        if (prevSeg) {
+            const prevEnd = Number(prevSeg.end_sec) || 0;
+            const gap = start - prevEnd;
+            if (gap >= 0 && gap < 0.15) {
+                cushion = Math.max(0.08, gap * 0.5);
+            }
+        }
+        return Math.max(0, start - cushion);
     }
 
-    function segmentEndWithCushion(seg) {
+    function segmentEndWithCushion(seg, nextSeg) {
         const start = Number(seg.start_sec) || 0;
         const end = Number(seg.end_sec) || start + 2.0;
-        return Math.max(start + 0.8, end + 0.18);
+        // YouTube IFrame audio buffer + rounded timestamps can lag by 0.35s–0.65s.
+        // Give enough tail cushion so the final 1–2 words finish cleanly without being cut off.
+        let targetEnd = end + 0.45;
+        if (nextSeg) {
+            const nextStart = Number(nextSeg.start_sec) || 0;
+            if (nextStart > end) {
+                const gap = nextStart - end;
+                if (gap >= 0.45) {
+                    targetEnd = end + Math.min(0.65, gap - 0.05);
+                } else {
+                    targetEnd = Math.min(nextStart + 0.25, end + 0.38);
+                }
+            } else {
+                targetEnd = end + 0.35;
+            }
+        } else {
+            targetEnd = end + 0.7;
+        }
+        return Math.max(start + 0.9, targetEnd);
+    }
+
+    function currentBounds() {
+        const seg = segments[currentIdx] || null;
+        if (!seg) return null;
+        const prevSeg = currentIdx > 0 ? segments[currentIdx - 1] : null;
+        const nextSeg = currentIdx + 1 < segments.length ? segments[currentIdx + 1] : null;
+        return {
+            seg: seg,
+            targetStart: segmentStartWithCushion(seg, prevSeg),
+            targetEnd: segmentEndWithCushion(seg, nextSeg)
+        };
     }
 
     function startSegmentWatch() {
         stopSegmentWatch();
         pollTimer = setInterval(function () {
             if (!ytPlayer || !ytReady) return;
-            const seg = currentSegment();
-            if (!seg) return;
+            const bounds = currentBounds();
+            if (!bounds) return;
 
             // Never pause while YouTube is still buffering or seeking!
             const playerState = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
             if (playerState !== YT.PlayerState.PLAYING) return;
 
             const now = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
-            const targetStart = segmentStartWithCushion(seg);
-            const targetEnd = segmentEndWithCushion(seg);
+            const targetStart = bounds.targetStart;
+            const targetEnd = bounds.targetEnd;
 
             // Wait until the asynchronous seekTo() actually lands inside this segment before arming auto-pause
             if (!seekConfirmed) {
@@ -145,11 +184,11 @@
     }
 
     function playCurrentSegment() {
-        const seg = currentSegment();
-        if (!seg) return;
+        const bounds = currentBounds();
+        if (!bounds) return;
         stopSegmentWatch();
         if (ytPlayer && ytReady) {
-            const targetStart = segmentStartWithCushion(seg);
+            const targetStart = bounds.targetStart;
             seekConfirmed = false;
             seekGraceUntil = Date.now() + 1500;
             ytPlayer.setPlaybackRate(playbackRate);
@@ -157,7 +196,7 @@
             ytPlayer.playVideo();
             startSegmentWatch();
         } else if (window.speakWord) {
-            window.speakWord(seg.text);
+            window.speakWord(bounds.seg.text);
         }
     }
 
@@ -171,11 +210,11 @@
             ytPlayer.pauseVideo();
             stopSegmentWatch();
         } else {
-            const seg = currentSegment();
-            if (seg) {
+            const bounds = currentBounds();
+            if (bounds) {
                 const now = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
-                const targetStart = segmentStartWithCushion(seg);
-                const targetEnd = segmentEndWithCushion(seg);
+                const targetStart = bounds.targetStart;
+                const targetEnd = bounds.targetEnd;
                 if (now < targetStart - 0.3 || now >= targetEnd - 0.2) {
                     seekConfirmed = false;
                     seekGraceUntil = Date.now() + 1500;

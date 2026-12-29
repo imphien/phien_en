@@ -345,22 +345,23 @@ async fn transcribe_youtube_with_gemini(
     };
     let video_url = format!("https://www.youtube.com/watch?v={video_id}");
 
-    let prompt = r#"Listen carefully to the spoken English in this YouTube video and transcribe it verbatim into individual sentences for an English dictation & shadowing exercise.
+    let prompt = r#"Listen carefully to the spoken English in this YouTube video and transcribe it verbatim into individual complete sentences for an English dictation & shadowing exercise.
 
 RULES:
-1. Split strictly by natural complete sentences (ending in `.`, `?`, or `!`) — 1 short/medium sentence per segment (ideal 5 to 22 words).
-2. Use EXACT `"MM:SS"` timestamp strings for `"start"` and `"end"` matching the video clock (for example: `"00:04"`, `"00:58"`, `"01:03"`, `"02:15"` — 1 minute 3 seconds MUST be `"01:03"`!). Timestamps MUST move strictly forward in chronological order.
-3. `text`: exact verbatim English spoken sentence with proper punctuation and capitalization (omit `[music]` tags and `>>` arrows).
-4. `translation`: natural concise Vietnamese translation of that sentence.
-5. NEVER repeat the same sentence twice or loop back to earlier timestamps. Each spoken sentence must appear ONLY ONCE.
-6. Transcribe up to the first 50 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
+1. Split strictly by natural COMPLETE grammatical sentences (ending in `.`, `?`, or `!`) — 1 complete sentence per segment (ideal 5 to 24 words). NEVER break a sentence in the middle or leave 1-4 trailing words as a separate fragment.
+2. Use precise `"MM:SS.s"` timestamp strings (tenths of a second) for `"start"` and `"end"` matching the video clock (for example: `"00:04.2"`, `"00:58.6"`, `"01:03.4"`, `"02:15.8"` — 1 minute 3.4 seconds MUST be `"01:03.4"`!).
+3. IMPORTANT TIMING: `"end"` MUST be slightly AFTER the very last word of that sentence finishes being spoken (never round down or cut off the last 1-2 words!). Timestamps MUST move strictly forward in chronological order.
+4. `text`: exact verbatim English spoken sentence with proper punctuation and capitalization (omit `[music]` tags and `>>` arrows).
+5. `translation`: natural concise Vietnamese translation of that sentence.
+6. NEVER repeat the same sentence twice or loop back to earlier timestamps. Each spoken sentence must appear ONLY ONCE.
+7. Transcribe up to the first 50 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
 
 Return ONLY valid JSON:
 {
   "segments": [
     {
-      "start": "00:01",
-      "end": "00:04",
+      "start": "00:01.0",
+      "end": "00:04.6",
       "text": "Example spoken English sentence.",
       "translation": "Câu tiếng Việt dịch sát nghĩa."
     }
@@ -488,6 +489,7 @@ Return ONLY valid JSON:
         });
     }
     let segments = deduplicate_segments(segments);
+    let segments = merge_broken_fragments_and_refine_timings(segments, Some(max_dur));
     Ok(segments)
 }
 
@@ -676,7 +678,7 @@ fn parse_json3_captions(json: &Value) -> Vec<ListeningSegment> {
             continue;
         };
 
-        let mut block_words: Vec<TimedWord> = Vec::new();
+        let mut raw_pieces: Vec<(f64, Vec<String>)> = Vec::new();
         for seg in segs {
             let Some(piece) = seg.get("utf8").and_then(Value::as_str) else {
                 continue;
@@ -687,16 +689,13 @@ fn parse_json3_captions(json: &Value) -> Vec<ListeningSegment> {
             }
             let offset_ms = seg.get("tOffsetMs").and_then(Value::as_f64).unwrap_or(0.0);
             let w_start = ((start_ms + offset_ms) / 1000.0).max(0.0);
-            let w_end = ((start_ms + dur_ms.max(800.0)) / 1000.0).max(w_start + 0.35);
-
-            for token in cleaned.split_whitespace() {
-                block_words.push(TimedWord {
-                    start_sec: w_start,
-                    end_sec: w_end,
-                    text: token.to_string(),
-                });
+            let tokens: Vec<String> = cleaned.split_whitespace().map(ToString::to_string).collect();
+            if !tokens.is_empty() {
+                raw_pieces.push((w_start, tokens));
             }
         }
+        let block_end = ((start_ms + dur_ms.max(800.0)) / 1000.0).max(0.5);
+        let block_words = expand_timed_pieces(&raw_pieces, block_end);
         append_deduped_words(&mut words, block_words);
     }
 
@@ -738,7 +737,7 @@ fn parse_xml_captions(xml: &str) -> Vec<ListeningSegment> {
             let p_end_sec = ((p_start_ms + p_dur_ms.max(800.0)) / 1000.0).max(0.5);
 
             if body.contains("<s") {
-                let mut block_words: Vec<TimedWord> = Vec::new();
+                let mut raw_pieces: Vec<(f64, Vec<String>)> = Vec::new();
                 let mut s_cursor = 0;
                 while let Some(rel_s) = body[s_cursor..].find("<s") {
                     let s_tag_start = s_cursor + rel_s;
@@ -758,14 +757,13 @@ fn parse_xml_captions(xml: &str) -> Vec<ListeningSegment> {
                         .unwrap_or(0.0);
                     let w_start = ((p_start_ms + offset_ms) / 1000.0).max(0.0);
                     let cleaned = clean_caption_text(&decode_html_entities(s_body));
-                    for tok in cleaned.split_whitespace() {
-                        block_words.push(TimedWord {
-                            start_sec: w_start,
-                            end_sec: p_end_sec.max(w_start + 0.35),
-                            text: tok.to_string(),
-                        });
+                    let tokens: Vec<String> =
+                        cleaned.split_whitespace().map(ToString::to_string).collect();
+                    if !tokens.is_empty() {
+                        raw_pieces.push((w_start, tokens));
                     }
                 }
+                let block_words = expand_timed_pieces(&raw_pieces, p_end_sec);
                 append_deduped_words(&mut words, block_words);
             } else {
                 let cleaned = clean_caption_text(&decode_html_entities(body));
@@ -864,6 +862,32 @@ fn append_deduped_words(acc: &mut Vec<TimedWord>, block: Vec<TimedWord>) {
     acc.extend(block.into_iter().skip(skip));
 }
 
+/// Expands `(start_sec, tokens)` pieces inside one caption event into individual `TimedWord`s.
+/// If a single `<s>` / `utf8` piece holds multiple words, interpolates each word's timestamp
+/// across `[piece_start, next_piece_start]` so sentence splits inside a piece never clamp back to `piece_start`.
+fn expand_timed_pieces(pieces: &[(f64, Vec<String>)], block_end: f64) -> Vec<TimedWord> {
+    let mut out = Vec::new();
+    for i in 0..pieces.len() {
+        let (start, ref tokens) = pieces[i];
+        let next_start = pieces.get(i + 1).map(|(ns, _)| *ns);
+        let piece_end = match next_start {
+            Some(ns) if ns > start + 0.08 => ns,
+            _ => block_end.max(start + (tokens.len() as f64) * 0.35),
+        };
+        if tokens.len() == 1 {
+            out.push(TimedWord {
+                start_sec: start,
+                end_sec: piece_end.max(start + 0.35),
+                text: tokens[0].clone(),
+            });
+        } else {
+            let refs: Vec<&str> = tokens.iter().map(String::as_str).collect();
+            push_interpolated_tokens(&mut out, &refs, start, piece_end);
+        }
+    }
+    out
+}
+
 fn push_interpolated_tokens(words: &mut Vec<TimedWord>, tokens: &[&str], start: f64, end: f64) {
     if tokens.is_empty() {
         return;
@@ -881,16 +905,22 @@ fn push_interpolated_tokens(words: &mut Vec<TimedWord>, tokens: &[&str], start: 
     }
 }
 
-/// Groups timed words into sentences strictly separated by sentence-ending punctuation (`.`, `?`, `!`).
+fn estimate_word_spoken_sec(word: &str) -> f64 {
+    let alpha_len = word.chars().filter(|c| c.is_ascii_alphanumeric()).count();
+    ((alpha_len as f64) * 0.068 + 0.18).clamp(0.36, 0.85)
+}
+
+/// Groups timed words into complete sentences separated by sentence-ending punctuation (`.`, `?`, `!`),
+/// avoiding mid-sentence cuts that leave 1–4 trailing words orphaned and protecting the final word's audio tail.
 fn build_period_split_sentences(mut words: Vec<TimedWord>) -> Vec<ListeningSegment> {
     if words.is_empty() {
         return Vec::new();
     }
 
-    // Refine each word's end_sec to not overshoot the next word's start_sec
+    // Refine each word's end_sec to not overshoot the next word's start_sec while keeping a natural minimum duration
     for i in 0..words.len().saturating_sub(1) {
         let next_start = words[i + 1].start_sec;
-        if next_start > words[i].start_sec + 0.05 {
+        if next_start > words[i].start_sec + 0.08 {
             words[i].end_sec = next_start;
         }
     }
@@ -905,17 +935,58 @@ fn build_period_split_sentences(mut words: Vec<TimedWord>) -> Vec<ListeningSegme
             cur_start = w.start_sec;
         }
         cur_words.push(w.text.clone());
-        cur_end = w.end_sec.max(cur_start + 0.6);
+        let min_finish = w.start_sec + estimate_word_spoken_sec(&w.text);
+        cur_end = w.end_sec.max(min_finish).max(cur_start + 0.6);
 
-        let next_start = words.get(idx + 1).map(|nw| nw.start_sec);
-        let big_pause = next_start.map_or(false, |ns| ns - w.start_sec > 3.5);
-        let ends_here = is_sentence_ender(&w.text) || big_pause || cur_words.len() >= 28;
+        let next_word = words.get(idx + 1);
+        let next_start = next_word.map(|nw| nw.start_sec);
+
+        // Look ahead to see if a real sentence ending is just 1–6 words away
+        let dist_to_ender = (1..=6).find(|&offset| {
+            words.get(idx + offset).map_or(false, |fw| {
+                let after_fw = words.get(idx + offset + 1).map(|nw| nw.text.as_str());
+                is_sentence_ender_with_next(&fw.text, after_fw)
+            })
+        });
+
+        let real_ender =
+            is_sentence_ender_with_next(&w.text, next_word.map(|nw| nw.text.as_str()));
+
+        let remaining_total = words.len().saturating_sub(idx + 1);
+        let near_transcript_end = remaining_total > 0 && remaining_total <= 5;
+
+        // Only split on a long silence pause if we already have a meaningful phrase AND
+        // we aren't leaving just 1–3 words dangling before the real period (or transcript end)
+        let big_pause = next_start.map_or(false, |ns| ns - w.start_sec > 4.2)
+            && cur_words.len() >= 4
+            && !near_transcript_end
+            && dist_to_ender.map_or(true, |d| d > 3);
+
+        // Soft split very long unpunctuated runs at a clause comma, or hard-split at >= 32 words
+        // ONLY when a real sentence ending (or transcript end) is NOT within the next 5–6 words
+        let is_clause_break = (w.text.ends_with(',') || w.text.ends_with(';') || w.text.ends_with(':'))
+            && cur_words.len() >= 18
+            && !near_transcript_end
+            && dist_to_ender.map_or(true, |d| d >= 5);
+        let too_long_no_near_end =
+            cur_words.len() >= 32 && !near_transcript_end && dist_to_ender.is_none();
+        let extreme_hard_cap = cur_words.len() >= 42;
+
+        let ends_here = real_ender || big_pause || is_clause_break || too_long_no_near_end || extreme_hard_cap;
 
         if ends_here {
-            // Give a small natural tail cushion without spilling into the next sentence
+            // Protect the final word's spoken duration: never clamp back onto `w.start_sec`!
             let padded_end = match next_start {
-                Some(ns) if ns > cur_start + 0.4 => cur_end.min(ns + 0.08).max(cur_start + 0.6),
-                _ => cur_end + 0.25,
+                Some(ns) if ns > w.start_sec + 0.25 => {
+                    let target = cur_end.max(min_finish);
+                    if ns >= target {
+                        target.min(ns).max(cur_start + 0.7)
+                    } else {
+                        // Next word timestamp is slightly tight; allow natural finish up to ns + 0.18s
+                        target.min(ns + 0.18).max(cur_start + 0.7)
+                    }
+                }
+                _ => cur_end.max(min_finish) + 0.45,
             };
             sentences.push(ListeningSegment {
                 index: sentences.len(),
@@ -932,13 +1003,14 @@ fn build_period_split_sentences(mut words: Vec<TimedWord>) -> Vec<ListeningSegme
         sentences.push(ListeningSegment {
             index: sentences.len(),
             start_sec: (cur_start * 100.0).round() / 100.0,
-            end_sec: ((cur_end + 0.25) * 100.0).round() / 100.0,
+            end_sec: ((cur_end + 0.5) * 100.0).round() / 100.0,
             text: cur_words.join(" "),
             translation: String::new(),
         });
     }
 
-    deduplicate_segments(sentences)
+    let deduped = deduplicate_segments(sentences);
+    merge_broken_fragments_and_refine_timings(deduped, None)
 }
 
 fn normalize_sentence_for_dedup(text: &str) -> String {
@@ -1046,7 +1118,159 @@ fn deduplicate_segments(raw: Vec<ListeningSegment>) -> Vec<ListeningSegment> {
     cleaned
 }
 
-fn is_sentence_ender(token: &str) -> bool {
+fn ends_with_terminal_punct(text: &str) -> bool {
+    let trimmed = text
+        .trim()
+        .trim_end_matches(|c| c == '"' || c == '\'' || c == ')' || c == ']');
+    trimmed.ends_with('.') || trimmed.ends_with('?') || trimmed.ends_with('!')
+}
+
+fn starts_lowercase_word(text: &str) -> bool {
+    text.trim()
+        .trim_start_matches(|c: char| c == '"' || c == '\'' || c == '(' || c == '[' || c == '-' || c == '—')
+        .chars()
+        .next()
+        .map_or(false, |c| c.is_ascii_lowercase())
+}
+
+fn is_standalone_short_utterance(text: &str) -> bool {
+    let norm = normalize_sentence_for_dedup(text);
+    matches!(
+        norm.as_str(),
+        "yes"
+            | "no"
+            | "yeah"
+            | "yep"
+            | "nope"
+            | "ok"
+            | "okay"
+            | "sure"
+            | "right"
+            | "exactly"
+            | "really"
+            | "hello"
+            | "hi"
+            | "hey"
+            | "bye"
+            | "goodbye"
+            | "thanks"
+            | "thank you"
+            | "wait"
+            | "stop"
+            | "why"
+            | "what"
+            | "how"
+            | "welcome"
+            | "awesome"
+            | "great"
+            | "perfect"
+            | "exactly right"
+            | "of course"
+            | "all right"
+            | "let s go"
+            | "lets go"
+            | "good morning"
+            | "good afternoon"
+            | "good evening"
+            | "good night"
+    )
+}
+
+/// Merges mid-sentence fragments (e.g. a segment not ending in `.`/`?`/`!`, or a 1–3 word trailing
+/// fragment split off from its parent sentence) and pads tight `end_sec` timestamps so the last
+/// 1–2 spoken words are never cut off early.
+fn merge_broken_fragments_and_refine_timings(
+    raw: Vec<ListeningSegment>,
+    max_duration: Option<f64>,
+) -> Vec<ListeningSegment> {
+    if raw.is_empty() {
+        return raw;
+    }
+
+    // Pass 1: Merge mid-sentence splits and tiny trailing continuation fragments
+    let mut merged: Vec<ListeningSegment> = Vec::with_capacity(raw.len());
+    for seg in raw {
+        if let Some(prev) = merged.last_mut() {
+            let prev_words = prev.text.split_whitespace().count();
+            let cur_words = seg.text.split_whitespace().count();
+            let combined_words = prev_words + cur_words;
+            let gap = seg.start_sec - prev.end_sec;
+
+            let prev_incomplete = !ends_with_terminal_punct(&prev.text);
+            let cur_starts_lower = starts_lowercase_word(&seg.text);
+            let cur_is_tiny_tail =
+                cur_words <= 3 && !is_standalone_short_utterance(&seg.text);
+
+            let should_merge = combined_words <= 34
+                && gap <= 2.5
+                && (
+                    // Previous segment clearly stopped mid-sentence without terminal punctuation
+                    (prev_incomplete && (cur_words <= 8 || cur_starts_lower || gap <= 1.2))
+                    // Current segment is a continuation starting in lowercase (e.g. "in the morning.")
+                    || (cur_starts_lower && cur_words <= 6 && gap <= 1.5)
+                    // Current segment is a tiny 1–3 word orphan right after previous sentence with tiny gap
+                    || (cur_is_tiny_tail && prev_incomplete)
+                );
+
+            if should_merge {
+                prev.text = format!("{} {}", prev.text.trim(), seg.text.trim());
+                prev.end_sec = prev.end_sec.max(seg.end_sec);
+                if !seg.translation.trim().is_empty() {
+                    if prev.translation.trim().is_empty() {
+                        prev.translation = seg.translation;
+                    } else {
+                        prev.translation =
+                            format!("{} {}", prev.translation.trim(), seg.translation.trim());
+                    }
+                }
+                continue;
+            }
+        }
+        merged.push(seg);
+    }
+
+    // Pass 2: Smooth tight `end_sec` values (e.g. whole-second Gemini timestamps rounded down)
+    let len = merged.len();
+    for i in 0..len {
+        merged[i].index = i;
+        let next_start = if i + 1 < len {
+            Some(merged[i + 1].start_sec)
+        } else {
+            None
+        };
+
+        let last_word = merged[i].text.split_whitespace().last().unwrap_or("");
+        let tail_hint = estimate_word_spoken_sec(last_word);
+
+        if let Some(ns) = next_start {
+            let gap = ns - merged[i].end_sec;
+            if gap > 0.05 && gap <= 0.95 {
+                // Extend slightly into the trailing silence so whole-second rounding never clips the last word
+                let ext = (gap * 0.65).clamp(0.15, tail_hint.min(0.55));
+                merged[i].end_sec = (merged[i].end_sec + ext).min(ns - 0.05).max(merged[i].end_sec);
+            }
+        } else {
+            // Final sentence in video: ensure generous tail so last word finishes
+            merged[i].end_sec += 0.35;
+        }
+
+        if let Some(max_d) = max_duration {
+            if merged[i].end_sec > max_d {
+                merged[i].end_sec = max_d;
+            }
+        }
+
+        if merged[i].end_sec < merged[i].start_sec + 0.8 {
+            merged[i].end_sec = merged[i].start_sec + 0.8;
+        }
+        merged[i].start_sec = (merged[i].start_sec * 100.0).round() / 100.0;
+        merged[i].end_sec = (merged[i].end_sec * 100.0).round() / 100.0;
+    }
+
+    merged
+}
+
+fn is_sentence_ender_with_next(token: &str, next_token: Option<&str>) -> bool {
     let stripped = token.trim_end_matches(|c| c == '"' || c == '\'' || c == ')' || c == ']');
     if stripped.ends_with('?') || stripped.ends_with('!') {
         return true;
@@ -1054,11 +1278,25 @@ fn is_sentence_ender(token: &str) -> bool {
     if !stripped.ends_with('.') {
         return false;
     }
-    // Avoid splitting on common abbreviations like Mr., Dr., St., U.S.
+    // Ellipsis ("..." or ".."): do NOT split mid-thought if the next word continues in lowercase
+    if stripped.ends_with("..") {
+        if let Some(nt) = next_token {
+            if starts_lowercase_word(nt) {
+                return false;
+            }
+        }
+    }
+    // Numbered list item like "1.", "2.", "10."
+    let without_dot = &stripped[..stripped.len() - 1];
+    if !without_dot.is_empty() && without_dot.chars().all(|c| c.is_ascii_digit()) {
+        return false;
+    }
+    // Avoid splitting on common abbreviations like Mr., Dr., St., U.S., No., Inc., Jan.
     let lower = stripped.to_ascii_lowercase();
     let abbrevs = [
         "mr.", "mrs.", "ms.", "dr.", "prof.", "sr.", "jr.", "st.", "vs.", "etc.", "e.g.", "i.e.",
-        "u.s.", "u.k.", "a.m.", "p.m.",
+        "u.s.", "u.s.a.", "u.k.", "a.m.", "p.m.", "no.", "vol.", "ch.", "fig.", "inc.", "ltd.",
+        "co.", "jan.", "feb.", "mar.", "apr.", "aug.", "sep.", "sept.", "oct.", "nov.", "dec.",
     ];
     if abbrevs.contains(&lower.as_str()) {
         return false;
