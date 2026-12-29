@@ -25,47 +25,39 @@
           action="/writing/create"
           onsubmit="const b=document.getElementById('writing-gen-btn'); if(b){ b.disabled=true; b.textContent='AI đang tạo...'; }"
           class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            <div class="sm:col-span-5">
-                <input id="writing-topic-input"
-                       type="text"
-                       name="topic"
-                       required
-                       value="{{ prefill_topic }}"
-                       placeholder="VD: Du lịch Nhật Bản, Phỏng vấn, Đặt món..."
-                       class="ff-input w-full px-4 py-3 text-sm" />
-            </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+            <input id="writing-topic-input"
+                   type="text"
+                   name="topic"
+                   required
+                   value="{{ prefill_topic }}"
+                   placeholder="VD: Du lịch Nhật Bản, Phỏng vấn, Đặt món..."
+                   class="ff-input flex-1 min-w-0 px-4 py-3 text-sm" />
 
-            <div class="sm:col-span-2">
-                <select name="style" class="ff-input w-full px-3 py-3 text-sm font-semibold">
+            <div class="grid grid-cols-3 sm:flex items-center gap-2.5 shrink-0">
+                <select name="style" class="ff-input w-full sm:w-36 px-3.5 py-3 text-sm font-semibold">
                     <option value="paragraph" selected>Đoạn văn</option>
                     <option value="dialogue">Hội thoại</option>
                 </select>
-            </div>
 
-            <div class="sm:col-span-2">
-                <select name="level" class="ff-input w-full px-3 py-3 text-sm font-semibold">
+                <select name="level" class="ff-input w-full sm:w-24 px-3.5 py-3 text-sm font-semibold">
                     <option value="A1">A1</option>
                     <option value="A2" selected>A2</option>
                     <option value="B1">B1</option>
                     <option value="B2">B2</option>
                     <option value="C1">C1</option>
                 </select>
-            </div>
 
-            <div class="sm:col-span-1">
-                <select name="count" class="ff-input w-full px-2.5 py-3 text-sm font-semibold">
-                    <option value="5">5</option>
-                    <option value="10" selected>10</option>
-                    <option value="15">15</option>
+                <select name="count" class="ff-input w-full sm:w-28 px-3.5 py-3 text-sm font-semibold">
+                    <option value="5">5 câu</option>
+                    <option value="10" selected>10 câu</option>
+                    <option value="15">15 câu</option>
                 </select>
             </div>
 
-            <div class="sm:col-span-2">
-                <button id="writing-gen-btn" type="submit" class="ff-pill-primary w-full py-3 px-4 text-sm">
-                    Tạo bài
-                </button>
-            </div>
+            <button id="writing-gen-btn" type="submit" class="ff-pill-primary shrink-0 py-3 px-6 text-sm">
+                Tạo bài
+            </button>
         </div>
 
         <!-- Quick Topic Suggestions -->
