@@ -22,7 +22,7 @@ struct GeneratedLessonJson {
 
 async fn call_gemini_json(api_key: &str, model: &str, prompt: &str, temp: f64) -> Result<String, String> {
     let model_name = if model.trim().is_empty() {
-        "gemini-4-neon"
+        "gemini-3.5-flash-lite"
     } else {
         model.trim()
     };

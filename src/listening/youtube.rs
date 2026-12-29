@@ -239,9 +239,28 @@ pub async fn fetch_youtube_captions(
         tracing::info!(
             "YouTube trực tiếp bị giới hạn trên server cho {video_id}, chuyển sang AI chép phụ đề tự động..."
         );
-        match transcribe_youtube_with_gemini(api_key, gemini_model, video_id, video_duration_sec)
-            .await
-        {
+        let mut transcribe_res =
+            transcribe_youtube_with_gemini(api_key, gemini_model, video_id, video_duration_sec)
+                .await;
+        // If configured model has no Free Tier quota (limit: 0), automatically retry with gemini-3.5-flash-lite
+        if let Err(ref err) = transcribe_res {
+            let low = err.to_lowercase();
+            if (low.contains("limit: 0") || low.contains("quota") || low.contains("not found"))
+                && !gemini_model.eq_ignore_ascii_case("gemini-3.5-flash-lite")
+            {
+                tracing::warn!(
+                    "Model {gemini_model} bị giới hạn quota/không khả dụng, thử lại với gemini-3.5-flash-lite..."
+                );
+                transcribe_res = transcribe_youtube_with_gemini(
+                    api_key,
+                    "gemini-3.5-flash-lite",
+                    video_id,
+                    video_duration_sec,
+                )
+                .await;
+            }
+        }
+        match transcribe_res {
             Ok(segments) if !segments.is_empty() => {
                 tracing::info!(
                     "AI tạo phụ đề YouTube {video_id} thành công ({} câu).",
@@ -320,7 +339,7 @@ async fn transcribe_youtube_with_gemini(
     use tokio::io::AsyncWriteExt;
 
     let model_name = if model.trim().is_empty() {
-        "gemini-4-neon"
+        "gemini-3.5-flash-lite"
     } else {
         model.trim()
     };
@@ -356,6 +375,9 @@ Return ONLY valid JSON:
                     {
                         "file_data": {
                             "file_uri": video_url
+                        },
+                        "video_metadata": {
+                            "fps": 0.1
                         }
                     },
                     {

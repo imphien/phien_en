@@ -19,7 +19,7 @@ pub async fn coach_speaking_turn(
     mime_type: Option<&str>,
 ) -> Result<TeacherTurnResponse, String> {
     let model_name = if model.trim().is_empty() {
-        "gemini-4-neon"
+        "gemini-3.5-flash-lite"
     } else {
         model.trim()
     };

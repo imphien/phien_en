@@ -14,7 +14,7 @@ pub async fn analyze_shadowing_with_gemini(
     mime_type: &str,
 ) -> Result<ShadowingAnalysis, String> {
     let model_name = if model.trim().is_empty() {
-        "gemini-4-neon"
+        "gemini-3.5-flash-lite"
     } else {
         model.trim()
     };

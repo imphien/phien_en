@@ -13,7 +13,7 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-4-neon
+        value: gemini-3.5-flash-lite
       - key: SESSION_SECRET
         generateValue: true
       - key: COOKIE_SECURE
