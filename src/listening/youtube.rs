@@ -162,9 +162,9 @@ pub async fn fetch_youtube_captions(
         );
 
         let clients: &[(&str, &str, &str)] = &[
-            ("ANDROID_VR", "1.60.19", ANDROID_VR_UA),
             ("ANDROID", "20.10.38", ANDROID_UA),
             ("IOS", "20.10.4", IOS_UA),
+            ("ANDROID_VR", "1.60.19", ANDROID_VR_UA),
             ("TVHTML5_SIMPLY_EMBEDDED_PLAYER", "2.0", WEB_UA),
         ];
 
@@ -234,11 +234,14 @@ pub async fn fetch_youtube_captions(
     }
 
     // Strategy 4: Gemini Native YouTube Video Transcription (bypasses datacenter IP blocks!)
+    let video_duration_sec = extract_video_duration_sec(&html);
     if let Some(api_key) = gemini_key {
         tracing::info!(
             "YouTube trực tiếp bị giới hạn trên server cho {video_id}, chuyển sang Gemini chép phụ đề tự động..."
         );
-        match transcribe_youtube_with_gemini(api_key, gemini_model, video_id).await {
+        match transcribe_youtube_with_gemini(api_key, gemini_model, video_id, video_duration_sec)
+            .await
+        {
             Ok(segments) if !segments.is_empty() => {
                 tracing::info!(
                     "Gemini tạo phụ đề YouTube {video_id} thành công ({} câu).",
@@ -258,6 +261,14 @@ pub async fn fetch_youtube_captions(
     Err("Không lấy được phụ đề tiếng Anh tự động từ video YouTube này (video có thể là riêng tư, quá dài, chưa có tiếng Anh hoặc bị YouTube giới hạn). Bạn có thể dán phụ đề SRT/văn bản ở ô bên dưới để tạo bài học ngay.".to_string())
 }
 
+fn extract_video_duration_sec(html: &str) -> Option<f64> {
+    let marker = "\"lengthSeconds\":\"";
+    let start = html.find(marker)? + marker.len();
+    let rest = &html[start..];
+    let end = rest.find('"')?;
+    rest[..end].parse::<f64>().ok().filter(|&v| v > 1.0)
+}
+
 #[derive(Debug, serde::Deserialize)]
 struct GeminiYoutubeTranscript {
     segments: Vec<GeminiYoutubeSeg>,
@@ -265,17 +276,35 @@ struct GeminiYoutubeTranscript {
 
 #[derive(Debug, serde::Deserialize)]
 struct GeminiYoutubeSeg {
-    start_sec: f64,
-    end_sec: f64,
+    #[serde(default, alias = "start", alias = "start_time")]
+    start_sec: Option<Value>,
+    #[serde(default, alias = "end", alias = "end_time")]
+    end_sec: Option<Value>,
     text: String,
     #[serde(default)]
     translation: String,
+}
+
+fn parse_flexible_sec(val: &Option<Value>) -> Option<f64> {
+    match val {
+        Some(Value::Number(n)) => n.as_f64(),
+        Some(Value::String(s)) => {
+            let trimmed = s.trim();
+            if trimmed.contains(':') {
+                parse_timestamp_sec(trimmed)
+            } else {
+                trimmed.parse::<f64>().ok()
+            }
+        }
+        _ => None,
+    }
 }
 
 async fn transcribe_youtube_with_gemini(
     api_key: &str,
     model: &str,
     video_id: &str,
+    video_duration_sec: Option<f64>,
 ) -> Result<Vec<ListeningSegment>, String> {
     use tokio::io::AsyncWriteExt;
 
@@ -290,18 +319,18 @@ async fn transcribe_youtube_with_gemini(
 
 RULES:
 1. Split strictly by natural complete sentences (ending in `.`, `?`, or `!`) — 1 short/medium sentence per segment (ideal 5 to 22 words).
-2. Provide accurate `start_sec` and `end_sec` (numbers in seconds, e.g. 12.5) matching when that sentence is spoken in the video, strictly moving forward in chronological order (`start_sec` increasing).
-3. `text`: exact verbatim English spoken sentence with proper punctuation and capitalization.
+2. Use EXACT `"MM:SS"` timestamp strings for `"start"` and `"end"` matching the video clock (for example: `"00:04"`, `"00:58"`, `"01:03"`, `"02:15"` — 1 minute 3 seconds MUST be `"01:03"`!). Timestamps MUST move strictly forward in chronological order.
+3. `text`: exact verbatim English spoken sentence with proper punctuation and capitalization (omit `[music]` tags and `>>` arrows).
 4. `translation`: natural concise Vietnamese translation of that sentence.
 5. NEVER repeat the same sentence twice or loop back to earlier timestamps. Each spoken sentence must appear ONLY ONCE.
-6. Transcribe up to the first 60 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
+6. Transcribe up to the first 50 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
 
 Return ONLY valid JSON:
 {
   "segments": [
     {
-      "start_sec": 0.5,
-      "end_sec": 4.2,
+      "start": "00:01",
+      "end": "00:04",
       "text": "Example spoken English sentence.",
       "translation": "Câu tiếng Việt dịch sát nghĩa."
     }
@@ -391,13 +420,34 @@ Return ONLY valid JSON:
         serde_json::from_str(cleaned).map_err(|e| format!("Không đọc được transcript JSON: {e}"))?;
 
     let mut segments = Vec::new();
+    let max_dur = video_duration_sec.unwrap_or(7200.0);
     for s in parsed.segments {
         let txt = clean_caption_text(&s.text);
         if txt.is_empty() {
             continue;
         }
-        let start = s.start_sec.max(0.0);
-        let end = s.end_sec.max(start + 0.8);
+        let word_count = txt.split_whitespace().count().max(2) as f64;
+        let est_dur = (word_count * 0.45).clamp(1.2, 8.0);
+        let prev_end = segments
+            .last()
+            .map(|p: &ListeningSegment| p.end_sec)
+            .unwrap_or(0.0);
+
+        let mut start = parse_flexible_sec(&s.start_sec).unwrap_or(prev_end).max(0.0);
+        if start > max_dur {
+            continue;
+        }
+        let mut end = parse_flexible_sec(&s.end_sec).unwrap_or(start + est_dur);
+        if end <= start + 0.5 {
+            end = start + est_dur;
+        }
+        if end > max_dur {
+            end = max_dur;
+        }
+        if start >= end - 0.3 {
+            start = (end - est_dur).max(0.0);
+        }
+
         segments.push(ListeningSegment {
             index: segments.len(),
             start_sec: (start * 100.0).round() / 100.0,
@@ -921,13 +971,15 @@ fn deduplicate_segments(raw: Vec<ListeningSegment>) -> Vec<ListeningSegment> {
             }
         }
 
-        // Keep timestamps monotonic
+        // Keep timestamps monotonic and give realistic duration if needed
         if let Some(prev) = cleaned.last() {
             if seg.start_sec < prev.start_sec {
                 seg.start_sec = prev.end_sec.max(prev.start_sec);
             }
-            if seg.end_sec <= seg.start_sec + 0.3 {
-                seg.end_sec = seg.start_sec + 1.5;
+            if seg.end_sec <= seg.start_sec + 0.4 {
+                let est = ((seg.text.split_whitespace().count().max(2) as f64) * 0.45)
+                    .clamp(1.2, 8.0);
+                seg.end_sec = seg.start_sec + est;
             }
         }
 
@@ -1090,7 +1142,8 @@ fn clean_caption_text(raw: &str) -> String {
         .replace('\n', " ")
         .replace('\r', " ")
         .replace('\u{200b}', "")
-        .replace("♪", "");
+        .replace("♪", "")
+        .replace(">>", " ");
     while let Some(open) = s.find('<') {
         if let Some(rel_close) = s[open..].find('>') {
             s.replace_range(open..open + rel_close + 1, "");
@@ -1098,11 +1151,15 @@ fn clean_caption_text(raw: &str) -> String {
             break;
         }
     }
-    let collapsed = s.split_whitespace().collect::<Vec<_>>().join(" ");
-    if collapsed.starts_with('[') && collapsed.ends_with(']') {
-        return String::new();
+    // Strip inline sound tags like [music], [applause], [laughter]
+    while let Some(open) = s.find('[') {
+        if let Some(rel_close) = s[open..].find(']') {
+            s.replace_range(open..open + rel_close + 1, " ");
+        } else {
+            break;
+        }
     }
-    collapsed
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 fn decode_html_entities(input: &str) -> String {

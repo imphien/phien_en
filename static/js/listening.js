@@ -18,6 +18,8 @@
     let ytPlayer = null;
     let ytReady = false;
     let pollTimer = null;
+    let seekConfirmed = false;
+    let seekGraceUntil = 0;
 
     // Dictation state
     let targetTokens = []; // [{ display, clean, revealedByEye, matched }]
@@ -85,22 +87,54 @@
         window.onYouTubeIframeAPIReady();
     }
 
+    function segmentStartWithCushion(seg) {
+        return Math.max(0, (Number(seg.start_sec) || 0) - 0.12);
+    }
+
+    function segmentEndWithCushion(seg) {
+        const start = Number(seg.start_sec) || 0;
+        const end = Number(seg.end_sec) || start + 2.0;
+        return Math.max(start + 0.8, end + 0.18);
+    }
+
     function startSegmentWatch() {
         stopSegmentWatch();
         pollTimer = setInterval(function () {
             if (!ytPlayer || !ytReady) return;
             const seg = currentSegment();
             if (!seg) return;
-            const now = ytPlayer.getCurrentTime();
-            if (now >= seg.end_sec) {
+
+            // Never pause while YouTube is still buffering or seeking!
+            const playerState = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+            if (playerState !== YT.PlayerState.PLAYING) return;
+
+            const now = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+            const targetStart = segmentStartWithCushion(seg);
+            const targetEnd = segmentEndWithCushion(seg);
+
+            // Wait until the asynchronous seekTo() actually lands inside this segment before arming auto-pause
+            if (!seekConfirmed) {
+                if (now >= targetStart - 0.5 && now < targetEnd) {
+                    seekConfirmed = true;
+                } else if (Date.now() > seekGraceUntil) {
+                    // If seek never settled (e.g. YouTube snapped to keyframe), re-arm safely
+                    seekConfirmed = true;
+                } else {
+                    return;
+                }
+            }
+
+            if (now >= targetEnd) {
                 if (loopEnabled) {
-                    ytPlayer.seekTo(seg.start_sec, true);
+                    seekConfirmed = false;
+                    seekGraceUntil = Date.now() + 1400;
+                    ytPlayer.seekTo(targetStart, true);
                 } else {
                     ytPlayer.pauseVideo();
                     stopSegmentWatch();
                 }
             }
-        }, 100);
+        }, 80);
     }
 
     function stopSegmentWatch() {
@@ -113,9 +147,13 @@
     function playCurrentSegment() {
         const seg = currentSegment();
         if (!seg) return;
+        stopSegmentWatch();
         if (ytPlayer && ytReady) {
+            const targetStart = segmentStartWithCushion(seg);
+            seekConfirmed = false;
+            seekGraceUntil = Date.now() + 1500;
             ytPlayer.setPlaybackRate(playbackRate);
-            ytPlayer.seekTo(seg.start_sec, true);
+            ytPlayer.seekTo(targetStart, true);
             ytPlayer.playVideo();
             startSegmentWatch();
         } else if (window.speakWord) {
@@ -136,8 +174,14 @@
             const seg = currentSegment();
             if (seg) {
                 const now = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
-                if (now < seg.start_sec || now >= seg.end_sec - 0.15) {
-                    ytPlayer.seekTo(seg.start_sec, true);
+                const targetStart = segmentStartWithCushion(seg);
+                const targetEnd = segmentEndWithCushion(seg);
+                if (now < targetStart - 0.3 || now >= targetEnd - 0.2) {
+                    seekConfirmed = false;
+                    seekGraceUntil = Date.now() + 1500;
+                    ytPlayer.seekTo(targetStart, true);
+                } else {
+                    seekConfirmed = true;
                 }
             }
             ytPlayer.setPlaybackRate(playbackRate);
