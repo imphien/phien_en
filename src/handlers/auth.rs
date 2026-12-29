@@ -77,7 +77,7 @@ pub async fn login_page(
     headers: HeaderMap,
     Query(query): Query<AuthNextQuery>,
 ) -> Response {
-    if state.auth.authenticate_headers(&headers).is_some() {
+    if state.auth.authenticate_headers(&headers).await.is_some() {
         return Redirect::to(&sanitize_next_url(&query.next)).into_response();
     }
 
@@ -96,7 +96,11 @@ pub async fn login_submit(
     Form(form): Form<LoginForm>,
 ) -> Response {
     let next = sanitize_next_url(&form.next);
-    match state.auth.authenticate(&form.username, &form.password) {
+    match state
+        .auth
+        .authenticate(&form.username, &form.password)
+        .await
+    {
         Ok(account) => {
             let token = state.auth.create_session_token(account.id);
             let secure = is_https_request(&headers);
@@ -113,7 +117,7 @@ pub async fn login_submit(
 }
 
 pub async fn register_page(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    if state.auth.authenticate_headers(&headers).is_some() {
+    if state.auth.authenticate_headers(&headers).await.is_some() {
         return Redirect::to("/").into_response();
     }
 

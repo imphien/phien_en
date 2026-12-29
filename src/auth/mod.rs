@@ -224,6 +224,14 @@ impl AuthManager {
 
         let password_hash = crypto::hash_password(password);
 
+        // Refresh user list from PostgreSQL before checking MAX_USERS & duplicates
+        if let Some(pool) = self.db_pool.as_ref() {
+            if let Ok(fresh_users) = queries::load_all_users(pool).await {
+                let mut guard = self.users.write().expect("users RwLock poisoned");
+                *guard = fresh_users;
+            }
+        }
+
         let (account, is_first_user) = {
             let guard = self.users.read().expect("users RwLock poisoned");
             if let Some(limit) = self.max_users_limit() {
@@ -276,21 +284,68 @@ impl AuthManager {
         Ok(account)
     }
 
-    pub fn authenticate(&self, raw_username: &str, password: &str) -> Result<UserAccount, String> {
+    pub async fn authenticate(
+        &self,
+        raw_username: &str,
+        password: &str,
+    ) -> Result<UserAccount, String> {
         let username = raw_username.trim().to_ascii_lowercase();
-        let guard = self.users.read().expect("users RwLock poisoned");
-        let Some(user) = guard.iter().find(|u| u.username == username) else {
+
+        // Always verify against live Supabase public.users when PostgreSQL is configured
+        let user_opt = if let Some(pool) = self.db_pool.as_ref() {
+            match queries::find_user_by_username(pool, &username).await {
+                Ok(Some(found)) => {
+                    let mut guard = self.users.write().expect("users RwLock poisoned");
+                    if !guard.iter().any(|u| u.id == found.id) {
+                        guard.push(found.clone());
+                    }
+                    Some(found)
+                }
+                Ok(None) => None,
+                Err(err) => {
+                    tracing::error!("Lỗi truy vấn user khi đăng nhập: {err}");
+                    return Err(
+                        "Tạm thời không kết nối được cơ sở dữ liệu. Vui lòng thử đăng nhập lại sau vài giây."
+                            .to_string(),
+                    );
+                }
+            }
+        } else {
+            let guard = self.users.read().expect("users RwLock poisoned");
+            guard.iter().find(|u| u.username == username).cloned()
+        };
+
+        let Some(user) = user_opt else {
             return Err("Tên đăng nhập hoặc mật khẩu không đúng.".to_string());
         };
         if !crypto::verify_password(password, &user.password_hash) {
             return Err("Tên đăng nhập hoặc mật khẩu không đúng.".to_string());
         }
-        Ok(user.clone())
+        Ok(user)
     }
 
-    pub fn get_user(&self, user_id: Uuid) -> Option<UserAccount> {
-        let guard = self.users.read().expect("users RwLock poisoned");
-        guard.iter().find(|u| u.id == user_id).cloned()
+    pub async fn get_user(&self, user_id: Uuid) -> Option<UserAccount> {
+        if let Some(cached) = self
+            .users
+            .read()
+            .expect("users RwLock poisoned")
+            .iter()
+            .find(|u| u.id == user_id)
+            .cloned()
+        {
+            return Some(cached);
+        }
+
+        if let Some(pool) = self.db_pool.as_ref() {
+            if let Ok(Some(found)) = queries::find_user_by_id(pool, user_id).await {
+                let mut guard = self.users.write().expect("users RwLock poisoned");
+                if !guard.iter().any(|u| u.id == found.id) {
+                    guard.push(found.clone());
+                }
+                return Some(found);
+            }
+        }
+        None
     }
 
     pub fn create_session_token(&self, user_id: Uuid) -> String {
@@ -298,11 +353,11 @@ impl AuthManager {
         crypto::sign_session_token(user_id, exp, &self.session_secret)
     }
 
-    pub fn authenticate_headers(&self, headers: &HeaderMap) -> Option<UserAccount> {
+    pub async fn authenticate_headers(&self, headers: &HeaderMap) -> Option<UserAccount> {
         let token = extract_cookie(headers, SESSION_COOKIE_NAME)?;
         let now = Utc::now().timestamp();
         let user_id = crypto::verify_session_token(&token, &self.session_secret, now)?;
-        self.get_user(user_id)
+        self.get_user(user_id).await
     }
 
     /// Re-seeds any missing library vocabulary decks for `user_id` and invalidates cached stores.
@@ -453,7 +508,7 @@ impl FromRequestParts<AppState> for CurrentUser {
             return Ok(default_user.clone());
         }
 
-        if let Some(account) = state.auth.authenticate_headers(&parts.headers) {
+        if let Some(account) = state.auth.authenticate_headers(&parts.headers).await {
             match state.auth.stores_for_user(account.id).await {
                 Ok(stores) => return Ok(CurrentUser { account, stores }),
                 Err(err) => {

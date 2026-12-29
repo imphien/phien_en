@@ -61,6 +61,57 @@ pub async fn insert_user(pool: &PgPool, user: &UserAccount) -> Result<(), String
     Ok(())
 }
 
+pub async fn find_user_by_username(
+    pool: &PgPool,
+    username: &str,
+) -> Result<Option<UserAccount>, String> {
+    let row = sqlx::query(
+        r#"
+        SELECT id, username, display_name, password_hash, created_at
+        FROM public.users
+        WHERE LOWER(username) = LOWER($1)
+        LIMIT 1
+        "#,
+    )
+    .persistent(false)
+    .bind(username)
+    .fetch_optional(pool)
+    .await
+    .map_err(|e| format!("find_user_by_username: {e}"))?;
+
+    Ok(row.map(|r| UserAccount {
+        id: r.get("id"),
+        username: r.get("username"),
+        display_name: r.get("display_name"),
+        password_hash: r.get("password_hash"),
+        created_at: r.get("created_at"),
+    }))
+}
+
+pub async fn find_user_by_id(pool: &PgPool, user_id: Uuid) -> Result<Option<UserAccount>, String> {
+    let row = sqlx::query(
+        r#"
+        SELECT id, username, display_name, password_hash, created_at
+        FROM public.users
+        WHERE id = $1
+        LIMIT 1
+        "#,
+    )
+    .persistent(false)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await
+    .map_err(|e| format!("find_user_by_id: {e}"))?;
+
+    Ok(row.map(|r| UserAccount {
+        id: r.get("id"),
+        username: r.get("username"),
+        display_name: r.get("display_name"),
+        password_hash: r.get("password_hash"),
+        created_at: r.get("created_at"),
+    }))
+}
+
 // =============================================================================
 // 2. VOCABULARY & SRS
 // =============================================================================
