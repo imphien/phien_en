@@ -316,7 +316,7 @@ impl AuthManager {
                 .remove(&user_id);
             Ok(report)
         } else {
-            let stores = self.stores_for_user_inner(user_id).await;
+            let stores = self.stores_for_user_inner(user_id).await?;
             let stats = stores.repo.reset_to_seed();
             Ok(seeder::SeedReport {
                 decks_added: stats.decks_count,
@@ -327,9 +327,9 @@ impl AuthManager {
         }
     }
 
-    /// Returns (and caches) the isolated 5 stores for `user_id`, strictly single-flight
-    /// so concurrent requests never double-initialize or race against Supabase seeding.
-    pub async fn stores_for_user(&self, user_id: Uuid) -> Arc<UserStores> {
+    /// Returns (and caches) the isolated 5 stores for `user_id`, strictly single-flight.
+    /// NEVER caches partial/empty stores if any PostgreSQL query fails!
+    pub async fn stores_for_user(&self, user_id: Uuid) -> Result<Arc<UserStores>, String> {
         if let Some(existing) = self
             .stores_cache
             .read()
@@ -337,14 +337,14 @@ impl AuthManager {
             .get(&user_id)
             .cloned()
         {
-            return existing;
+            return Ok(existing);
         }
 
         let _lock = self.init_lock.lock().await;
         self.stores_for_user_inner(user_id).await
     }
 
-    async fn stores_for_user_inner(&self, user_id: Uuid) -> Arc<UserStores> {
+    async fn stores_for_user_inner(&self, user_id: Uuid) -> Result<Arc<UserStores>, String> {
         if let Some(existing) = self
             .stores_cache
             .read()
@@ -352,45 +352,21 @@ impl AuthManager {
             .get(&user_id)
             .cloned()
         {
-            return existing;
+            return Ok(existing);
         }
 
         let stores = if let Some(pool) = self.db_pool.as_ref() {
-            // Ensure all 32 curated library decks (1,390 words) exist in Supabase synchronously
-            if let Err(err) = seeder::seed_user_vocab_if_missing(pool, user_id).await {
-                tracing::error!("Lỗi tự động seed từ vựng cho user {user_id}: {err}");
-            }
+            // 1. Ensure all 32 curated library decks (1,390 words) exist in Supabase synchronously
+            seeder::seed_user_vocab_if_missing(pool, user_id).await?;
 
-            let (vocab_res, listen_res, speak_res, write_res, read_res) = tokio::join!(
-                queries::load_vocab(pool, user_id),
-                queries::load_listening(pool, user_id),
-                queries::load_speaking(pool, user_id),
-                queries::load_writing(pool, user_id),
-                queries::load_reading(pool, user_id),
-            );
+            // 2. Load sequentially using a single pooled connection — fail fast instead of caching empty state!
+            let vocab_loaded = queries::load_vocab(pool, user_id).await?;
+            let listen_loaded = queries::load_listening(pool, user_id).await?;
+            let speak_loaded = queries::load_speaking(pool, user_id).await?;
+            let write_loaded = queries::load_writing(pool, user_id).await?;
+            let read_loaded = queries::load_reading(pool, user_id).await?;
 
             let writer = DbWriter::spawn(pool.clone(), user_id);
-
-            let vocab_loaded = vocab_res.unwrap_or_else(|e| {
-                tracing::error!("Lỗi nạp vocab từ DB: {e}");
-                None
-            });
-            let listen_loaded = listen_res.unwrap_or_else(|e| {
-                tracing::error!("Lỗi nạp listening từ DB: {e}");
-                Vec::new()
-            });
-            let speak_loaded = speak_res.unwrap_or_else(|e| {
-                tracing::error!("Lỗi nạp speaking từ DB: {e}");
-                Vec::new()
-            });
-            let write_loaded = write_res.unwrap_or_else(|e| {
-                tracing::error!("Lỗi nạp writing từ DB: {e}");
-                Vec::new()
-            });
-            let read_loaded = read_res.unwrap_or_else(|e| {
-                tracing::error!("Lỗi nạp reading từ DB: {e}");
-                Vec::new()
-            });
 
             Arc::new(UserStores {
                 repo: Arc::new(InMemoryCache::from_db(vocab_loaded, writer.clone())),
@@ -431,10 +407,10 @@ impl AuthManager {
             .stores_cache
             .write()
             .expect("stores_cache RwLock poisoned");
-        guard
+        Ok(guard
             .entry(user_id)
             .or_insert_with(|| stores.clone())
-            .clone()
+            .clone())
     }
 
     fn migrate_legacy_data_to_user(&self, user_id: Uuid) {
@@ -478,8 +454,20 @@ impl FromRequestParts<AppState> for CurrentUser {
         }
 
         if let Some(account) = state.auth.authenticate_headers(&parts.headers) {
-            let stores = state.auth.stores_for_user(account.id).await;
-            return Ok(CurrentUser { account, stores });
+            match state.auth.stores_for_user(account.id).await {
+                Ok(stores) => return Ok(CurrentUser { account, stores }),
+                Err(err) => {
+                    tracing::error!(
+                        "Lỗi tải dữ liệu từ Supabase cho user {}: {err}",
+                        account.username
+                    );
+                    return Err((
+                        StatusCode::SERVICE_UNAVAILABLE,
+                        format!("Tạm thời không kết nối được cơ sở dữ liệu ({err}). Vui lòng tải lại trang sau vài giây."),
+                    )
+                        .into_response());
+                }
+            }
         }
 
         // Unauthenticated: respond appropriately for HTMX, JSON fetch, or browser navigation

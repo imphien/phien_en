@@ -32,21 +32,10 @@ impl WritingStore {
         }
     }
 
+    /// Loads writing lessons strictly from PostgreSQL without auto-injecting duplicate starters on reload.
     pub fn from_db(loaded: Vec<WritingLesson>, writer: DbWriter) -> Self {
-        let lessons = if loaded.is_empty() {
-            let starters = build_starter_lessons();
-            for l in &starters {
-                writer.send(DbOp::UpsertWritingLesson {
-                    user_id: writer.user_id(),
-                    lesson: l.clone(),
-                });
-            }
-            starters
-        } else {
-            loaded
-        };
         Self {
-            lessons: Arc::new(RwLock::new(lessons)),
+            lessons: Arc::new(RwLock::new(loaded)),
             path: None,
             db: Some(writer),
         }

@@ -56,24 +56,28 @@ async fn main() {
             let pool = db::connect_and_migrate(&url)
                 .await
                 .expect("Không thể khởi tạo cơ sở dữ liệu PostgreSQL");
-            match db::seeder::seed_all_users_vocab(&pool).await {
-                Ok(reports) => {
-                    for (username, r) in reports {
-                        if r.decks_added > 0 || r.cards_added > 0 {
-                            tracing::info!(
-                                "Seeder từ vựng cho '{username}': thêm {} bộ thẻ, {} từ (tổng: {} bộ, {} từ).",
-                                r.decks_added,
-                                r.cards_added,
-                                r.total_decks,
-                                r.total_cards
-                            );
+            // Seed missing vocabulary asynchronously so Render binds the HTTP port immediately (prevents startup 502)
+            let seed_pool = pool.clone();
+            tokio::spawn(async move {
+                match db::seeder::seed_all_users_vocab(&seed_pool).await {
+                    Ok(reports) => {
+                        for (username, r) in reports {
+                            if r.decks_added > 0 || r.cards_added > 0 {
+                                tracing::info!(
+                                    "Seeder từ vựng cho '{username}': thêm {} bộ thẻ, {} từ (tổng: {} bộ, {} từ).",
+                                    r.decks_added,
+                                    r.cards_added,
+                                    r.total_decks,
+                                    r.total_cards
+                                );
+                            }
                         }
                     }
+                    Err(err) => {
+                        tracing::error!("Cảnh báo lỗi auto-seed từ vựng khi khởi động: {err}");
+                    }
                 }
-                Err(err) => {
-                    tracing::error!("Cảnh báo lỗi auto-seed từ vựng khi khởi động: {err}");
-                }
-            }
+            });
             Some(pool)
         }
         _ => {

@@ -32,21 +32,10 @@ impl ListeningStore {
         }
     }
 
+    /// Loads listening lessons strictly from PostgreSQL without auto-injecting extra starter lessons.
     pub fn from_db(loaded: Vec<ListeningLesson>, writer: DbWriter) -> Self {
-        let lessons = if loaded.is_empty() {
-            let starters = build_starter_lessons();
-            for l in &starters {
-                writer.send(DbOp::UpsertListeningLesson {
-                    user_id: writer.user_id(),
-                    lesson: l.clone(),
-                });
-            }
-            starters
-        } else {
-            loaded
-        };
         Self {
-            lessons: Arc::new(RwLock::new(lessons)),
+            lessons: Arc::new(RwLock::new(loaded)),
             lessons_path: None,
             db: Some(writer),
         }

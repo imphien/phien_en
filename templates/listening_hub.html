@@ -178,16 +178,14 @@
                     </a>
                 </div>
 
-                {% if lesson.is_custom %}
                 <button type="button"
                         hx-delete="/listening/{{ lesson.id }}"
                         hx-target="closest article"
                         hx-swap="outerHTML swap:160ms"
                         hx-confirm="Xóa bài luyện nghe này?"
-                        class="rounded-full px-2 py-1 text-xs font-medium ff-muted hover:text-rose-600 transition">
+                        class="rounded-full px-2 py-1 text-xs font-medium ff-muted hover:text-rose-600 transition cursor-pointer">
                     Xóa
                 </button>
-                {% endif %}
             </div>
         </article>
         {% endfor %}

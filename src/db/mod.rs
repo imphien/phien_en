@@ -27,8 +27,8 @@ pub async fn connect_and_migrate(database_url: &str) -> Result<PgPool, String> {
         .statement_cache_capacity(0);
 
     let pool = PgPoolOptions::new()
-        .max_connections(5)
-        .acquire_timeout(Duration::from_secs(15))
+        .max_connections(10)
+        .acquire_timeout(Duration::from_secs(20))
         .connect_with(opts)
         .await
         .map_err(|e| format!("Không thể kết nối Supabase PostgreSQL: {e}"))?;
