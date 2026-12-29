@@ -43,7 +43,7 @@ async fn call_gemini_json(
     temp: f64,
 ) -> Result<String, String> {
     let model_name = if model.trim().is_empty() {
-        "gemini-3.5-flash-lite"
+        "gemini-4-neon"
     } else {
         model.trim()
     };
@@ -113,9 +113,7 @@ async fn call_gemini_json(
         return Err(format!("Lỗi từ AI: {err_msg}"));
     }
 
-    let text_part = resp_json
-        .pointer("/candidates/0/content/parts/0/text")
-        .and_then(Value::as_str)
+    let text_part = extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "AI không trả về nội dung.".to_string())?;
 
     Ok(strip_fences(text_part).to_string())
@@ -679,6 +677,22 @@ fn clean_paragraph_text(raw: &str) -> String {
         }
     }
     s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
+    let parts = resp_json
+        .pointer("/candidates/0/content/parts")
+        .and_then(Value::as_array)?;
+    parts
+        .iter()
+        .rev()
+        .find(|p| {
+            p.get("thought").and_then(Value::as_bool) != Some(true)
+                && p.get("text").and_then(Value::as_str).is_some()
+        })
+        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
+        .and_then(|p| p.get("text"))
+        .and_then(Value::as_str)
 }
 
 fn strip_fences(raw: &str) -> &str {

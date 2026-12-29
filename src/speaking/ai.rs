@@ -19,7 +19,7 @@ pub async fn coach_speaking_turn(
     mime_type: Option<&str>,
 ) -> Result<TeacherTurnResponse, String> {
     let model_name = if model.trim().is_empty() {
-        "gemini-3.5-flash-lite"
+        "gemini-4-neon"
     } else {
         model.trim()
     };
@@ -188,9 +188,7 @@ Return ONLY valid JSON matching this exact schema:
         return Err(format!("Lỗi từ AI: {err_msg}"));
     }
 
-    let text_part = resp_json
-        .pointer("/candidates/0/content/parts/0/text")
-        .and_then(Value::as_str)
+    let text_part = extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "AI không trả về nội dung phản hồi.".to_string())?;
 
     let cleaned = strip_fences(text_part);
@@ -212,6 +210,22 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     Ok(parsed)
+}
+
+fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
+    let parts = resp_json
+        .pointer("/candidates/0/content/parts")
+        .and_then(Value::as_array)?;
+    parts
+        .iter()
+        .rev()
+        .find(|p| {
+            p.get("thought").and_then(Value::as_bool) != Some(true)
+                && p.get("text").and_then(Value::as_str).is_some()
+        })
+        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
+        .and_then(|p| p.get("text"))
+        .and_then(Value::as_str)
 }
 
 fn strip_fences(raw: &str) -> &str {

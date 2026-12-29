@@ -192,7 +192,7 @@ impl ListeningStore {
             .ok()
             .map(|m| m.trim().to_string())
             .filter(|m| !m.is_empty())
-            .unwrap_or_else(|| "gemini-3.5-flash-lite".to_string())
+            .unwrap_or_else(|| "gemini-4-neon".to_string())
     }
 }
 

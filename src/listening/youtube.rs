@@ -235,30 +235,41 @@ pub async fn fetch_youtube_captions(
 
     // Strategy 4: Gemini Native YouTube Video Transcription (bypasses datacenter IP blocks!)
     let video_duration_sec = extract_video_duration_sec(&html);
-    if let Some(api_key) = gemini_key {
+    let ai_err_detail: Option<String> = if let Some(api_key) = gemini_key {
         tracing::info!(
-            "YouTube trực tiếp bị giới hạn trên server cho {video_id}, chuyển sang Gemini chép phụ đề tự động..."
+            "YouTube trực tiếp bị giới hạn trên server cho {video_id}, chuyển sang AI chép phụ đề tự động..."
         );
         match transcribe_youtube_with_gemini(api_key, gemini_model, video_id, video_duration_sec)
             .await
         {
             Ok(segments) if !segments.is_empty() => {
                 tracing::info!(
-                    "Gemini tạo phụ đề YouTube {video_id} thành công ({} câu).",
+                    "AI tạo phụ đề YouTube {video_id} thành công ({} câu).",
                     segments.len()
                 );
                 return Ok(segments);
             }
             Ok(_) => {
-                tracing::warn!("Gemini trả về danh sách câu trống cho video {video_id}.");
+                tracing::warn!("AI trả về danh sách câu trống cho video {video_id}.");
+                Some("AI không tách được câu tiếng Anh nào từ video này.".to_string())
             }
             Err(err) => {
-                tracing::warn!("Gemini fallback chép phụ đề YouTube {video_id} thất bại: {err}");
+                tracing::warn!("AI fallback chép phụ đề YouTube {video_id} thất bại: {err}");
+                Some(err)
             }
         }
-    }
+    } else {
+        Some("Chưa cấu hình GEMINI_API_KEY trên server.".to_string())
+    };
 
-    Err("Không lấy được phụ đề tiếng Anh tự động từ video YouTube này (video có thể là riêng tư, quá dài, chưa có tiếng Anh hoặc bị YouTube giới hạn). Bạn có thể dán phụ đề SRT/văn bản ở ô bên dưới để tạo bài học ngay.".to_string())
+    let detail_suffix = match ai_err_detail {
+        Some(detail) if !detail.is_empty() => format!(" (Chi tiết: {detail})"),
+        _ => String::new(),
+    };
+
+    Err(format!(
+        "Không lấy được phụ đề tiếng Anh tự động từ video YouTube này{detail_suffix}. Bạn có thể dán phụ đề SRT/văn bản ở ô bên dưới để tạo bài học ngay."
+    ))
 }
 
 fn extract_video_duration_sec(html: &str) -> Option<f64> {
@@ -309,7 +320,7 @@ async fn transcribe_youtube_with_gemini(
     use tokio::io::AsyncWriteExt;
 
     let model_name = if model.trim().is_empty() {
-        "gemini-3.5-flash-lite"
+        "gemini-4-neon"
     } else {
         model.trim()
     };
@@ -368,7 +379,7 @@ Return ONLY valid JSON:
         .args([
             "-sS",
             "--max-time",
-            "90",
+            "120",
             "-X",
             "POST",
             "-H",
@@ -410,10 +421,8 @@ Return ONLY valid JSON:
         return Err(err_msg.to_string());
     }
 
-    let text_part = resp_json
-        .pointer("/candidates/0/content/parts/0/text")
-        .and_then(Value::as_str)
-        .ok_or_else(|| "Gemini không trả về nội dung.".to_string())?;
+    let text_part = extract_gemini_text_part(&resp_json)
+        .ok_or_else(|| "AI không trả về nội dung.".to_string())?;
 
     let cleaned = strip_json_fences(text_part);
     let parsed: GeminiYoutubeTranscript =
@@ -460,15 +469,37 @@ Return ONLY valid JSON:
     Ok(segments)
 }
 
+fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
+    let parts = resp_json
+        .pointer("/candidates/0/content/parts")
+        .and_then(Value::as_array)?;
+    parts
+        .iter()
+        .rev()
+        .find(|p| {
+            p.get("thought").and_then(Value::as_bool) != Some(true)
+                && p.get("text").and_then(Value::as_str).is_some()
+        })
+        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
+        .and_then(|p| p.get("text"))
+        .and_then(Value::as_str)
+}
+
 fn strip_json_fences(raw: &str) -> &str {
     let t = raw.trim();
-    if let Some(rest) = t.strip_prefix("```json") {
-        return rest.trim().trim_end_matches("```").trim();
+    let stripped = if let Some(rest) = t.strip_prefix("```json") {
+        rest.trim().trim_end_matches("```").trim()
+    } else if let Some(rest) = t.strip_prefix("```") {
+        rest.trim().trim_end_matches("```").trim()
+    } else {
+        t
+    };
+    if let (Some(start), Some(end)) = (stripped.find('{'), stripped.rfind('}')) {
+        if end > start {
+            return &stripped[start..=end];
+        }
     }
-    if let Some(rest) = t.strip_prefix("```") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    t
+    stripped
 }
 
 fn extract_innertube_api_key(html: &str) -> Option<String> {
