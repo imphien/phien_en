@@ -391,6 +391,12 @@ body {
     letter-spacing: 0;
 }
 
+.dict-word-wrong {
+    border-color: #f87171;
+    background-color: #fff5f5;
+    color: #b91c1c;
+}
+
 .dict-btn-reveal {
     width: 100%;
     border-radius: 1rem;

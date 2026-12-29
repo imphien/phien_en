@@ -290,10 +290,11 @@ async fn transcribe_youtube_with_gemini(
 
 RULES:
 1. Split strictly by natural complete sentences (ending in `.`, `?`, or `!`) — 1 short/medium sentence per segment (ideal 5 to 22 words).
-2. Provide accurate `start_sec` and `end_sec` (numbers in seconds, e.g. 12.5) matching when that sentence is spoken in the video.
+2. Provide accurate `start_sec` and `end_sec` (numbers in seconds, e.g. 12.5) matching when that sentence is spoken in the video, strictly moving forward in chronological order (`start_sec` increasing).
 3. `text`: exact verbatim English spoken sentence with proper punctuation and capitalization.
 4. `translation`: natural concise Vietnamese translation of that sentence.
-5. Transcribe up to the first 60 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
+5. NEVER repeat the same sentence twice or loop back to earlier timestamps. Each spoken sentence must appear ONLY ONCE.
+6. Transcribe up to the first 60 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
 
 Return ONLY valid JSON:
 {
@@ -324,7 +325,7 @@ Return ONLY valid JSON:
             }
         ],
         "generationConfig": {
-            "temperature": 0.1,
+            "temperature": 0.2,
             "responseMimeType": "application/json"
         }
     });
@@ -405,7 +406,7 @@ Return ONLY valid JSON:
             translation: s.translation.trim().to_string(),
         });
     }
-    segments.truncate(160);
+    let segments = deduplicate_segments(segments);
     Ok(segments)
 }
 
@@ -572,6 +573,7 @@ fn parse_json3_captions(json: &Value) -> Vec<ListeningSegment> {
             continue;
         };
 
+        let mut block_words: Vec<TimedWord> = Vec::new();
         for seg in segs {
             let Some(piece) = seg.get("utf8").and_then(Value::as_str) else {
                 continue;
@@ -585,13 +587,14 @@ fn parse_json3_captions(json: &Value) -> Vec<ListeningSegment> {
             let w_end = ((start_ms + dur_ms.max(800.0)) / 1000.0).max(w_start + 0.35);
 
             for token in cleaned.split_whitespace() {
-                words.push(TimedWord {
+                block_words.push(TimedWord {
                     start_sec: w_start,
                     end_sec: w_end,
                     text: token.to_string(),
                 });
             }
         }
+        append_deduped_words(&mut words, block_words);
     }
 
     build_period_split_sentences(words)
@@ -632,6 +635,7 @@ fn parse_xml_captions(xml: &str) -> Vec<ListeningSegment> {
             let p_end_sec = ((p_start_ms + p_dur_ms.max(800.0)) / 1000.0).max(0.5);
 
             if body.contains("<s") {
+                let mut block_words: Vec<TimedWord> = Vec::new();
                 let mut s_cursor = 0;
                 while let Some(rel_s) = body[s_cursor..].find("<s") {
                     let s_tag_start = s_cursor + rel_s;
@@ -652,23 +656,26 @@ fn parse_xml_captions(xml: &str) -> Vec<ListeningSegment> {
                     let w_start = ((p_start_ms + offset_ms) / 1000.0).max(0.0);
                     let cleaned = clean_caption_text(&decode_html_entities(s_body));
                     for tok in cleaned.split_whitespace() {
-                        words.push(TimedWord {
+                        block_words.push(TimedWord {
                             start_sec: w_start,
                             end_sec: p_end_sec.max(w_start + 0.35),
                             text: tok.to_string(),
                         });
                     }
                 }
+                append_deduped_words(&mut words, block_words);
             } else {
                 let cleaned = clean_caption_text(&decode_html_entities(body));
                 if !cleaned.is_empty() {
                     let tokens: Vec<&str> = cleaned.split_whitespace().collect();
+                    let mut block_words = Vec::new();
                     push_interpolated_tokens(
-                        &mut words,
+                        &mut block_words,
                         &tokens,
                         (p_start_ms / 1000.0).max(0.0),
                         p_end_sec,
                     );
+                    append_deduped_words(&mut words, block_words);
                 }
             }
         }
@@ -699,12 +706,59 @@ fn parse_xml_captions(xml: &str) -> Vec<ListeningSegment> {
             let cleaned = clean_caption_text(&decode_html_entities(body));
             if !cleaned.is_empty() {
                 let tokens: Vec<&str> = cleaned.split_whitespace().collect();
-                push_interpolated_tokens(&mut words, &tokens, start, start + dur.max(1.0));
+                let mut block_words = Vec::new();
+                push_interpolated_tokens(&mut block_words, &tokens, start, start + dur.max(1.0));
+                append_deduped_words(&mut words, block_words);
             }
         }
     }
 
     build_period_split_sentences(words)
+}
+
+/// Appends a caption cue block while trimming rolling-caption suffix/prefix word overlaps
+/// (e.g. YouTube 2-line scrolling captions where line 2 of cue N repeats as line 1 of cue N+1).
+fn append_deduped_words(acc: &mut Vec<TimedWord>, block: Vec<TimedWord>) {
+    if block.is_empty() {
+        return;
+    }
+    if acc.is_empty() {
+        acc.extend(block);
+        return;
+    }
+
+    let max_k = acc.len().min(block.len()).min(16);
+    let mut skip = 0usize;
+    for k in (2..=max_k).rev() {
+        let time_gap = (block[0].start_sec - acc[acc.len() - k].start_sec).abs();
+        if time_gap > 8.0 {
+            continue;
+        }
+        let matches = acc[acc.len() - k..]
+            .iter()
+            .zip(block[..k].iter())
+            .all(|(a, b)| {
+                normalize_sentence_for_dedup(&a.text) == normalize_sentence_for_dedup(&b.text)
+            });
+        if matches {
+            skip = k;
+            break;
+        }
+    }
+
+    // Also skip exact 1-word duplicate if timestamp is virtually identical (< 0.25s)
+    if skip == 0 && block.len() == 1 {
+        if let Some(last) = acc.last() {
+            if (block[0].start_sec - last.start_sec).abs() < 0.25
+                && normalize_sentence_for_dedup(&last.text)
+                    == normalize_sentence_for_dedup(&block[0].text)
+            {
+                return;
+            }
+        }
+    }
+
+    acc.extend(block.into_iter().skip(skip));
 }
 
 fn push_interpolated_tokens(words: &mut Vec<TimedWord>, tokens: &[&str], start: f64, end: f64) {
@@ -781,8 +835,110 @@ fn build_period_split_sentences(mut words: Vec<TimedWord>) -> Vec<ListeningSegme
         });
     }
 
-    sentences.truncate(160);
-    sentences
+    deduplicate_segments(sentences)
+}
+
+fn normalize_sentence_for_dedup(text: &str) -> String {
+    text.chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_lowercase()
+            } else {
+                ' '
+            }
+        })
+        .collect::<String>()
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Removes duplicate consecutive/nearby sentences and trims rolling-caption overlaps
+/// (common in YouTube auto-generated captions and LLM transcriptions).
+fn deduplicate_segments(raw: Vec<ListeningSegment>) -> Vec<ListeningSegment> {
+    let mut cleaned: Vec<ListeningSegment> = Vec::with_capacity(raw.len());
+
+    for mut seg in raw {
+        seg.text = seg.text.split_whitespace().collect::<Vec<_>>().join(" ");
+        let norm = normalize_sentence_for_dedup(&seg.text);
+        if norm.is_empty() {
+            continue;
+        }
+
+        // 1. Check against the last 4 segments for exact duplicate or containment within nearby window
+        let mut is_dup = false;
+        let check_from = cleaned.len().saturating_sub(4);
+        for prev in &mut cleaned[check_from..] {
+            let prev_norm = normalize_sentence_for_dedup(&prev.text);
+            let near_in_time = (seg.start_sec - prev.start_sec).abs() <= 10.0;
+            if norm == prev_norm {
+                is_dup = true;
+                break;
+            }
+            if near_in_time && prev_norm.contains(&norm) && norm.len() >= 10 {
+                is_dup = true;
+                break;
+            }
+            if near_in_time && norm.contains(&prev_norm) && prev_norm.len() >= 10 {
+                // Current segment is a fuller version of previous rolling caption: replace previous
+                prev.text = seg.text.clone();
+                if !seg.translation.is_empty() {
+                    prev.translation = seg.translation.clone();
+                }
+                prev.end_sec = prev.end_sec.max(seg.end_sec);
+                is_dup = true;
+                break;
+            }
+        }
+        if is_dup {
+            continue;
+        }
+
+        // 2. Trim rolling-caption prefix overlap (when start of seg repeats >= 3 trailing words of prev)
+        if let Some(prev) = cleaned.last() {
+            let prev_words: Vec<&str> = prev.text.split_whitespace().collect();
+            let cur_words: Vec<&str> = seg.text.split_whitespace().collect();
+            let max_overlap = prev_words.len().min(cur_words.len()).min(12);
+            let mut overlap_len = 0usize;
+            for k in (3..=max_overlap).rev() {
+                let tail_match = prev_words[prev_words.len() - k..]
+                    .iter()
+                    .zip(cur_words[..k].iter())
+                    .all(|(a, b)| {
+                        normalize_sentence_for_dedup(a) == normalize_sentence_for_dedup(b)
+                    });
+                if tail_match {
+                    overlap_len = k;
+                    break;
+                }
+            }
+            if overlap_len > 0 {
+                let remaining = cur_words[overlap_len..].join(" ");
+                if normalize_sentence_for_dedup(&remaining).is_empty() {
+                    continue;
+                }
+                seg.text = remaining;
+            }
+        }
+
+        // Keep timestamps monotonic
+        if let Some(prev) = cleaned.last() {
+            if seg.start_sec < prev.start_sec {
+                seg.start_sec = prev.end_sec.max(prev.start_sec);
+            }
+            if seg.end_sec <= seg.start_sec + 0.3 {
+                seg.end_sec = seg.start_sec + 1.5;
+            }
+        }
+
+        seg.index = cleaned.len();
+        cleaned.push(seg);
+        if cleaned.len() >= 160 {
+            break;
+        }
+    }
+
+    cleaned
 }
 
 fn is_sentence_ender(token: &str) -> bool {

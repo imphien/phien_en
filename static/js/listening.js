@@ -238,7 +238,8 @@
                 // In "easy" mode, reveal every 3rd word as an anchor
                 easyAnchor: difficulty === "easy" && rawWords.length > 2 && idx % 3 === 0,
                 revealedByEye: false,
-                matched: false
+                matched: false,
+                wrongAtPos: false
             };
         });
 
@@ -254,48 +255,39 @@
     function evaluateDictationInput() {
         const textarea = document.getElementById("dictation-textarea");
         const typedRaw = textarea ? textarea.value : "";
+        const hasTrailingSpace = /\s$/.test(typedRaw);
         const typedWords = typedRaw
             .split(/\s+/)
             .map(normalizeToken)
             .filter(Boolean);
 
-        // Reset match flags
-        for (const t of targetTokens) {
-            t.matched = false;
-        }
-
-        // Track remaining typed tokens not yet consumed
-        const usedTyped = new Array(typedWords.length).fill(false);
-
-        // Pass 1: In-order greedy match
-        let tPtr = 0;
+        // Strict positional word-by-word matching:
+        // typedWords[pos] is ONLY compared against the target word at the exact same position `pos`.
+        // Typing a word that appears later in the sentence will NEVER light up that later slot.
+        let wordPos = 0;
         for (let i = 0; i < targetTokens.length; i++) {
             const target = targetTokens[i];
+            target.matched = false;
+            target.wrongAtPos = false;
+
             if (!target.clean) {
+                // Pure punctuation token (e.g. "—") does not consume a typed word index
                 target.matched = true;
                 continue;
             }
-            for (let j = tPtr; j < typedWords.length; j++) {
-                if (!usedTyped[j] && typedWords[j] === target.clean) {
-                    target.matched = true;
-                    usedTyped[j] = true;
-                    tPtr = j + 1;
-                    break;
-                }
-            }
-        }
 
-        // Pass 2: Match any remaining typed tokens out-of-order so skipping 1 word doesn't block the rest
-        for (let i = 0; i < targetTokens.length; i++) {
-            const target = targetTokens[i];
-            if (target.matched || !target.clean) continue;
-            for (let j = 0; j < typedWords.length; j++) {
-                if (!usedTyped[j] && typedWords[j] === target.clean) {
+            if (wordPos < typedWords.length) {
+                if (typedWords[wordPos] === target.clean) {
                     target.matched = true;
-                    usedTyped[j] = true;
-                    break;
+                } else {
+                    // Only flag as wrong once the user has moved past this word (typed a space or another word)
+                    const isFinalized = wordPos < typedWords.length - 1 || hasTrailingSpace;
+                    if (isFinalized) {
+                        target.wrongAtPos = true;
+                    }
                 }
             }
+            wordPos += 1;
         }
 
         renderDictationChips();
@@ -337,6 +329,8 @@
                 } else if (isRevealed) {
                     chipClass += " dict-word-revealed";
                     chipText = tok.display;
+                } else if (tok.wrongAtPos) {
+                    chipClass += " dict-word-wrong";
                 }
 
                 const eyeColor = isMatched
