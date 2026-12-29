@@ -253,17 +253,16 @@ pub async fn submit_review(
                 card.word
             ),
             ReviewRating::Hard => format!(
-                "Đã lưu '{}' — sẽ xuất hiện trong Các từ cần ôn ({}).",
-                card.word,
-                card.srs.due_label(now)
+                "Đã lưu '{}' — sẽ xuất hiện trong Các từ cần ôn sau 1 giờ.",
+                card.word
             ),
             ReviewRating::Good => format!(
-                "Tuyệt vời! '{}' sẽ quay lại sau {} ngày.",
-                card.word, card.srs.interval_days
+                "Đã lưu '{}' — sẽ xuất hiện trong Các từ cần ôn sau 3 giờ.",
+                card.word
             ),
             ReviewRating::Easy => format!(
-                "Rất nhanh! '{}' sẽ quay lại sau {} ngày.",
-                card.word, card.srs.interval_days
+                "Đã lưu '{}' — sẽ xuất hiện trong Các từ cần ôn sau 12 giờ.",
+                card.word
             ),
         }
     };

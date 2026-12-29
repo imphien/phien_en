@@ -13,8 +13,11 @@ pub struct IntervalPreview {
     pub easy: String,
 }
 
-/// Applies an enhanced SM-2 spaced repetition review calculation.
-/// Pure function so it is deterministic and trivially testable.
+/// Applies fixed short-cycle spaced repetition intervals:
+/// - Again (Học lại): 1 phút
+/// - Hard (Khó): 1 giờ
+/// - Good (Tốt): 3 giờ
+/// - Easy (Dễ): 12 giờ
 pub fn apply_review(state: &SrsState, rating: ReviewRating, now: DateTime<Utc>) -> SrsState {
     let mut next = state.clone();
 
@@ -28,53 +31,28 @@ pub fn apply_review(state: &SrsState, rating: ReviewRating, now: DateTime<Utc>) 
             next.status = CardStatus::Learning;
         }
         ReviewRating::Hard => {
+            next.repetitions = next.repetitions.max(1);
+            next.interval_days = 0;
             next.ease_factor = (next.ease_factor - 0.15).max(MIN_EASE_FACTOR);
-            if next.repetitions == 0 {
-                next.repetitions = 1;
-                next.interval_days = 1;
-                next.due_at = now + Duration::hours(12);
-                next.status = CardStatus::Learning;
-            } else {
-                let scaled = ((next.interval_days.max(1) as f64) * 1.2).round() as u32;
-                next.interval_days = scaled.max(next.interval_days.max(1));
-                next.due_at = now + Duration::days(next.interval_days as i64);
-                next.status = status_for_interval(next.interval_days);
-            }
+            next.due_at = now + Duration::hours(1);
+            next.status = CardStatus::Learning;
         }
         ReviewRating::Good => {
             next.repetitions = next.repetitions.saturating_add(1);
-            next.interval_days = match next.repetitions {
-                1 => 1,
-                2 => 6,
-                _ => ((next.interval_days.max(1) as f64) * next.ease_factor).round() as u32,
-            }
-            .max(1);
-            next.due_at = now + Duration::days(next.interval_days as i64);
-            next.status = status_for_interval(next.interval_days);
+            next.interval_days = 0;
+            next.due_at = now + Duration::hours(3);
+            next.status = CardStatus::Review;
         }
         ReviewRating::Easy => {
             next.repetitions = next.repetitions.saturating_add(1);
+            next.interval_days = 1;
             next.ease_factor = (next.ease_factor + 0.15).min(3.0);
-            let base = match next.repetitions {
-                1 => 4,
-                2 => 8,
-                _ => ((next.interval_days.max(1) as f64) * next.ease_factor * 1.3).round() as u32,
-            };
-            next.interval_days = base.max(4);
-            next.due_at = now + Duration::days(next.interval_days as i64);
-            next.status = status_for_interval(next.interval_days);
+            next.due_at = now + Duration::hours(12);
+            next.status = CardStatus::Review;
         }
     }
 
     next
-}
-
-fn status_for_interval(interval_days: u32) -> CardStatus {
-    if interval_days >= MASTERED_INTERVAL_DAYS {
-        CardStatus::Mastered
-    } else {
-        CardStatus::Review
-    }
 }
 
 /// Computes human-readable interval labels for each rating button (Anki-style).
@@ -117,29 +95,25 @@ mod tests {
     }
 
     #[test]
-    fn good_progression_follows_sm2_schedule() {
+    fn ratings_schedule_expected_short_intervals() {
         let now = sample_now();
         let state = SrsState::new_card(now);
 
-        let after_1 = apply_review(&state, ReviewRating::Good, now);
-        assert_eq!(after_1.repetitions, 1);
-        assert_eq!(after_1.interval_days, 1);
-        assert_eq!(after_1.status, CardStatus::Review);
+        let again = apply_review(&state, ReviewRating::Again, now);
+        assert_eq!(again.due_at, now + Duration::minutes(1));
+        assert_eq!(again.status, CardStatus::Learning);
 
-        let after_2 = apply_review(&after_1, ReviewRating::Good, now);
-        assert_eq!(after_2.repetitions, 2);
-        assert_eq!(after_2.interval_days, 6);
-        assert_eq!(after_2.status, CardStatus::Review);
+        let hard = apply_review(&state, ReviewRating::Hard, now);
+        assert_eq!(hard.due_at, now + Duration::hours(1));
+        assert_eq!(hard.status, CardStatus::Learning);
 
-        let after_3 = apply_review(&after_2, ReviewRating::Good, now);
-        assert_eq!(after_3.repetitions, 3);
-        assert_eq!(after_3.interval_days, 15);
-        assert_eq!(after_3.status, CardStatus::Review);
+        let good = apply_review(&state, ReviewRating::Good, now);
+        assert_eq!(good.due_at, now + Duration::hours(3));
+        assert_eq!(good.status, CardStatus::Review);
 
-        let after_4 = apply_review(&after_3, ReviewRating::Good, now);
-        assert_eq!(after_4.repetitions, 4);
-        assert!(after_4.interval_days >= MASTERED_INTERVAL_DAYS);
-        assert_eq!(after_4.status, CardStatus::Mastered);
+        let easy = apply_review(&state, ReviewRating::Easy, now);
+        assert_eq!(easy.due_at, now + Duration::hours(12));
+        assert_eq!(easy.status, CardStatus::Review);
     }
 
     #[test]
@@ -161,25 +135,14 @@ mod tests {
     }
 
     #[test]
-    fn easy_grants_bonus_interval_and_raises_ease() {
-        let now = sample_now();
-        let state = SrsState::new_card(now);
-
-        let after_easy = apply_review(&state, ReviewRating::Easy, now);
-        assert_eq!(after_easy.interval_days, 4);
-        assert!(after_easy.ease_factor > 2.5);
-        assert_eq!(after_easy.status, CardStatus::Review);
-    }
-
-    #[test]
     fn preview_intervals_formats_clean_labels() {
         let now = sample_now();
         let state = SrsState::new_card(now);
         let preview = preview_intervals(&state, now);
 
         assert_eq!(preview.again, "1 phút");
-        assert_eq!(preview.hard, "12 giờ");
-        assert_eq!(preview.good, "1 ngày");
-        assert_eq!(preview.easy, "4 ngày");
+        assert_eq!(preview.hard, "1 giờ");
+        assert_eq!(preview.good, "3 giờ");
+        assert_eq!(preview.easy, "12 giờ");
     }
 }

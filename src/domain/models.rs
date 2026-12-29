@@ -112,17 +112,17 @@ impl SrsState {
         if self.status == CardStatus::Mastered {
             return "Đã thành thạo".to_string();
         }
-        let diff = self.due_at.signed_duration_since(now);
-        if diff.num_seconds() <= 0 {
+        let secs = self.due_at.signed_duration_since(now).num_seconds();
+        if secs <= 0 {
             "Đến hạn ngay".to_string()
-        } else if diff.num_seconds() < 60 {
-            format!("Sau {} giây", diff.num_seconds().max(1))
-        } else if diff.num_hours() < 1 {
-            format!("Sau {} phút", (diff.num_seconds() + 59) / 60)
-        } else if diff.num_hours() < 24 {
-            format!("Sau {} giờ", diff.num_hours())
+        } else if secs < 60 {
+            format!("Sau {} giây", secs.max(1))
+        } else if secs < 3_540 {
+            format!("Sau {} phút", (secs + 59) / 60)
+        } else if secs < 86_400 {
+            format!("Sau {} giờ", ((secs + 1_800) / 3_600).max(1))
         } else {
-            format!("Sau {} ngày", (diff.num_hours() + 12) / 24)
+            format!("Sau {} ngày", (secs + 43_200) / 86_400)
         }
     }
 }
