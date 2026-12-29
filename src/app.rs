@@ -73,6 +73,7 @@ fn build_router(state: AppState) -> Router {
         // Dashboard & Decks
         .route("/", get(dashboard::index))
         .route("/decks", post(dashboard::create_deck))
+        .route("/decks/seed", post(dashboard::seed_library_decks))
         .route("/decks/filter", get(dashboard::filter_library_decks))
         .route(
             "/decks/{id}",

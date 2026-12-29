@@ -1,4 +1,5 @@
 pub mod queries;
+pub mod seeder;
 
 use std::collections::HashMap;
 use std::str::FromStr;

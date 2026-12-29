@@ -1,9 +1,10 @@
-use axum::extract::{Form, Path, Query};
-use axum::response::IntoResponse;
+use axum::extract::{Form, Path, Query, State};
+use axum::response::{IntoResponse, Redirect};
 use chrono::Utc;
 use serde::Deserialize;
 use uuid::Uuid;
 
+use crate::app::AppState;
 use crate::auth::CurrentUser;
 use crate::domain::models::{CreateDeckInput, DeckFilter};
 use crate::error::AppError;
@@ -125,4 +126,16 @@ pub async fn toggle_save_deck(
         my_decks,
         from_my,
     }))
+}
+
+/// Synchronously seeds any missing curated library decks (32 decks · 1,390 words)
+/// for the current user without touching their custom decks or SRS progress.
+pub async fn seed_library_decks(
+    State(app): State<AppState>,
+    user: CurrentUser,
+) -> impl IntoResponse {
+    if let Err(err) = app.auth.seed_vocab_for_user(user.account.id).await {
+        tracing::error!("Lỗi nạp lại thư viện từ vựng: {err}");
+    }
+    Redirect::to("/")
 }

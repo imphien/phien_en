@@ -60,48 +60,24 @@ impl InMemoryCache {
         }
     }
 
-    /// Initializes from normalized PostgreSQL rows, or bulk-seeds a brand-new user into PostgreSQL.
+    /// Initializes from normalized PostgreSQL rows without ever issuing destructive wipes on load.
     pub fn from_db(loaded: Option<(Vec<Deck>, Vec<Card>, Vec<ReviewLog>)>, writer: DbWriter) -> Self {
         let now = Utc::now();
-        match loaded {
-            Some((decks, cards, review_logs)) => {
-                let mut state = CacheState::default();
-                for deck in decks {
-                    state.decks.insert(deck.id, deck);
-                }
-                for card in cards {
-                    state.cards.insert(card.id, card);
-                }
-                state.review_logs = review_logs;
-                Self {
-                    state: Arc::new(RwLock::new(state)),
-                    started_at: now,
-                    storage_path: None,
-                    db: Some(writer),
-                }
+        let mut state = CacheState::default();
+        if let Some((decks, cards, review_logs)) = loaded {
+            for deck in decks {
+                state.decks.insert(deck.id, deck);
             }
-            None => {
-                let seed = build_seed_data(now);
-                writer.send(DbOp::ReplaceAllVocab {
-                    user_id: writer.user_id(),
-                    decks: seed.decks.clone(),
-                    cards: seed.cards.clone(),
-                    review_logs: Vec::new(),
-                });
-                let mut state = CacheState::default();
-                for deck in seed.decks {
-                    state.decks.insert(deck.id, deck);
-                }
-                for card in seed.cards {
-                    state.cards.insert(card.id, card);
-                }
-                Self {
-                    state: Arc::new(RwLock::new(state)),
-                    started_at: now,
-                    storage_path: None,
-                    db: Some(writer),
-                }
+            for card in cards {
+                state.cards.insert(card.id, card);
             }
+            state.review_logs = review_logs;
+        }
+        Self {
+            state: Arc::new(RwLock::new(state)),
+            started_at: now,
+            storage_path: None,
+            db: Some(writer),
         }
     }
 

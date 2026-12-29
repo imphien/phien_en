@@ -1,12 +1,21 @@
 {% if library_decks.is_empty() %}
-<div class="ff-surface p-9 text-center">
-    <p class="text-base font-bold ff-heading">Không tìm thấy bộ thẻ phù hợp</p>
-    <p class="mt-1.5 text-sm ff-body">Thử đổi từ khóa, chủ đề hoặc bậc CEFR khác.</p>
-    <button type="button"
-            onclick="resetLibraryFilters()"
-            class="mt-4 ff-pill-secondary px-5 py-2 text-xs">
-        Xóa bộ lọc
-    </button>
+<div class="ff-surface p-9 text-center space-y-4">
+    <div>
+        <p class="text-base font-bold ff-heading">Không tìm thấy bộ thẻ phù hợp</p>
+        <p class="mt-1.5 text-sm ff-body">Thử đổi từ khóa, chủ đề, bậc CEFR hoặc nạp lại thư viện từ vựng mẫu.</p>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button"
+                onclick="resetLibraryFilters()"
+                class="ff-pill-secondary px-5 py-2 text-xs cursor-pointer">
+            Xóa bộ lọc
+        </button>
+        <form action="/decks/seed" method="post" class="inline">
+            <button type="submit" class="ff-pill-primary px-5 py-2 text-xs cursor-pointer">
+                Nạp thư viện từ vựng mẫu
+            </button>
+        </form>
+    </div>
 </div>
 {% else %}
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

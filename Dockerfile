@@ -6,14 +6,14 @@ WORKDIR /app
 # Cache dependencies first
 COPY Cargo.toml Cargo.lock ./
 RUN mkdir -p src && echo "pub fn _dummy() {}" > src/lib.rs && echo "fn main() {}" > src/main.rs
-RUN cargo build --release && rm -rf src
+RUN cargo build --release --bin phien_en && rm -rf src
 
 # Copy full source, templates, SQL migrations, and embedded vocabulary JSON data
 COPY src ./src
 COPY templates ./templates
 COPY migrations ./migrations
 COPY data/vocab ./data/vocab
-RUN touch src/lib.rs src/main.rs && cargo build --release
+RUN touch src/lib.rs src/main.rs && cargo build --release --bin phien_en
 
 # ---- Stage 2: Minimal Runtime Image ----
 FROM debian:bookworm-slim

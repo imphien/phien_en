@@ -20,7 +20,7 @@ use uuid::Uuid;
 use crate::app::AppState;
 use crate::cache::memory::InMemoryCache;
 use crate::cache::VocabRepository;
-use crate::db::{queries, DbWriter};
+use crate::db::{queries, seeder, DbWriter};
 use crate::listening::store::ListeningStore;
 use crate::reading::store::ReadingStore;
 use crate::speaking::store::SpeakingStore;
@@ -70,13 +70,14 @@ impl Deref for CurrentUser {
     }
 }
 
-/// Manages user accounts, signed sessions, and lazy-loaded per-user JSON stores.
+/// Manages user accounts, signed sessions, and lazy-loaded per-user stores.
 #[derive(Clone)]
 pub struct AuthManager {
     data_dir: PathBuf,
     users_path: Option<PathBuf>,
     users: Arc<RwLock<Vec<UserAccount>>>,
     stores_cache: Arc<RwLock<HashMap<Uuid, Arc<UserStores>>>>,
+    init_lock: Arc<tokio::sync::Mutex<()>>,
     session_secret: Arc<Vec<u8>>,
     db_pool: Option<PgPool>,
 }
@@ -88,6 +89,7 @@ impl AuthManager {
             users_path: None,
             users: Arc::new(RwLock::new(Vec::new())),
             stores_cache: Arc::new(RwLock::new(HashMap::new())),
+            init_lock: Arc::new(tokio::sync::Mutex::new(())),
             session_secret: Arc::new(crypto::generate_random_secret().into_bytes()),
             db_pool: None,
         }
@@ -115,6 +117,7 @@ impl AuthManager {
             users_path: Some(users_path),
             users: Arc::new(RwLock::new(users)),
             stores_cache: Arc::new(RwLock::new(HashMap::new())),
+            init_lock: Arc::new(tokio::sync::Mutex::new(())),
             session_secret: Arc::new(secret.into_bytes()),
             db_pool: None,
         }
@@ -142,6 +145,7 @@ impl AuthManager {
             users_path: None,
             users: Arc::new(RwLock::new(users)),
             stores_cache: Arc::new(RwLock::new(HashMap::new())),
+            init_lock: Arc::new(tokio::sync::Mutex::new(())),
             session_secret: Arc::new(secret.into_bytes()),
             db_pool: Some(pg_pool),
         }
@@ -244,11 +248,17 @@ impl AuthManager {
             (account, is_first)
         };
 
-        // Persist durably to PostgreSQL first if configured
+        // Persist durably to PostgreSQL first if configured, and seed 32 curated decks immediately
         if let Some(pool) = self.db_pool.as_ref() {
             queries::insert_user(pool, &account)
                 .await
                 .map_err(|e| format!("Không thể lưu tài khoản lên cơ sở dữ liệu: {e}"))?;
+            if let Err(err) = seeder::seed_user_vocab_if_missing(pool, account.id).await {
+                tracing::error!(
+                    "Cảnh báo: không thể seed từ vựng ngay khi đăng ký {}: {err}",
+                    account.username
+                );
+            }
         }
 
         {
@@ -295,8 +305,30 @@ impl AuthManager {
         self.get_user(user_id)
     }
 
-    /// Returns (and caches) the isolated 5 stores for `user_id`, loading from
-    /// Supabase PostgreSQL when configured or from local per-user JSON files otherwise.
+    /// Re-seeds any missing library vocabulary decks for `user_id` and invalidates cached stores.
+    pub async fn seed_vocab_for_user(&self, user_id: Uuid) -> Result<seeder::SeedReport, String> {
+        let _guard = self.init_lock.lock().await;
+        if let Some(pool) = self.db_pool.as_ref() {
+            let report = seeder::seed_user_vocab_if_missing(pool, user_id).await?;
+            self.stores_cache
+                .write()
+                .expect("stores_cache RwLock poisoned")
+                .remove(&user_id);
+            Ok(report)
+        } else {
+            let stores = self.stores_for_user_inner(user_id).await;
+            let stats = stores.repo.reset_to_seed();
+            Ok(seeder::SeedReport {
+                decks_added: stats.decks_count,
+                cards_added: stats.cards_count,
+                total_decks: stats.decks_count,
+                total_cards: stats.cards_count,
+            })
+        }
+    }
+
+    /// Returns (and caches) the isolated 5 stores for `user_id`, strictly single-flight
+    /// so concurrent requests never double-initialize or race against Supabase seeding.
     pub async fn stores_for_user(&self, user_id: Uuid) -> Arc<UserStores> {
         if let Some(existing) = self
             .stores_cache
@@ -308,7 +340,27 @@ impl AuthManager {
             return existing;
         }
 
+        let _lock = self.init_lock.lock().await;
+        self.stores_for_user_inner(user_id).await
+    }
+
+    async fn stores_for_user_inner(&self, user_id: Uuid) -> Arc<UserStores> {
+        if let Some(existing) = self
+            .stores_cache
+            .read()
+            .expect("stores_cache RwLock poisoned")
+            .get(&user_id)
+            .cloned()
+        {
+            return existing;
+        }
+
         let stores = if let Some(pool) = self.db_pool.as_ref() {
+            // Ensure all 32 curated library decks (1,390 words) exist in Supabase synchronously
+            if let Err(err) = seeder::seed_user_vocab_if_missing(pool, user_id).await {
+                tracing::error!("Lỗi tự động seed từ vựng cho user {user_id}: {err}");
+            }
+
             let (vocab_res, listen_res, speak_res, write_res, read_res) = tokio::join!(
                 queries::load_vocab(pool, user_id),
                 queries::load_listening(pool, user_id),
