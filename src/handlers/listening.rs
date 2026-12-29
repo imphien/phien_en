@@ -109,7 +109,9 @@ pub async fn create_lesson(
         }
         parsed
     } else {
-        match fetch_youtube_captions(&video_id).await {
+        let gemini_key = state.listening.effective_gemini_key();
+        let gemini_model = state.listening.effective_gemini_model();
+        match fetch_youtube_captions(&video_id, gemini_key.as_deref(), &gemini_model).await {
             Ok(segs) if !segs.is_empty() => segs,
             Ok(_) => {
                 return render_hub_with_error(

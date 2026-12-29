@@ -5,6 +5,9 @@ use crate::listening::ListeningSegment;
 
 const WEB_UA: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 const ANDROID_UA: &str = "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip";
+const ANDROID_VR_UA: &str = "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip";
+const IOS_UA: &str = "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)";
+const CONSENT_COOKIE: &str = "CONSENT=PENDING+987; SOCS=CAESHAgBEhJnd3NfMjAyNDA1MjktMF9SQzIaAmVuIAEaBgiA_LyuBg";
 
 /// Extracts the 11-character YouTube video ID from common YouTube URL formats or raw IDs.
 pub fn extract_youtube_id(input: &str) -> Option<String> {
@@ -39,7 +42,18 @@ pub fn extract_youtube_id(input: &str) -> Option<String> {
 
 async fn curl_get(url: &str, user_agent: &str) -> Result<String, String> {
     let out = Command::new("curl")
-        .args(["-sSL", "--max-time", "15", "-A", user_agent, url])
+        .args([
+            "-sSL",
+            "--max-time",
+            "15",
+            "-A",
+            user_agent,
+            "-H",
+            "Accept-Language: en-US,en;q=0.9",
+            "-b",
+            CONSENT_COOKIE,
+            url,
+        ])
         .output()
         .await
         .map_err(|e| format!("Không thể chạy curl: {e}"))?;
@@ -62,6 +76,10 @@ async fn curl_post_json(url: &str, body: &str, user_agent: &str) -> Result<Strin
             "POST",
             "-H",
             "Content-Type: application/json",
+            "-H",
+            "Accept-Language: en-US,en;q=0.9",
+            "-b",
+            CONSENT_COOKIE,
             "-A",
             user_agent,
             "--data-binary",
@@ -120,37 +138,66 @@ pub async fn fetch_video_metadata(video_id: &str) -> (String, String) {
 }
 
 /// Extracts English timestamped captions from YouTube and splits cleanly into individual sentences
-/// separated by periods (`.` / `?` / `!`) using word-level timestamps whenever available.
-pub async fn fetch_youtube_captions(video_id: &str) -> Result<Vec<ListeningSegment>, String> {
-    let watch_url = format!("https://www.youtube.com/watch?v={video_id}&hl=en");
+/// separated by periods (`.` / `?` / `!`).
+///
+/// Strategy cascade:
+/// 1. Multi-client YouTube Innertube (`ANDROID_VR`, `ANDROID`, `IOS`, `TVHTML5_SIMPLY_EMBEDDED_PLAYER`)
+///    with EU `SOCS`/`CONSENT` cookies.
+/// 2. Embedded `captionTracks` from watch HTML.
+/// 3. Direct `api/timedtext` XML endpoint.
+/// 4. Gemini Native YouTube Video Transcription (`file_data.file_uri`) — immune to cloud datacenter
+///    IP blocks (Render / Fly / Railway) and works even if the video has no uploaded captions!
+pub async fn fetch_youtube_captions(
+    video_id: &str,
+    gemini_key: Option<&str>,
+    gemini_model: &str,
+) -> Result<Vec<ListeningSegment>, String> {
+    let watch_url = format!("https://www.youtube.com/watch?v={video_id}&hl=en&bpctr=9999999999");
     let html = curl_get(&watch_url, WEB_UA).await.unwrap_or_default();
 
-    // Strategy 1: Innertube ANDROID player with live INNERTUBE_API_KEY
+    // Strategy 1: Multi-client Innertube player with live INNERTUBE_API_KEY
     if let Some(api_key) = extract_innertube_api_key(&html) {
         let innertube_url = format!(
             "https://www.youtube.com/youtubei/v1/player?key={api_key}&prettyPrint=false"
         );
-        let innertube_body = serde_json::json!({
-            "context": {
-                "client": {
-                    "clientName": "ANDROID",
-                    "clientVersion": "20.10.38",
-                    "hl": "en",
-                    "gl": "US"
-                }
-            },
-            "videoId": video_id
-        })
-        .to_string();
 
-        if let Ok(raw) = curl_post_json(&innertube_url, &innertube_body, ANDROID_UA).await {
-            if let Ok(json) = serde_json::from_str::<Value>(&raw) {
-                if let Some(base_url) = pick_english_caption_url(&json) {
-                    if let Ok(segments) =
-                        download_and_parse_caption_track(&base_url, ANDROID_UA).await
-                    {
-                        if !segments.is_empty() {
-                            return Ok(segments);
+        let clients: &[(&str, &str, &str)] = &[
+            ("ANDROID_VR", "1.60.19", ANDROID_VR_UA),
+            ("ANDROID", "20.10.38", ANDROID_UA),
+            ("IOS", "20.10.4", IOS_UA),
+            ("TVHTML5_SIMPLY_EMBEDDED_PLAYER", "2.0", WEB_UA),
+        ];
+
+        for &(client_name, client_version, ua) in clients {
+            let mut body_val = serde_json::json!({
+                "context": {
+                    "client": {
+                        "clientName": client_name,
+                        "clientVersion": client_version,
+                        "hl": "en",
+                        "gl": "US"
+                    }
+                },
+                "videoId": video_id
+            });
+            if client_name == "TVHTML5_SIMPLY_EMBEDDED_PLAYER" {
+                body_val["context"]["thirdParty"] = serde_json::json!({
+                    "embedUrl": "https://www.youtube.com"
+                });
+            }
+
+            if let Ok(raw) = curl_post_json(&innertube_url, &body_val.to_string(), ua).await {
+                if let Ok(json) = serde_json::from_str::<Value>(&raw) {
+                    if let Some(base_url) = pick_english_caption_url(&json) {
+                        if let Ok(segments) = download_and_parse_caption_track(&base_url, ua).await
+                        {
+                            if !segments.is_empty() {
+                                tracing::info!(
+                                    "Lấy phụ đề YouTube {video_id} thành công qua {client_name} ({} câu).",
+                                    segments.len()
+                                );
+                                return Ok(segments);
+                            }
                         }
                     }
                 }
@@ -158,16 +205,219 @@ pub async fn fetch_youtube_captions(video_id: &str) -> Result<Vec<ListeningSegme
         }
     }
 
-    // Strategy 2: Fallback to watch page captionTracks
+    // Strategy 2: Watch page embedded captionTracks
     if let Some(base_url) = extract_caption_url_from_html(&html) {
         if let Ok(segments) = download_and_parse_caption_track(&base_url, WEB_UA).await {
             if !segments.is_empty() {
+                tracing::info!(
+                    "Lấy phụ đề YouTube {video_id} thành công qua watch HTML ({} câu).",
+                    segments.len()
+                );
                 return Ok(segments);
             }
         }
     }
 
-    Err("Không lấy được phụ đề tiếng Anh tự động từ video YouTube này (video có thể chưa có phụ đề EN hoặc bị YouTube giới hạn). Bạn có thể dán phụ đề SRT/văn bản ở ô bên dưới để tạo bài học ngay.".to_string())
+    // Strategy 3: Direct timedtext endpoint for manual EN captions
+    for lang in ["en", "en-US", "en-GB"] {
+        let direct_url =
+            format!("https://www.youtube.com/api/timedtext?v={video_id}&lang={lang}&fmt=srv3");
+        if let Ok(segments) = download_and_parse_caption_track(&direct_url, WEB_UA).await {
+            if !segments.is_empty() {
+                tracing::info!(
+                    "Lấy phụ đề YouTube {video_id} thành công qua timedtext ({} câu).",
+                    segments.len()
+                );
+                return Ok(segments);
+            }
+        }
+    }
+
+    // Strategy 4: Gemini Native YouTube Video Transcription (bypasses datacenter IP blocks!)
+    if let Some(api_key) = gemini_key {
+        tracing::info!(
+            "YouTube trực tiếp bị giới hạn trên server cho {video_id}, chuyển sang Gemini chép phụ đề tự động..."
+        );
+        match transcribe_youtube_with_gemini(api_key, gemini_model, video_id).await {
+            Ok(segments) if !segments.is_empty() => {
+                tracing::info!(
+                    "Gemini tạo phụ đề YouTube {video_id} thành công ({} câu).",
+                    segments.len()
+                );
+                return Ok(segments);
+            }
+            Ok(_) => {
+                tracing::warn!("Gemini trả về danh sách câu trống cho video {video_id}.");
+            }
+            Err(err) => {
+                tracing::warn!("Gemini fallback chép phụ đề YouTube {video_id} thất bại: {err}");
+            }
+        }
+    }
+
+    Err("Không lấy được phụ đề tiếng Anh tự động từ video YouTube này (video có thể là riêng tư, quá dài, chưa có tiếng Anh hoặc bị YouTube giới hạn). Bạn có thể dán phụ đề SRT/văn bản ở ô bên dưới để tạo bài học ngay.".to_string())
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct GeminiYoutubeTranscript {
+    segments: Vec<GeminiYoutubeSeg>,
+}
+
+#[derive(Debug, serde::Deserialize)]
+struct GeminiYoutubeSeg {
+    start_sec: f64,
+    end_sec: f64,
+    text: String,
+    #[serde(default)]
+    translation: String,
+}
+
+async fn transcribe_youtube_with_gemini(
+    api_key: &str,
+    model: &str,
+    video_id: &str,
+) -> Result<Vec<ListeningSegment>, String> {
+    use tokio::io::AsyncWriteExt;
+
+    let model_name = if model.trim().is_empty() {
+        "gemini-3.5-flash-lite"
+    } else {
+        model.trim()
+    };
+    let video_url = format!("https://www.youtube.com/watch?v={video_id}");
+
+    let prompt = r#"Listen carefully to the spoken English in this YouTube video and transcribe it verbatim into individual sentences for an English dictation & shadowing exercise.
+
+RULES:
+1. Split strictly by natural complete sentences (ending in `.`, `?`, or `!`) — 1 short/medium sentence per segment (ideal 5 to 22 words).
+2. Provide accurate `start_sec` and `end_sec` (numbers in seconds, e.g. 12.5) matching when that sentence is spoken in the video.
+3. `text`: exact verbatim English spoken sentence with proper punctuation and capitalization.
+4. `translation`: natural concise Vietnamese translation of that sentence.
+5. Transcribe up to the first 60 spoken sentences (or the whole video if shorter). Skip music-only intros/outros.
+
+Return ONLY valid JSON:
+{
+  "segments": [
+    {
+      "start_sec": 0.5,
+      "end_sec": 4.2,
+      "text": "Example spoken English sentence.",
+      "translation": "Câu tiếng Việt dịch sát nghĩa."
+    }
+  ]
+}"#;
+
+    let payload = serde_json::json!({
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {
+                        "file_data": {
+                            "file_uri": video_url
+                        }
+                    },
+                    {
+                        "text": prompt
+                    }
+                ]
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.1,
+            "responseMimeType": "application/json"
+        }
+    });
+
+    let payload_str = serde_json::to_string(&payload).map_err(|e| e.to_string())?;
+    let endpoint = format!(
+        "https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+    );
+
+    let mut child = Command::new("curl")
+        .args([
+            "-sS",
+            "--max-time",
+            "90",
+            "-X",
+            "POST",
+            "-H",
+            "Content-Type: application/json",
+            "-H",
+            &format!("x-goog-api-key: {api_key}"),
+            "--data-binary",
+            "@-",
+            &endpoint,
+        ])
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("Không thể kết nối Gemini: {e}"))?;
+
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin
+            .write_all(payload_str.as_bytes())
+            .await
+            .map_err(|e| format!("Lỗi gửi dữ liệu tới Gemini: {e}"))?;
+    }
+
+    let out = child
+        .wait_with_output()
+        .await
+        .map_err(|e| format!("Lỗi chờ phản hồi Gemini: {e}"))?;
+
+    if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        return Err(format!("Gemini request thất bại: {stderr}"));
+    }
+
+    let raw_resp = String::from_utf8(out.stdout).map_err(|e| e.to_string())?;
+    let resp_json: Value =
+        serde_json::from_str(&raw_resp).map_err(|e| format!("JSON phản hồi lỗi: {e}"))?;
+
+    if let Some(err_msg) = resp_json.pointer("/error/message").and_then(Value::as_str) {
+        return Err(err_msg.to_string());
+    }
+
+    let text_part = resp_json
+        .pointer("/candidates/0/content/parts/0/text")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "Gemini không trả về nội dung.".to_string())?;
+
+    let cleaned = strip_json_fences(text_part);
+    let parsed: GeminiYoutubeTranscript =
+        serde_json::from_str(cleaned).map_err(|e| format!("Không đọc được transcript JSON: {e}"))?;
+
+    let mut segments = Vec::new();
+    for s in parsed.segments {
+        let txt = clean_caption_text(&s.text);
+        if txt.is_empty() {
+            continue;
+        }
+        let start = s.start_sec.max(0.0);
+        let end = s.end_sec.max(start + 0.8);
+        segments.push(ListeningSegment {
+            index: segments.len(),
+            start_sec: (start * 100.0).round() / 100.0,
+            end_sec: (end * 100.0).round() / 100.0,
+            text: txt,
+            translation: s.translation.trim().to_string(),
+        });
+    }
+    segments.truncate(160);
+    Ok(segments)
+}
+
+fn strip_json_fences(raw: &str) -> &str {
+    let t = raw.trim();
+    if let Some(rest) = t.strip_prefix("```json") {
+        return rest.trim().trim_end_matches("```").trim();
+    }
+    if let Some(rest) = t.strip_prefix("```") {
+        return rest.trim().trim_end_matches("```").trim();
+    }
+    t
 }
 
 fn extract_innertube_api_key(html: &str) -> Option<String> {
