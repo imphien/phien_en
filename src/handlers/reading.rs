@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use crate::auth::CurrentUser;
+use crate::db::{queries, vocab};
 use crate::domain::models::{CardFilter, CreateCardInput, CreateDeckInput};
 use crate::error::AppError;
 use crate::reading::ai::{
@@ -19,6 +20,7 @@ use crate::reading::{
     is_answer_correct, normalize_level, parse_clean_paragraphs, ReadingExplanation, ReadingPassage,
 };
 use crate::templates::{HtmlTemplate, ReadingHubTemplate, ReadingRoomTemplate};
+use crate::utils::{effective_gemini_key, effective_gemini_model};
 
 #[derive(Debug, Deserialize, Default)]
 pub struct HubFilterQuery {
@@ -129,13 +131,36 @@ pub struct SaveVocabResponse {
     pub custom_decks: Vec<SimpleDeckOption>,
 }
 
-fn render_hub_with_error(
+async fn list_filtered_passages(
+    state: &CurrentUser,
+    query: &str,
+    level: &str,
+) -> Result<Vec<ReadingPassage>, AppError> {
+    let mut passages = queries::load_reading(&state.pool, state.user_id())
+        .await
+        .map_err(AppError::Internal)?;
+
+    let q = query.trim().to_lowercase();
+    let lv = level.trim().to_uppercase();
+    passages.retain(|p| {
+        let match_q = q.is_empty()
+            || p.title.to_lowercase().contains(&q)
+            || p.topic.to_lowercase().contains(&q)
+            || p.source_name.to_lowercase().contains(&q);
+        let match_lv = lv.is_empty() || lv == "ALL" || p.level.eq_ignore_ascii_case(&lv);
+        match_q && match_lv
+    });
+    passages.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+    Ok(passages)
+}
+
+async fn render_hub_with_error(
     state: &CurrentUser,
     error_message: String,
     prefill_topic: String,
     prefill_mode: &str,
 ) -> Response {
-    let passages = state.reading.list_passages("", "");
+    let passages = list_filtered_passages(state, "", "").await.unwrap_or_default();
     HtmlTemplate(ReadingHubTemplate {
         active_nav: "reading",
         passages,
@@ -151,9 +176,9 @@ fn render_hub_with_error(
 pub async fn hub(
     state: CurrentUser,
     Query(query): Query<HubFilterQuery>,
-) -> impl IntoResponse {
-    let passages = state.reading.list_passages(&query.q, &query.level);
-    HtmlTemplate(ReadingHubTemplate {
+) -> Result<impl IntoResponse, AppError> {
+    let passages = list_filtered_passages(&state, &query.q, &query.level).await?;
+    Ok(HtmlTemplate(ReadingHubTemplate {
         active_nav: "reading",
         passages,
         filter_q: query.q,
@@ -161,11 +186,9 @@ pub async fn hub(
         error_message: String::new(),
         prefill_topic: String::new(),
         prefill_mode: "topic".to_string(),
-    })
+    }))
 }
 
-/// AI generates an original English reading passage on a topic & level (A2–C2),
-/// complete with questions, answers, and step-by-step explanations.
 pub async fn generate_from_topic(
     state: CurrentUser,
     Form(form): Form<GenerateByTopicForm>,
@@ -177,20 +200,22 @@ pub async fn generate_from_topic(
             "Vui lòng nhập chủ đề để AI tạo bài đọc.".to_string(),
             String::new(),
             "topic",
-        );
+        )
+        .await;
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return render_hub_with_error(
             &state,
             "Chưa cấu hình GEMINI_API_KEY trong file .env ở thư mục dự án.".to_string(),
             topic.to_string(),
             "topic",
-        );
+        )
+        .await;
     };
 
     let level = normalize_level(&form.level);
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
 
     match generate_reading_by_topic(&api_key, &model, topic, &level).await {
         Ok(gen) => {
@@ -209,15 +234,23 @@ pub async fn generate_from_topic(
                 last_score: None,
                 created_at: Utc::now(),
             };
-            let saved = state.reading.add_passage(passage);
-            Redirect::to(&format!("/reading/{}", saved.id)).into_response()
+            if let Err(err) =
+                queries::insert_reading_passage(&state.pool, state.user_id(), &passage).await
+            {
+                return render_hub_with_error(
+                    &state,
+                    format!("Không thể lưu bài đọc vào cơ sở dữ liệu: {err}"),
+                    topic.to_string(),
+                    "topic",
+                )
+                .await;
+            }
+            Redirect::to(&format!("/reading/{}", passage.id)).into_response()
         }
-        Err(msg) => render_hub_with_error(&state, msg, topic.to_string(), "topic"),
+        Err(msg) => render_hub_with_error(&state, msg, topic.to_string(), "topic").await,
     }
 }
 
-/// User pastes an English passage -> cleans into pure paragraphs -> AI generates
-/// questions, answers, and step-by-step explanations.
 pub async fn create_from_text(
     state: CurrentUser,
     Form(form): Form<CreateFromTextForm>,
@@ -229,16 +262,18 @@ pub async fn create_from_text(
             "Đoạn văn quá ngắn hoặc chưa hợp lệ. Hãy nhập ít nhất 1 đoạn văn tiếng Anh.".to_string(),
             String::new(),
             "paste",
-        );
+        )
+        .await;
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return render_hub_with_error(
             &state,
             "Chưa cấu hình GEMINI_API_KEY trong file .env ở thư mục dự án.".to_string(),
             String::new(),
             "paste",
-        );
+        )
+        .await;
     };
 
     let level = normalize_level(&form.level);
@@ -253,7 +288,7 @@ pub async fn create_from_text(
         form.title.trim().to_string()
     };
 
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
     match generate_questions_for_article(&api_key, &model, &title, &level, &paragraphs).await {
         Ok(groups) => {
             let passage = ReadingPassage {
@@ -271,10 +306,20 @@ pub async fn create_from_text(
                 last_score: None,
                 created_at: Utc::now(),
             };
-            let saved = state.reading.add_passage(passage);
-            Redirect::to(&format!("/reading/{}", saved.id)).into_response()
+            if let Err(err) =
+                queries::insert_reading_passage(&state.pool, state.user_id(), &passage).await
+            {
+                return render_hub_with_error(
+                    &state,
+                    format!("Không thể lưu bài đọc vào cơ sở dữ liệu: {err}"),
+                    String::new(),
+                    "paste",
+                )
+                .await;
+            }
+            Redirect::to(&format!("/reading/{}", passage.id)).into_response()
         }
-        Err(msg) => render_hub_with_error(&state, msg, String::new(), "paste"),
+        Err(msg) => render_hub_with_error(&state, msg, String::new(), "paste").await,
     }
 }
 
@@ -282,14 +327,18 @@ pub async fn room(
     state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    let passage = state.reading.get_passage(id)?;
+    let uid = state.user_id();
+    let passage = queries::get_reading_passage(&state.pool, uid, id)
+        .await
+        .map_err(AppError::Internal)?
+        .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy bài đọc {id}")))?;
+
     let passage_json = serde_json::to_string(&passage)
         .unwrap_or_else(|_| "{}".to_string())
         .replace("</", "<\\/");
 
-    let custom_decks: Vec<SimpleDeckOption> = state
-        .repo
-        .list_custom_decks()
+    let custom_decks: Vec<SimpleDeckOption> = vocab::list_custom_decks(&state.pool, uid)
+        .await?
         .into_iter()
         .map(|d| SimpleDeckOption {
             id: d.id.to_string(),
@@ -313,12 +362,20 @@ pub async fn submit_answers(
     Path(id): Path<Uuid>,
     Json(payload): Json<SubmitAnswersPayload>,
 ) -> Response {
-    let mut passage = match state.reading.get_passage(id) {
-        Ok(p) => p,
-        Err(err) => {
+    let uid = state.user_id();
+    let mut passage = match queries::get_reading_passage(&state.pool, uid, id).await {
+        Ok(Some(p)) => p,
+        Ok(None) => {
             return (
                 StatusCode::NOT_FOUND,
-                Json(serde_json::json!({ "error": err.to_string() })),
+                Json(serde_json::json!({ "error": format!("Không tìm thấy bài đọc {id}") })),
+            )
+                .into_response();
+        }
+        Err(err) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": err })),
             )
                 .into_response();
         }
@@ -333,8 +390,8 @@ pub async fn submit_answers(
         .collect();
 
     if !missing_numbers.is_empty() {
-        if let Some(api_key) = state.listening.effective_gemini_key() {
-            let model = state.listening.effective_gemini_model();
+        if let Some(api_key) = effective_gemini_key() {
+            let model = effective_gemini_model();
             for q_num in missing_numbers {
                 if let Some(q) = passage
                     .groups
@@ -345,11 +402,18 @@ pub async fn submit_answers(
                 {
                     if let Ok(exp) = explain_reading_question(&api_key, &model, &passage, &q).await
                     {
-                        let _ = state.reading.save_explanation(id, q_num, exp);
+                        let _ = queries::save_reading_explanation(
+                            &state.pool,
+                            id,
+                            q_num,
+                            &exp.answer_verified,
+                            &exp,
+                        )
+                        .await;
                     }
                 }
             }
-            if let Ok(reloaded) = state.reading.get_passage(id) {
+            if let Ok(Some(reloaded)) = queries::get_reading_passage(&state.pool, uid, id).await {
                 passage = reloaded;
             }
         }
@@ -383,7 +447,11 @@ pub async fn submit_answers(
     }
 
     let total = results.len();
-    let _ = state.reading.save_submission(id, payload.answers, score);
+    if let Err(err) =
+        queries::save_reading_submission(&state.pool, uid, id, &payload.answers, score).await
+    {
+        tracing::error!("Không lưu được bài nộp reading: {err}");
+    }
 
     Json(SubmitAnswersResponse {
         score,
@@ -394,11 +462,11 @@ pub async fn submit_answers(
 }
 
 pub async fn reset_attempt(state: CurrentUser, Path(id): Path<Uuid>) -> Response {
-    match state.reading.reset_attempt(id) {
+    match queries::reset_reading_attempt(&state.pool, state.user_id(), id).await {
         Ok(()) => Json(serde_json::json!({ "ok": true })).into_response(),
         Err(err) => (
-            StatusCode::NOT_FOUND,
-            Json(serde_json::json!({ "error": err.to_string() })),
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(serde_json::json!({ "error": err })),
         )
             .into_response(),
     }
@@ -409,12 +477,19 @@ pub async fn explain_question(
     Path(id): Path<Uuid>,
     Json(payload): Json<ExplainQuestionPayload>,
 ) -> Response {
-    let passage = match state.reading.get_passage(id) {
-        Ok(p) => p,
-        Err(err) => {
+    let passage = match queries::get_reading_passage(&state.pool, state.user_id(), id).await {
+        Ok(Some(p)) => p,
+        Ok(None) => {
             return (
                 StatusCode::NOT_FOUND,
-                Json(serde_json::json!({ "error": err.to_string() })),
+                Json(serde_json::json!({ "error": format!("Không tìm thấy bài đọc {id}") })),
+            )
+                .into_response();
+        }
+        Err(err) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": err })),
             )
                 .into_response();
         }
@@ -445,7 +520,7 @@ pub async fn explain_question(
         }
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return (
             StatusCode::BAD_REQUEST,
             Json(serde_json::json!({ "error": "Chưa cấu hình GEMINI_API_KEY trong file .env ở thư mục dự án." })),
@@ -453,13 +528,22 @@ pub async fn explain_question(
             .into_response();
     };
 
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
     match explain_reading_question(&api_key, &model, &passage, &question).await {
         Ok(exp) => {
-            let final_answer = state
-                .reading
-                .save_explanation(id, question.number, exp.clone())
-                .unwrap_or_else(|_| exp.answer_verified.clone());
+            let final_answer = if question.answer.trim().is_empty() {
+                exp.answer_verified.clone()
+            } else {
+                question.answer.clone()
+            };
+            let _ = queries::save_reading_explanation(
+                &state.pool,
+                id,
+                question.number,
+                &exp.answer_verified,
+                &exp,
+            )
+            .await;
             Json(ExplainQuestionResponse {
                 question_number: question.number,
                 answer: final_answer,
@@ -476,12 +560,19 @@ pub async fn explain_question(
 }
 
 pub async fn translate_passage(state: CurrentUser, Path(id): Path<Uuid>) -> Response {
-    let passage = match state.reading.get_passage(id) {
-        Ok(p) => p,
-        Err(err) => {
+    let passage = match queries::get_reading_passage(&state.pool, state.user_id(), id).await {
+        Ok(Some(p)) => p,
+        Ok(None) => {
             return (
                 StatusCode::NOT_FOUND,
-                Json(serde_json::json!({ "error": err.to_string() })),
+                Json(serde_json::json!({ "error": format!("Không tìm thấy bài đọc {id}") })),
+            )
+                .into_response();
+        }
+        Err(err) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": err })),
             )
                 .into_response();
         }
@@ -496,7 +587,7 @@ pub async fn translate_passage(state: CurrentUser, Path(id): Path<Uuid>) -> Resp
         .into_response();
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return (
             StatusCode::BAD_REQUEST,
             Json(serde_json::json!({ "error": "Chưa cấu hình GEMINI_API_KEY trong file .env ở thư mục dự án." })),
@@ -504,10 +595,10 @@ pub async fn translate_passage(state: CurrentUser, Path(id): Path<Uuid>) -> Resp
             .into_response();
     };
 
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
     match translate_passage_vi(&api_key, &model, &passage.paragraphs).await {
         Ok(translations) => {
-            let _ = state.reading.save_translations(id, translations.clone());
+            let _ = queries::save_reading_translations(&state.pool, id, &translations).await;
             Json(TranslatePassageResponse { translations }).into_response()
         }
         Err(msg) => (
@@ -522,14 +613,14 @@ pub async fn delete_passage(
     state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    state.reading.delete_passage(id)?;
+    queries::delete_reading_passage(&state.pool, state.user_id(), id)
+        .await
+        .map_err(AppError::Internal)?;
     Ok((StatusCode::OK, ""))
 }
 
-/// Looks up the contextual meaning, IPA, part of speech, and example for a word/phrase
-/// selected inside a reading passage.
 pub async fn lookup_vocab(
-    state: CurrentUser,
+    _state: CurrentUser,
     Json(payload): Json<LookupVocabPayload>,
 ) -> Response {
     let text = payload
@@ -553,7 +644,7 @@ pub async fn lookup_vocab(
             .into_response();
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return (
             StatusCode::BAD_REQUEST,
             Json(serde_json::json!({ "error": "Chưa cấu hình GEMINI_API_KEY trong file .env để tra nghĩa từ." })),
@@ -561,7 +652,7 @@ pub async fn lookup_vocab(
             .into_response();
     };
 
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
     match lookup_word_in_context(
         &api_key,
         &model,
@@ -580,12 +671,11 @@ pub async fn lookup_vocab(
     }
 }
 
-/// Saves a looked-up vocabulary word into one of the user's personal decks
-/// (auto-creating "Từ vựng đã lưu" if no personal deck is chosen or exists yet).
 pub async fn save_vocab_to_my_deck(
     state: CurrentUser,
     Json(payload): Json<SaveVocabPayload>,
 ) -> Response {
+    let uid = state.user_id();
     let word = payload.word.trim();
     let meaning = payload.meaning.trim();
     if word.is_empty() || meaning.is_empty() {
@@ -596,37 +686,50 @@ pub async fn save_vocab_to_my_deck(
             .into_response();
     }
 
-    // Resolve or create target personal deck
     let target_deck = if !payload.deck_id.trim().is_empty() {
-        match Uuid::parse_str(payload.deck_id.trim())
-            .ok()
-            .and_then(|id| state.repo.get_deck(id).ok())
-        {
-            Some(d) => d,
-            None => {
+        match Uuid::parse_str(payload.deck_id.trim()) {
+            Ok(id) => match vocab::get_deck(&state.pool, uid, id).await {
+                Ok(d) => d,
+                Err(_) => {
+                    return (
+                        StatusCode::NOT_FOUND,
+                        Json(serde_json::json!({ "error": "Không tìm thấy bộ từ cá nhân đã chọn." })),
+                    )
+                        .into_response();
+                }
+            },
+            Err(_) => {
                 return (
-                    StatusCode::NOT_FOUND,
-                    Json(serde_json::json!({ "error": "Không tìm thấy bộ từ cá nhân đã chọn." })),
+                    StatusCode::BAD_REQUEST,
+                    Json(serde_json::json!({ "error": "ID bộ từ không hợp lệ." })),
                 )
                     .into_response();
             }
         }
     } else {
-        let existing_custom = state.repo.list_custom_decks();
+        let existing_custom = vocab::list_custom_decks(&state.pool, uid)
+            .await
+            .unwrap_or_default();
         if let Some(saved_deck) = existing_custom
-            .iter()
+            .into_iter()
             .find(|d| d.name == "Từ vựng đã lưu")
-            .cloned()
         {
             saved_deck
         } else {
-            match state.repo.create_deck(CreateDeckInput {
-                name: "Từ vựng đã lưu".to_string(),
-                description: "Các từ vựng bạn lưu lại trong quá trình học và đọc bài.".to_string(),
-                accent_color: "emerald".to_string(),
-                category: "Đã lưu".to_string(),
-                level: String::new(),
-            }) {
+            match vocab::create_deck(
+                &state.pool,
+                uid,
+                CreateDeckInput {
+                    name: "Từ vựng đã lưu".to_string(),
+                    description: "Các từ vựng bạn lưu lại trong quá trình học và đọc bài."
+                        .to_string(),
+                    accent_color: "emerald".to_string(),
+                    category: "Đã lưu".to_string(),
+                    level: String::new(),
+                },
+            )
+            .await
+            {
                 Ok(summary) => summary.deck,
                 Err(err) => {
                     return (
@@ -639,10 +742,8 @@ pub async fn save_vocab_to_my_deck(
         }
     };
 
-    // Check duplicate (case-insensitive) inside target deck
-    let already_exists = state
-        .repo
-        .list_cards(target_deck.id, &CardFilter::default())
+    let already_exists = vocab::list_cards(&state.pool, uid, target_deck.id, &CardFilter::default())
+        .await
         .map(|cards| {
             let key = word.to_ascii_lowercase();
             cards
@@ -652,20 +753,26 @@ pub async fn save_vocab_to_my_deck(
         .unwrap_or(false);
 
     if !already_exists {
-        if let Err(err) = state.repo.create_card(CreateCardInput {
-            deck_id: target_deck.id,
-            word: word.to_string(),
-            phonetic: payload.phonetic.trim().to_string(),
-            part_of_speech: if payload.part_of_speech.trim().is_empty() {
-                "phrase".to_string()
-            } else {
-                payload.part_of_speech.trim().to_string()
+        if let Err(err) = vocab::create_card(
+            &state.pool,
+            uid,
+            CreateCardInput {
+                deck_id: target_deck.id,
+                word: word.to_string(),
+                phonetic: payload.phonetic.trim().to_string(),
+                part_of_speech: if payload.part_of_speech.trim().is_empty() {
+                    "phrase".to_string()
+                } else {
+                    payload.part_of_speech.trim().to_string()
+                },
+                meaning: meaning.to_string(),
+                example: payload.example.trim().to_string(),
+                example_translation: payload.example_translation.trim().to_string(),
+                notes: payload.notes.trim().to_string(),
             },
-            meaning: meaning.to_string(),
-            example: payload.example.trim().to_string(),
-            example_translation: payload.example_translation.trim().to_string(),
-            notes: payload.notes.trim().to_string(),
-        }) {
+        )
+        .await
+        {
             return (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 Json(serde_json::json!({ "error": err.to_string() })),
@@ -674,9 +781,9 @@ pub async fn save_vocab_to_my_deck(
         }
     }
 
-    let custom_decks: Vec<SimpleDeckOption> = state
-        .repo
-        .list_custom_decks()
+    let custom_decks: Vec<SimpleDeckOption> = vocab::list_custom_decks(&state.pool, uid)
+        .await
+        .unwrap_or_default()
         .into_iter()
         .map(|d| SimpleDeckOption {
             id: d.id.to_string(),

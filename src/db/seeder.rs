@@ -5,8 +5,8 @@ use chrono::{DateTime, Utc};
 use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
-use crate::cache::seed::build_seed_data;
 use crate::db::queries;
+use crate::db::seed_data::build_seed_data;
 use crate::domain::models::{CacheSnapshot, Card, Deck};
 
 #[derive(Debug, Clone, Default)]

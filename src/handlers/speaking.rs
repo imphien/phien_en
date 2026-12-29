@@ -7,10 +7,12 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use crate::auth::CurrentUser;
+use crate::db::queries;
 use crate::error::AppError;
 use crate::speaking::ai::coach_speaking_turn;
-use crate::speaking::SpeakingMessage;
+use crate::speaking::{preset_topics, SpeakingMessage, SpeakingSession};
 use crate::templates::{HtmlTemplate, SpeakingHubTemplate, SpeakingRoomTemplate};
+use crate::utils::{effective_gemini_key, effective_gemini_model};
 
 #[derive(Debug, Deserialize)]
 pub struct StartSpeakingForm {
@@ -43,23 +45,25 @@ struct TurnSuccessJson {
     teacher_message: SpeakingMessage,
 }
 
-pub async fn hub(state: CurrentUser) -> impl IntoResponse {
-    let topics = state.speaking.preset_topics();
-    let sessions = state.speaking.list_sessions();
+pub async fn hub(state: CurrentUser) -> Result<impl IntoResponse, AppError> {
+    let topics = preset_topics();
+    let sessions = queries::load_speaking(&state.pool, state.user_id())
+        .await
+        .map_err(AppError::Internal)?;
 
-    HtmlTemplate(SpeakingHubTemplate {
+    Ok(HtmlTemplate(SpeakingHubTemplate {
         active_nav: "speaking",
         topics,
         sessions,
-    })
+    }))
 }
 
 pub async fn start_session(
     state: CurrentUser,
     Form(form): Form<StartSpeakingForm>,
-) -> impl IntoResponse {
+) -> Result<impl IntoResponse, AppError> {
     let custom = form.custom_topic.trim();
-    let session = if !custom.is_empty() {
+    let (topic_name, topic_en, level, opening_en, opening_vi) = if !custom.is_empty() {
         let level = match form.level.trim().to_ascii_uppercase().as_str() {
             "A1" | "A2" | "B1" | "B2" | "C1" => form.level.trim().to_ascii_uppercase(),
             _ => "B1".to_string(),
@@ -70,7 +74,7 @@ pub async fn start_session(
         let opening_vi = format!(
             "Chào bạn! Hôm nay chúng ta cùng luyện nói về chủ đề \"{custom}\" nhé. Để bắt đầu, bạn muốn chia sẻ điều gì về chủ đề này?"
         );
-        state.speaking.create_session(
+        (
             custom.to_string(),
             custom.to_string(),
             level,
@@ -78,12 +82,12 @@ pub async fn start_session(
             opening_vi,
         )
     } else {
-        let topics = state.speaking.preset_topics();
+        let topics = preset_topics();
         let chosen = topics
             .into_iter()
             .find(|t| t.id == form.topic_id.trim())
-            .unwrap_or_else(|| state.speaking.preset_topics().remove(0));
-        state.speaking.create_session(
+            .unwrap_or_else(|| preset_topics().remove(0));
+        (
             chosen.name_vi,
             chosen.name_en,
             chosen.level,
@@ -92,14 +96,43 @@ pub async fn start_session(
         )
     };
 
-    Redirect::to(&format!("/speaking/{}", session.id))
+    let now = Utc::now();
+    let session = SpeakingSession {
+        id: Uuid::new_v4(),
+        topic_name,
+        topic_en,
+        level,
+        messages: vec![SpeakingMessage {
+            role: "teacher".to_string(),
+            text_en: opening_en,
+            text_vi: opening_vi,
+            is_natural: true,
+            teacher_comment_vi: String::new(),
+            corrected_sentence: String::new(),
+            corrections: Vec::new(),
+            suggestions: Vec::new(),
+            created_at: now,
+        }],
+        created_at: now,
+        updated_at: now,
+    };
+
+    queries::insert_speaking_session(&state.pool, state.user_id(), &session)
+        .await
+        .map_err(AppError::Internal)?;
+
+    Ok(Redirect::to(&format!("/speaking/{}", session.id)))
 }
 
 pub async fn room(
     state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    let session = state.speaking.get_session(id)?;
+    let session = queries::get_speaking_session(&state.pool, state.user_id(), id)
+        .await
+        .map_err(AppError::Internal)?
+        .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy phiên luyện nói {id}")))?;
+
     let messages_json = serde_json::to_string(&session.messages)
         .unwrap_or_else(|_| "[]".to_string())
         .replace("</", "<\\/");
@@ -116,14 +149,21 @@ pub async fn send_turn(
     Path(id): Path<Uuid>,
     Json(req): Json<SpeakingTurnRequest>,
 ) -> Response {
-    let session = match state.speaking.get_session(id) {
-        Ok(s) => s,
-        Err(err) => {
+    let session = match queries::get_speaking_session(&state.pool, state.user_id(), id).await {
+        Ok(Some(s)) => s,
+        Ok(None) => {
             return (
                 StatusCode::NOT_FOUND,
                 Json(TurnErrorJson {
-                    error: err.to_string(),
+                    error: format!("Không tìm thấy phiên luyện nói {id}"),
                 }),
+            )
+                .into_response();
+        }
+        Err(err) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(TurnErrorJson { error: err }),
             )
                 .into_response();
         }
@@ -141,7 +181,7 @@ pub async fn send_turn(
             .into_response();
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return (
             StatusCode::PRECONDITION_REQUIRED,
             Json(TurnErrorJson {
@@ -150,7 +190,7 @@ pub async fn send_turn(
         )
             .into_response();
     };
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
 
     let topic_label = if session.topic_en.is_empty() {
         session.topic_name.clone()
@@ -217,15 +257,20 @@ pub async fn send_turn(
         created_at: now,
     };
 
-    if let Err(err) = state
-        .speaking
-        .append_turn(id, user_msg.clone(), teacher_msg.clone())
+    let start_turn_order = session.messages.len();
+    if let Err(err) = queries::append_speaking_turn(
+        &state.pool,
+        id,
+        start_turn_order,
+        &user_msg,
+        &teacher_msg,
+        now,
+    )
+    .await
     {
         return (
             StatusCode::INTERNAL_SERVER_ERROR,
-            Json(TurnErrorJson {
-                error: err.to_string(),
-            }),
+            Json(TurnErrorJson { error: err }),
         )
             .into_response();
     }
@@ -244,6 +289,8 @@ pub async fn delete_session(
     state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<StatusCode, AppError> {
-    state.speaking.delete_session(id)?;
+    queries::delete_speaking_session(&state.pool, state.user_id(), id)
+        .await
+        .map_err(AppError::Internal)?;
     Ok(StatusCode::OK)
 }

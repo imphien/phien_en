@@ -4,8 +4,7 @@ use tokio::io::AsyncWriteExt;
 use tokio::process::Command;
 
 use crate::reading::{
-    is_non_passage_line, ExplanationStep, ReadingExplanation, ReadingPassage, ReadingQuestion,
-    ReadingQuestionGroup,
+    is_non_passage_line, ReadingExplanation, ReadingPassage, ReadingQuestion, ReadingQuestionGroup,
 };
 
 #[derive(Debug, Clone)]
@@ -113,10 +112,10 @@ async fn call_gemini_json(
         return Err(format!("Lỗi từ AI: {err_msg}"));
     }
 
-    let text_part = extract_gemini_text_part(&resp_json)
+    let text_part = crate::utils::extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "AI không trả về nội dung.".to_string())?;
 
-    Ok(strip_fences(text_part).to_string())
+    Ok(crate::utils::strip_json_fences(text_part).to_string())
 }
 
 fn format_numbered_passage(paragraphs: &[String]) -> String {
@@ -678,33 +677,3 @@ fn clean_paragraph_text(raw: &str) -> String {
     }
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
-
-fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
-    let parts = resp_json
-        .pointer("/candidates/0/content/parts")
-        .and_then(Value::as_array)?;
-    parts
-        .iter()
-        .rev()
-        .find(|p| {
-            p.get("thought").and_then(Value::as_bool) != Some(true)
-                && p.get("text").and_then(Value::as_str).is_some()
-        })
-        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
-        .and_then(|p| p.get("text"))
-        .and_then(Value::as_str)
-}
-
-fn strip_fences(raw: &str) -> &str {
-    let t = raw.trim();
-    if let Some(rest) = t.strip_prefix("```json") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    if let Some(rest) = t.strip_prefix("```") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    t
-}
-
-#[allow(dead_code)]
-fn _ensure_step_used(_s: ExplanationStep) {}

@@ -81,11 +81,12 @@ pub async fn login_page(
         return Redirect::to(&sanitize_next_url(&query.next)).into_response();
     }
 
+    let has_users = state.auth.user_count().await > 0;
     HtmlTemplate(LoginTemplate {
         next: sanitize_next_url(&query.next),
         prefill_username: String::new(),
         error_message: String::new(),
-        has_users: state.auth.user_count() > 0,
+        has_users,
     })
     .into_response()
 }
@@ -106,13 +107,16 @@ pub async fn login_submit(
             let secure = is_https_request(&headers);
             build_session_redirect(&token, &account.display_name, secure, &next)
         }
-        Err(msg) => HtmlTemplate(LoginTemplate {
-            next,
-            prefill_username: form.username.trim().to_string(),
-            error_message: msg,
-            has_users: state.auth.user_count() > 0,
-        })
-        .into_response(),
+        Err(msg) => {
+            let has_users = state.auth.user_count().await > 0;
+            HtmlTemplate(LoginTemplate {
+                next,
+                prefill_username: form.username.trim().to_string(),
+                error_message: msg,
+                has_users,
+            })
+            .into_response()
+        }
     }
 }
 
@@ -121,12 +125,13 @@ pub async fn register_page(State(state): State<AppState>, headers: HeaderMap) ->
         return Redirect::to("/").into_response();
     }
 
+    let is_first_user = state.auth.user_count().await == 0;
     HtmlTemplate(RegisterTemplate {
         prefill_username: String::new(),
         prefill_display_name: String::new(),
         error_message: String::new(),
         requires_invite: state.auth.requires_invite_code(),
-        is_first_user: state.auth.user_count() == 0,
+        is_first_user,
     })
     .into_response()
 }
@@ -137,12 +142,13 @@ pub async fn register_submit(
     Form(form): Form<RegisterForm>,
 ) -> Response {
     if form.password != form.confirm_password {
+        let is_first_user = state.auth.user_count().await == 0;
         return HtmlTemplate(RegisterTemplate {
             prefill_username: form.username.trim().to_string(),
             prefill_display_name: form.display_name.trim().to_string(),
             error_message: "Mật khẩu xác nhận không khớp.".to_string(),
             requires_invite: state.auth.requires_invite_code(),
-            is_first_user: state.auth.user_count() == 0,
+            is_first_user,
         })
         .into_response();
     }
@@ -162,14 +168,17 @@ pub async fn register_submit(
             let secure = is_https_request(&headers);
             build_session_redirect(&token, &account.display_name, secure, "/")
         }
-        Err(msg) => HtmlTemplate(RegisterTemplate {
-            prefill_username: form.username.trim().to_string(),
-            prefill_display_name: form.display_name.trim().to_string(),
-            error_message: msg,
-            requires_invite: state.auth.requires_invite_code(),
-            is_first_user: state.auth.user_count() == 0,
-        })
-        .into_response(),
+        Err(msg) => {
+            let is_first_user = state.auth.user_count().await == 0;
+            HtmlTemplate(RegisterTemplate {
+                prefill_username: form.username.trim().to_string(),
+                prefill_display_name: form.display_name.trim().to_string(),
+                error_message: msg,
+                requires_invite: state.auth.requires_invite_code(),
+                is_first_user,
+            })
+            .into_response()
+        }
     }
 }
 

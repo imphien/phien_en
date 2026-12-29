@@ -92,10 +92,10 @@ async fn call_gemini_json(api_key: &str, model: &str, prompt: &str, temp: f64) -
         return Err(format!("Lỗi từ AI: {err_msg}"));
     }
 
-    let text_part = extract_gemini_text_part(&resp_json)
+    let text_part = crate::utils::extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "AI không trả về nội dung.".to_string())?;
 
-    Ok(strip_fences(text_part).to_string())
+    Ok(crate::utils::strip_json_fences(text_part).to_string())
 }
 
 /// Generates `count` consecutive Vietnamese sentences forming either a coherent
@@ -285,31 +285,4 @@ Return ONLY valid JSON:
     }
 
     Ok(eval)
-}
-
-fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
-    let parts = resp_json
-        .pointer("/candidates/0/content/parts")
-        .and_then(Value::as_array)?;
-    parts
-        .iter()
-        .rev()
-        .find(|p| {
-            p.get("thought").and_then(Value::as_bool) != Some(true)
-                && p.get("text").and_then(Value::as_str).is_some()
-        })
-        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
-        .and_then(|p| p.get("text"))
-        .and_then(Value::as_str)
-}
-
-fn strip_fences(raw: &str) -> &str {
-    let t = raw.trim();
-    if let Some(rest) = t.strip_prefix("```json") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    if let Some(rest) = t.strip_prefix("```") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    t
 }

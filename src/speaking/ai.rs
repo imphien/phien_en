@@ -188,10 +188,10 @@ Return ONLY valid JSON matching this exact schema:
         return Err(format!("Lỗi từ AI: {err_msg}"));
     }
 
-    let text_part = extract_gemini_text_part(&resp_json)
+    let text_part = crate::utils::extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "AI không trả về nội dung phản hồi.".to_string())?;
 
-    let cleaned = strip_fences(text_part);
+    let cleaned = crate::utils::strip_json_fences(text_part);
     let mut parsed: TeacherTurnResponse = serde_json::from_str(cleaned)
         .map_err(|e| format!("Không đọc được JSON phản hồi từ AI: {e}"))?;
 
@@ -210,31 +210,4 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     Ok(parsed)
-}
-
-fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
-    let parts = resp_json
-        .pointer("/candidates/0/content/parts")
-        .and_then(Value::as_array)?;
-    parts
-        .iter()
-        .rev()
-        .find(|p| {
-            p.get("thought").and_then(Value::as_bool) != Some(true)
-                && p.get("text").and_then(Value::as_str).is_some()
-        })
-        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
-        .and_then(|p| p.get("text"))
-        .and_then(Value::as_str)
-}
-
-fn strip_fences(raw: &str) -> &str {
-    let t = raw.trim();
-    if let Some(rest) = t.strip_prefix("```json") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    if let Some(rest) = t.strip_prefix("```") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    t
 }

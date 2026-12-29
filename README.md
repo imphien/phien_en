@@ -1,38 +1,35 @@
-# phien_en — Web Học Tiếng Anh bằng Rust
+# phien_en — Ứng dụng học Tiếng Anh Fullstack Rust
 
-Ứng dụng web học từ vựng tiếng Anh cá nhân tối giản sử dụng **Fullstack Rust SSR** (**Axum + Askama + HTMX + Tailwind CSS**), thuật toán lặp lại ngắt quãng **SRS (SM-2)** và lưu trữ hoàn toàn trên **In-Memory Cache** (kèm Export/Import JSON snapshot).
+Ứng dụng web học tiếng Anh đa người dùng xây dựng bằng **Rust (Axum 0.8 + Askama + HTMX + Tailwind CSS + sqlx PostgreSQL)**, tích hợp Gemini AI cho các kỹ năng Nghe, Nói, Viết, Đọc và đọc/ghi trực tiếp trên **Supabase PostgreSQL**.
 
-## Tính năng chính
+## Các chức năng chính
 
-- **Dashboard tổng quan**: Theo dõi số thẻ cần ôn hôm nay, số lượt đã ôn, độ chính xác, số từ đã thuộc (`interval >= 21 ngày`) và chuỗi ngày học (streak).
-- **Quản lý bộ từ & từ vựng (HTMX không reload trang)**: Tạo/xóa bộ từ, thêm từ vựng (kèm IPA, từ loại, nghĩa, ví dụ, ghi chú), tìm kiếm tức thì theo từ khóa & trạng thái SRS, sửa inline, reset tiến độ.
-- **Phòng học Flashcard SRS (SM-2)**:
-  - Dự đoán sẵn chu kỳ ôn lại trên 4 nút chấm điểm (`Quên`, `Khó`, `Nhớ tốt`, `Rất dễ`).
-  - Hỗ trợ phím tắt: `Space` (lật thẻ), `1`–`4` (chấm điểm), `A` (đọc phát âm).
-  - Phát âm tiếng Anh giọng **US / UK** trực tiếp qua Web Speech API (không cần API key).
-  - Hỗ trợ chế độ **Cram mode** để luyện tập lại toàn bộ từ bất kỳ lúc nào.
-- **In-Memory Cache & Sao lưu JSON (`/cache`)**:
-  - Khởi chạy kèm sẵn **3 bộ từ mẫu (24 từ)**.
-  - Kiến trúc tách lớp qua trait `VocabRepository` giúp dễ dàng thay thế sang SQLite/PostgreSQL về sau.
-  - Export/Import JSON snapshot để bảo toàn bộ từ & tiến độ SRS khi tắt/mở server.
+- **Từ vựng (`/`, `/review`, `/study`)**:
+  - 32 bộ từ vựng chọn lọc theo chủ đề & trình độ A1–C1 (~1.390 từ, nạp từ `data/vocab/batch1..6.json`) + bộ từ cá nhân tự tạo.
+  - Ôn từ bằng gõ chính tả, kiểm tra phát âm và lịch hẹn ôn ngắn hạn **1 phút · 1 giờ · 3 giờ · 12 giờ** + đánh dấu **Thành thạo**.
+  - Trang **Các từ cần ôn** (`/review`) gom các từ chưa thuộc theo đúng mốc hẹn.
+- **Luyện nghe (`/listening`)**:
+  - Tạo bài học từ link YouTube (tự lấy phụ đề hoặc dùng AI chép phụ đề theo từng câu).
+  - Chế độ **Dictation (Chép chính tả)** so khớp đúng vị trí từng từ, gợi ý từng từ, tra nghĩa & lưu từ mới trực tiếp vào bộ từ cá nhân.
+  - Chế độ **Shadowing** thu âm và phân tích lỗi phát âm từng từ bằng AI.
+- **Luyện nói (`/speaking`)**: Hội thoại song ngữ Anh–Việt với giáo viên AI, sửa lỗi ngữ pháp/từ vựng/phát âm và gợi ý diễn đạt tự nhiên hơn.
+- **Luyện viết (`/writing`)**: AI tạo đoạn văn hoặc hội thoại mạch lạc theo chủ đề & trình độ A1–C1 để luyện dịch Việt–Anh, chấm điểm và nhận xét chi tiết.
+- **Luyện đọc (`/reading`)**: AI tạo bài đọc theo chủ đề (A2–C2) hoặc phân tích đoạn văn người dùng dán vào, giải thích đáp án theo từng bước kèm highlight dẫn chứng, tra nghĩa từ theo ngữ cảnh và lưu về bộ từ cá nhân.
+- **Tài khoản & Bảo mật**: Đăng ký/đăng nhập đa người dùng độc lập dữ liệu (`PBKDF2-HMAC-SHA256`, cookie `HttpOnly` ký `HMAC-SHA256`, hỗ trợ `INVITE_CODE` và `MAX_USERS`).
 
-## Yêu cầu môi trường (macOS)
+## Chạy local
 
-1. **Xcode Command Line Tools** (cung cấp trình liên kết C `cc`/`ld`):
+1. Sao chép `.env.example` thành `.env` và điền `GEMINI_API_KEY`, `DATABASE_URL` (tuỳ chọn), `SESSION_SECRET`.
+2. Chạy server:
    ```bash
-   xcode-select --install
+   cargo run
    ```
-2. **Rust toolchain** (đã cài sẵn qua `rustup`):
+3. (Tuỳ chọn) Nạp lại thư viện 32 bộ từ mặc định lên PostgreSQL:
    ```bash
-   source "$HOME/.cargo/env"
+   cargo run --bin seed
    ```
 
-## Chạy ứng dụng & Kiểm thử
+## Deploy (Render + Supabase)
 
-```bash
-# Chạy toàn bộ unit test (SM-2, Cache) & integration test (HTTP routes)
-cargo test
-
-# Khởi chạy web server tại http://127.0.0.1:3000
-cargo run
-```
+- Chạy schema khởi tạo tại `migrations/001_init.sql` trên Supabase SQL Editor.
+- Deploy từ GitHub lên Render bằng [render.yaml](render.yaml) và [Dockerfile](Dockerfile).

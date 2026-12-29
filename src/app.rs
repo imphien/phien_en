@@ -4,65 +4,27 @@ use axum::extract::{DefaultBodyLimit, Request};
 use axum::http::{header, HeaderValue};
 use axum::middleware::{self, Next};
 use axum::response::Response;
-use axum::routing::{delete, get, post};
+use axum::routing::{get, post};
 use axum::Router;
-use chrono::Utc;
+use sqlx::PgPool;
 use tower_http::services::ServeDir;
 use tower_http::trace::TraceLayer;
-use uuid::Uuid;
 
-use crate::auth::{AuthManager, CurrentUser, UserAccount, UserStores};
-use crate::cache::VocabRepository;
+use crate::auth::AuthManager;
 use crate::handlers::{
-    auth, cache_ops, dashboard, deck, listening, reading, review, speaking, study, tts, writing,
+    auth, dashboard, deck, listening, reading, review, speaking, study, tts, writing,
 };
-use crate::listening::store::ListeningStore;
-use crate::reading::store::ReadingStore;
-use crate::speaking::store::SpeakingStore;
-use crate::writing::store::WritingStore;
 
 #[derive(Clone)]
 pub struct AppState {
     pub auth: Arc<AuthManager>,
-    /// Used ONLY in automated unit/integration tests via `build_app(repo)`.
-    /// Always `None` in production (`build_app_multiuser`).
-    pub test_default_user: Option<CurrentUser>,
+    pub pool: PgPool,
 }
 
-/// Builds an in-memory single-user router for automated tests.
-pub fn build_app(repo: Arc<dyn VocabRepository>) -> Router {
-    let default_user = CurrentUser {
-        account: UserAccount {
-            id: Uuid::nil(),
-            username: "test".to_string(),
-            display_name: "Test User".to_string(),
-            password_hash: String::new(),
-            created_at: Utc::now(),
-        },
-        stores: Arc::new(UserStores {
-            repo,
-            listening: Arc::new(ListeningStore::in_memory()),
-            speaking: Arc::new(SpeakingStore::in_memory()),
-            writing: Arc::new(WritingStore::in_memory()),
-            reading: Arc::new(ReadingStore::in_memory()),
-        }),
-    };
+/// Builds the full multi-user web application router backed directly by PostgreSQL.
+pub fn build_app(auth: Arc<AuthManager>, pool: PgPool) -> Router {
+    let state = AppState { auth, pool };
 
-    build_router(AppState {
-        auth: Arc::new(AuthManager::in_memory()),
-        test_default_user: Some(default_user),
-    })
-}
-
-/// Builds the full multi-user web application router backed by per-user JSON persistence.
-pub fn build_app_multiuser(auth_manager: Arc<AuthManager>) -> Router {
-    build_router(AppState {
-        auth: auth_manager,
-        test_default_user: None,
-    })
-}
-
-fn build_router(state: AppState) -> Router {
     Router::new()
         // Health check & Auth (public)
         .route("/health", get(auth::health))
@@ -122,7 +84,6 @@ fn build_router(state: AppState) -> Router {
             "/listening/{id}/segments/{idx}/complete",
             post(listening::mark_segment_complete),
         )
-        .route("/listening/{id}/delete", delete(listening::delete_lesson))
         // Speaking (Bilingual AI Speaking Teacher)
         .route("/speaking", get(speaking::hub))
         .route("/speaking/start", post(speaking::start_session))
@@ -137,6 +98,7 @@ fn build_router(state: AppState) -> Router {
         // Writing (AI Sentence Translation & Grading)
         .route("/writing", get(writing::hub))
         .route("/writing/create", post(writing::create_lesson))
+        .route("/writing/clear", post(writing::clear_all_lessons))
         .route(
             "/writing/{id}",
             get(writing::room).delete(writing::delete_lesson),
@@ -159,11 +121,6 @@ fn build_router(state: AppState) -> Router {
         .route("/reading/{id}/translate", post(reading::translate_passage))
         // Clear MP3 TTS Audio
         .route("/api/tts", get(tts::synthesize))
-        // In-Memory Cache Operations
-        .route("/cache", get(cache_ops::cache_panel))
-        .route("/cache/export", get(cache_ops::export_cache))
-        .route("/cache/import", post(cache_ops::import_cache))
-        .route("/cache/reset", post(cache_ops::reset_cache))
         // Static assets (CSS/JS)
         .nest_service("/static", ServeDir::new("static"))
         .layer(middleware::from_fn(no_cache_dynamic_pages))

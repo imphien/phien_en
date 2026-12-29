@@ -5,6 +5,7 @@ use serde::Deserialize;
 use uuid::Uuid;
 
 use crate::auth::CurrentUser;
+use crate::db::vocab;
 use crate::domain::models::ReviewRating;
 use crate::domain::srs::preview_intervals;
 use crate::error::AppError;
@@ -143,14 +144,13 @@ fn mask_word_in_example(example: &str, word: &str) -> MaskedExample {
     }
 }
 
-fn build_study_view(
+async fn build_study_view(
     state: &CurrentUser,
     card: crate::domain::models::Card,
     now: chrono::DateTime<Utc>,
 ) -> StudyCardView {
-    let deck_name = state
-        .repo
-        .get_deck(card.deck_id)
+    let deck_name = vocab::get_deck(&state.pool, state.user_id(), card.deck_id)
+        .await
         .map(|d| d.name)
         .unwrap_or_else(|_| "Từ vựng".to_string());
     let preview = preview_intervals(&card.srs, now);
@@ -165,18 +165,18 @@ fn build_study_view(
     }
 }
 
-fn total_cards_in_scope(state: &CurrentUser, deck_id: Option<Uuid>) -> usize {
+async fn total_cards_in_scope(state: &CurrentUser, deck_id: Option<Uuid>) -> usize {
     let now = Utc::now();
+    let uid = state.user_id();
     match deck_id {
-        Some(id) => state
-            .repo
-            .get_deck_summary(id, now)
+        Some(id) => vocab::get_deck_summary(&state.pool, uid, id, now)
+            .await
             .map(|s| s.total_cards)
             .unwrap_or(0),
-        None => {
-            let stats = state.repo.review_overview_stats(now);
-            stats.due_now + stats.upcoming_review
-        }
+        None => vocab::review_overview_stats(&state.pool, uid, now)
+            .await
+            .map(|stats| stats.due_now + stats.upcoming_review)
+            .unwrap_or(0),
     }
 }
 
@@ -184,7 +184,7 @@ pub async fn study_all(
     state: CurrentUser,
     Query(query): Query<StudyQuery>,
 ) -> Result<impl IntoResponse, AppError> {
-    render_study_page(&state, None, is_cram_enabled(&query.cram))
+    render_study_page(&state, None, is_cram_enabled(&query.cram)).await
 }
 
 pub async fn study_deck(
@@ -192,29 +192,30 @@ pub async fn study_deck(
     Path(deck_id): Path<Uuid>,
     Query(query): Query<StudyQuery>,
 ) -> Result<impl IntoResponse, AppError> {
-    state.repo.get_deck(deck_id)?;
-    render_study_page(&state, Some(deck_id), is_cram_enabled(&query.cram))
+    vocab::get_deck(&state.pool, state.user_id(), deck_id).await?;
+    render_study_page(&state, Some(deck_id), is_cram_enabled(&query.cram)).await
 }
 
-fn render_study_page(
+async fn render_study_page(
     state: &CurrentUser,
     deck_id: Option<Uuid>,
     cram: bool,
 ) -> Result<HtmlTemplate<StudyPageTemplate>, AppError> {
     let now = Utc::now();
+    let uid = state.user_id();
     let (active_nav, deck_title) = match deck_id {
-        Some(id) => ("dashboard", state.repo.get_deck(id)?.name),
+        Some(id) => ("dashboard", vocab::get_deck(&state.pool, uid, id).await?.name),
         None => ("dashboard", "Các từ cần ôn".to_string()),
     };
 
-    let queue = state.repo.study_queue(deck_id, cram, &[], now);
+    let queue = vocab::study_queue(&state.pool, uid, deck_id, cram, &[], now).await?;
     let remaining_count = queue.len();
     let total_in_session = remaining_count;
-    let current_card = queue
-        .into_iter()
-        .next()
-        .map(|card| build_study_view(state, card, now));
-    let my_custom_decks = state.repo.list_custom_decks();
+    let current_card = match queue.into_iter().next() {
+        Some(card) => Some(build_study_view(state, card, now).await),
+        None => None,
+    };
+    let my_custom_decks = vocab::list_custom_decks(&state.pool, uid).await?;
 
     Ok(HtmlTemplate(StudyPageTemplate {
         active_nav,
@@ -224,7 +225,7 @@ fn render_study_page(
         reviewed_count: 0,
         remaining_count,
         total_in_session,
-        total_cards_in_scope: total_cards_in_scope(state, deck_id),
+        total_cards_in_scope: total_cards_in_scope(state, deck_id).await,
         completed_runs: 0,
         seen_ids: String::new(),
         current_card,
@@ -238,15 +239,16 @@ pub async fn submit_review(
     Form(form): Form<SubmitReviewForm>,
 ) -> Result<Response, AppError> {
     let now = Utc::now();
+    let uid = state.user_id();
     let rating_raw = form.rating.trim().to_ascii_lowercase();
 
     let last_feedback = if rating_raw == "master" || rating_raw == "mastered" {
-        let (card, _) = state.repo.mark_card_mastered(form.card_id, now)?;
+        let (card, _) = vocab::mark_card_mastered(&state.pool, uid, form.card_id, now).await?;
         format!("Đã đánh dấu '{}' là thành thạo.", card.word)
     } else {
         let rating = ReviewRating::parse(&rating_raw)
             .ok_or_else(|| AppError::BadRequest("Mức đánh giá không hợp lệ.".to_string()))?;
-        let (card, _) = state.repo.submit_review(form.card_id, rating, now)?;
+        let (card, _) = vocab::submit_review(&state.pool, uid, form.card_id, rating, now).await?;
         match rating {
             ReviewRating::Again => format!(
                 "Đã lưu '{}' — sẽ xuất hiện trong Các từ cần ôn sau 1 phút.",
@@ -281,15 +283,14 @@ pub async fn submit_review(
         seen.push(form.card_id);
     }
 
-    // Both deck passes and review sessions walk cleanly through every card once without infinite loops.
-    let queue = state.repo.study_queue(deck_id, form.cram, &seen, now);
+    let queue = vocab::study_queue(&state.pool, uid, deck_id, form.cram, &seen, now).await?;
     let remaining_count = queue.len();
     let reviewed_count = form.reviewed_count + 1;
     let total_in_session = reviewed_count + remaining_count;
 
     if let Some(next_card) = queue.into_iter().next() {
-        let card_view = build_study_view(&state, next_card, now);
-        let my_custom_decks = state.repo.list_custom_decks();
+        let card_view = build_study_view(&state, next_card, now).await;
+        let my_custom_decks = vocab::list_custom_decks(&state.pool, uid).await?;
         Ok(HtmlTemplate(StudyCardPartial {
             deck_id_str: form.deck_id,
             cram: form.cram,
@@ -305,10 +306,11 @@ pub async fn submit_review(
     } else {
         let (deck_title, completed_runs) = match deck_id {
             Some(id) => {
-                let runs = state.repo.increment_deck_completed_runs(id).unwrap_or(1);
-                let title = state
-                    .repo
-                    .get_deck(id)
+                let runs = vocab::increment_deck_completed_runs(&state.pool, uid, id)
+                    .await
+                    .unwrap_or(1);
+                let title = vocab::get_deck(&state.pool, uid, id)
+                    .await
                     .map(|d| d.name)
                     .unwrap_or_else(|_| "Bộ thẻ".to_string());
                 (title, runs)
@@ -320,7 +322,7 @@ pub async fn submit_review(
             deck_title,
             cram: form.cram,
             reviewed_count,
-            total_cards_in_scope: total_cards_in_scope(&state, deck_id),
+            total_cards_in_scope: total_cards_in_scope(&state, deck_id).await,
             completed_runs,
             last_feedback,
         })
@@ -342,7 +344,7 @@ pub async fn add_to_my_deck(
         )
     };
 
-    let (deck, added) = state.repo.add_card_to_my_deck(card_id, target_id)?;
+    let (deck, added) = vocab::add_card_to_my_deck(&state.pool, state.user_id(), card_id, target_id).await?;
     let message = if added {
         format!("Đã thêm vào '{}'", deck.name)
     } else {

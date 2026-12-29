@@ -444,10 +444,10 @@ Return ONLY valid JSON:
         return Err(err_msg.to_string());
     }
 
-    let text_part = extract_gemini_text_part(&resp_json)
+    let text_part = crate::utils::extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "AI không trả về nội dung.".to_string())?;
 
-    let cleaned = strip_json_fences(text_part);
+    let cleaned = crate::utils::strip_json_fences(text_part);
     let parsed: GeminiYoutubeTranscript =
         serde_json::from_str(cleaned).map_err(|e| format!("Không đọc được transcript JSON: {e}"))?;
 
@@ -491,39 +491,6 @@ Return ONLY valid JSON:
     let segments = deduplicate_segments(segments);
     let segments = merge_broken_fragments_and_refine_timings(segments, Some(max_dur));
     Ok(segments)
-}
-
-fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
-    let parts = resp_json
-        .pointer("/candidates/0/content/parts")
-        .and_then(Value::as_array)?;
-    parts
-        .iter()
-        .rev()
-        .find(|p| {
-            p.get("thought").and_then(Value::as_bool) != Some(true)
-                && p.get("text").and_then(Value::as_str).is_some()
-        })
-        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
-        .and_then(|p| p.get("text"))
-        .and_then(Value::as_str)
-}
-
-fn strip_json_fences(raw: &str) -> &str {
-    let t = raw.trim();
-    let stripped = if let Some(rest) = t.strip_prefix("```json") {
-        rest.trim().trim_end_matches("```").trim()
-    } else if let Some(rest) = t.strip_prefix("```") {
-        rest.trim().trim_end_matches("```").trim()
-    } else {
-        t
-    };
-    if let (Some(start), Some(end)) = (stripped.find('{'), stripped.rfind('}')) {
-        if end > start {
-            return &stripped[start..=end];
-        }
-    }
-    stripped
 }
 
 fn extract_innertube_api_key(html: &str) -> Option<String> {

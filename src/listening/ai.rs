@@ -133,10 +133,10 @@ Return ONLY valid JSON matching this exact schema:
         return Err(format!("Lỗi từ Gemini API: {err_msg}"));
     }
 
-    let text_part = extract_gemini_text_part(&resp_json)
+    let text_part = crate::utils::extract_gemini_text_part(&resp_json)
         .ok_or_else(|| "Gemini không trả về kết quả phân tích.".to_string())?;
 
-    let cleaned_json = strip_markdown_fences(text_part);
+    let cleaned_json = crate::utils::strip_json_fences(text_part);
     let mut analysis: ShadowingAnalysis = serde_json::from_str(cleaned_json)
         .map_err(|e| format!("Không parse được JSON phân tích từ AI: {e}"))?;
 
@@ -154,33 +154,6 @@ Return ONLY valid JSON matching this exact schema:
     analysis.provider.clear();
 
     Ok(analysis)
-}
-
-fn extract_gemini_text_part(resp_json: &Value) -> Option<&str> {
-    let parts = resp_json
-        .pointer("/candidates/0/content/parts")
-        .and_then(Value::as_array)?;
-    parts
-        .iter()
-        .rev()
-        .find(|p| {
-            p.get("thought").and_then(Value::as_bool) != Some(true)
-                && p.get("text").and_then(Value::as_str).is_some()
-        })
-        .or_else(|| parts.iter().rev().find(|p| p.get("text").and_then(Value::as_str).is_some()))
-        .and_then(|p| p.get("text"))
-        .and_then(Value::as_str)
-}
-
-fn strip_markdown_fences(raw: &str) -> &str {
-    let trimmed = raw.trim();
-    if let Some(rest) = trimmed.strip_prefix("```json") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    if let Some(rest) = trimmed.strip_prefix("```") {
-        return rest.trim().trim_end_matches("```").trim();
-    }
-    trimmed
 }
 
 fn fallback_word_list(target_text: &str) -> Vec<WordPronunciationFeedback> {

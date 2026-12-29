@@ -3,7 +3,7 @@ use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 
 use crate::domain::models::{
-    CacheStats, Card, DashboardStats, Deck, DeckSummary, ReviewOverviewStats, ReviewWordItem,
+    Card, DashboardStats, Deck, DeckSummary, ReviewOverviewStats, ReviewWordItem,
 };
 use crate::domain::srs::IntervalPreview;
 use crate::listening::ListeningLesson;
@@ -169,15 +169,6 @@ pub struct ReviewHubTemplate {
 pub struct ReviewWordListPartial {
     pub words: Vec<ReviewWordItem>,
     pub active_filter: String,
-}
-
-#[derive(Template)]
-#[template(path = "cache_panel.html")]
-pub struct CachePanelTemplate {
-    pub active_nav: &'static str,
-    pub stats: CacheStats,
-    pub flash_message: String,
-    pub flash_is_error: bool,
 }
 
 #[derive(Template)]

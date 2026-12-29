@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use crate::auth::CurrentUser;
+use crate::db::{queries, vocab};
 use crate::error::AppError;
 use crate::listening::ai::analyze_shadowing_with_gemini;
 use crate::listening::youtube::{
@@ -14,6 +15,7 @@ use crate::listening::youtube::{
 };
 use crate::listening::ListeningLesson;
 use crate::templates::{HtmlTemplate, ListeningHubTemplate, ListeningLessonTemplate};
+use crate::utils::{effective_gemini_key, effective_gemini_model};
 
 #[derive(Debug, Default, Deserialize)]
 pub struct ListeningFilterQuery {
@@ -56,13 +58,44 @@ struct JsonError {
     needs_api_key: bool,
 }
 
+async fn list_filtered_lessons(
+    state: &CurrentUser,
+    query: &str,
+    level: &str,
+) -> Result<Vec<ListeningLesson>, AppError> {
+    let mut lessons = queries::load_listening(&state.pool, state.user_id())
+        .await
+        .map_err(AppError::Internal)?;
+
+    let q = query.trim().to_lowercase();
+    let lvl = level.trim().to_ascii_uppercase();
+    lessons.retain(|l| {
+        if !lvl.is_empty() && l.level.to_ascii_uppercase() != lvl {
+            return false;
+        }
+        if q.is_empty() {
+            return true;
+        }
+        l.title.to_lowercase().contains(&q)
+            || l.channel.to_lowercase().contains(&q)
+            || l.topic.to_lowercase().contains(&q)
+            || l.level.to_lowercase().contains(&q)
+    });
+    lessons.sort_by(|a, b| {
+        b.is_custom
+            .cmp(&a.is_custom)
+            .then_with(|| b.created_at.cmp(&a.created_at))
+    });
+    Ok(lessons)
+}
+
 pub async fn hub(
     state: CurrentUser,
     Query(query): Query<ListeningFilterQuery>,
-) -> impl IntoResponse {
-    let lessons = state.listening.list_lessons(&query.q, &query.level);
+) -> Result<impl IntoResponse, AppError> {
+    let lessons = list_filtered_lessons(&state, &query.q, &query.level).await?;
 
-    HtmlTemplate(ListeningHubTemplate {
+    Ok(HtmlTemplate(ListeningHubTemplate {
         active_nav: "listening",
         lessons,
         filter_q: query.q,
@@ -71,7 +104,7 @@ pub async fn hub(
         prefill_url: String::new(),
         prefill_title: String::new(),
         show_manual_box: false,
-    })
+    }))
 }
 
 pub async fn create_lesson(
@@ -86,7 +119,8 @@ pub async fn create_lesson(
             url_trimmed,
             form.title,
             false,
-        );
+        )
+        .await;
     };
 
     let (fetched_title, channel) = fetch_video_metadata(&video_id).await;
@@ -105,12 +139,13 @@ pub async fn create_lesson(
                 url_trimmed,
                 final_title,
                 true,
-            );
+            )
+            .await;
         }
         parsed
     } else {
-        let gemini_key = state.listening.effective_gemini_key();
-        let gemini_model = state.listening.effective_gemini_model();
+        let gemini_key = effective_gemini_key();
+        let gemini_model = effective_gemini_model();
         match fetch_youtube_captions(&video_id, gemini_key.as_deref(), &gemini_model).await {
             Ok(segs) if !segs.is_empty() => segs,
             Ok(_) => {
@@ -120,10 +155,11 @@ pub async fn create_lesson(
                     url_trimmed,
                     final_title,
                     true,
-                );
+                )
+                .await;
             }
             Err(err) => {
-                return render_hub_with_error(&state, &err, url_trimmed, final_title, true);
+                return render_hub_with_error(&state, &err, url_trimmed, final_title, true).await;
             }
         }
     };
@@ -137,7 +173,7 @@ pub async fn create_lesson(
         id: Uuid::new_v4(),
         youtube_id: video_id.clone(),
         youtube_url: format!("https://www.youtube.com/watch?v={video_id}"),
-        title: final_title,
+        title: final_title.clone(),
         channel,
         level,
         topic: if form.topic.trim().is_empty() {
@@ -151,18 +187,28 @@ pub async fn create_lesson(
         created_at: Utc::now(),
     };
 
-    let saved = state.listening.add_lesson(lesson);
-    Redirect::to(&format!("/listening/{}", saved.id)).into_response()
+    if let Err(err) = queries::upsert_listening_lesson(&state.pool, state.user_id(), &lesson).await {
+        return render_hub_with_error(
+            &state,
+            &format!("Không thể lưu bài học vào cơ sở dữ liệu: {err}"),
+            url_trimmed,
+            final_title,
+            false,
+        )
+        .await;
+    }
+
+    Redirect::to(&format!("/listening/{}", lesson.id)).into_response()
 }
 
-fn render_hub_with_error(
+async fn render_hub_with_error(
     state: &CurrentUser,
     msg: &str,
     prefill_url: String,
     prefill_title: String,
     show_manual_box: bool,
 ) -> Response {
-    let lessons = state.listening.list_lessons("", "");
+    let lessons = list_filtered_lessons(state, "", "").await.unwrap_or_default();
 
     HtmlTemplate(ListeningHubTemplate {
         active_nav: "listening",
@@ -181,7 +227,9 @@ pub async fn delete_lesson(
     state: CurrentUser,
     Path(id): Path<Uuid>,
 ) -> Result<StatusCode, AppError> {
-    state.listening.delete_lesson(id)?;
+    queries::delete_listening_lesson(&state.pool, state.user_id(), id)
+        .await
+        .map_err(AppError::Internal)?;
     Ok(StatusCode::OK)
 }
 
@@ -190,7 +238,12 @@ pub async fn lesson_view(
     Path(id): Path<Uuid>,
     Query(query): Query<LessonModeQuery>,
 ) -> Result<impl IntoResponse, AppError> {
-    let lesson = state.listening.get_lesson(id)?;
+    let uid = state.user_id();
+    let lesson = queries::get_listening_lesson(&state.pool, uid, id)
+        .await
+        .map_err(AppError::Internal)?
+        .ok_or_else(|| AppError::NotFound(format!("Không tìm thấy bài luyện nghe {id}")))?;
+
     let initial_mode = if query.mode.eq_ignore_ascii_case("shadowing") {
         "shadowing".to_string()
     } else {
@@ -206,9 +259,8 @@ pub async fn lesson_view(
     let completed_json = serde_json::to_string(&lesson.completed_indices)
         .unwrap_or_else(|_| "[]".to_string());
 
-    let custom_decks: Vec<serde_json::Value> = state
-        .repo
-        .list_custom_decks()
+    let custom_decks: Vec<serde_json::Value> = vocab::list_custom_decks(&state.pool, uid)
+        .await?
         .into_iter()
         .map(|d| {
             serde_json::json!({
@@ -221,7 +273,7 @@ pub async fn lesson_view(
         .unwrap_or_else(|_| "[]".to_string())
         .replace("</", "<\\/");
 
-    let ai_configured = state.listening.effective_gemini_key().is_some();
+    let ai_configured = effective_gemini_key().is_some();
 
     Ok(HtmlTemplate(ListeningLessonTemplate {
         active_nav: "listening",
@@ -239,14 +291,21 @@ pub async fn mark_segment_complete(
     state: CurrentUser,
     Path((lesson_id, seg_index)): Path<(Uuid, usize)>,
 ) -> Result<Json<serde_json::Value>, AppError> {
-    let completed = state
-        .listening
-        .mark_segment_completed(lesson_id, seg_index)?;
+    let completed =
+        queries::mark_listening_segment(&state.pool, state.user_id(), lesson_id, seg_index)
+            .await
+            .map_err(|e| {
+                if e == "NOT_FOUND" {
+                    AppError::NotFound(format!("Không tìm thấy bài luyện nghe {lesson_id}"))
+                } else {
+                    AppError::Internal(e)
+                }
+            })?;
     Ok(Json(serde_json::json!({ "completed": completed })))
 }
 
 pub async fn analyze_shadowing(
-    state: CurrentUser,
+    _state: CurrentUser,
     Json(req): Json<ShadowingAnalyzeRequest>,
 ) -> Response {
     let target = req.target_text.trim();
@@ -261,7 +320,7 @@ pub async fn analyze_shadowing(
             .into_response();
     }
 
-    let Some(api_key) = state.listening.effective_gemini_key() else {
+    let Some(api_key) = effective_gemini_key() else {
         return (
             StatusCode::PRECONDITION_REQUIRED,
             Json(JsonError {
@@ -272,15 +331,17 @@ pub async fn analyze_shadowing(
             .into_response();
     };
 
-    let model = state.listening.effective_gemini_model();
+    let model = effective_gemini_model();
     let mime = if req.mime_type.trim().is_empty() {
         "audio/webm"
     } else {
         req.mime_type.trim()
     };
 
-    match analyze_shadowing_with_gemini(&api_key, &model, target, &req.audio_base64, mime).await {
-        Ok(analysis) => (StatusCode::OK, Json(analysis)).into_response(),
+    match analyze_shadowing_with_gemini(&api_key, &model, target, req.audio_base64.trim(), mime)
+        .await
+    {
+        Ok(result) => (StatusCode::OK, Json(result)).into_response(),
         Err(err) => (
             StatusCode::BAD_GATEWAY,
             Json(JsonError {

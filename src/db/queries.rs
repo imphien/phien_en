@@ -5,7 +5,7 @@ use sqlx::{PgPool, Row};
 use uuid::Uuid;
 
 use crate::auth::UserAccount;
-use crate::domain::models::{Card, CardStatus, Deck, ReviewLog, ReviewRating, SrsState};
+use crate::domain::models::{Card, Deck, ReviewLog, ReviewRating};
 use crate::listening::{ListeningLesson, ListeningSegment};
 use crate::reading::{
     ReadingExplanation, ReadingPassage, ReadingQuestion, ReadingQuestionGroup,
@@ -112,276 +112,21 @@ pub async fn find_user_by_id(pool: &PgPool, user_id: Uuid) -> Result<Option<User
     }))
 }
 
-// =============================================================================
-// 2. VOCABULARY & SRS
-// =============================================================================
-
-pub async fn load_vocab(
-    pool: &PgPool,
-    user_id: Uuid,
-) -> Result<Option<(Vec<Deck>, Vec<Card>, Vec<ReviewLog>)>, String> {
-    let deck_rows = sqlx::query(
-        r#"
-        SELECT id, name, description, accent_color, category, cefr_level,
-               is_custom, is_saved, completed_runs, created_at
-        FROM public.decks
-        WHERE user_id = $1
-        ORDER BY created_at ASC
-        "#,
-    )
+pub async fn count_users(pool: &PgPool) -> Result<usize, String> {
+    let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM public.users")
         .persistent(false)
-    .bind(user_id)
-    .fetch_all(pool)
-    .await
-    .map_err(|e| format!("load_vocab decks: {e}"))?;
-
-    if deck_rows.is_empty() {
-        return Ok(None);
-    }
-
-    let decks: Vec<Deck> = deck_rows
-        .into_iter()
-        .map(|r| Deck {
-            id: r.get("id"),
-            name: r.get("name"),
-            description: r.get("description"),
-            accent_color: r.get("accent_color"),
-            category: r.get("category"),
-            level: r.get("cefr_level"),
-            is_custom: r.get("is_custom"),
-            is_saved: r.get("is_saved"),
-            completed_runs: r.get::<i32, _>("completed_runs").max(0) as u32,
-            created_at: r.get("created_at"),
-        })
-        .collect();
-
-    let card_rows = sqlx::query(
-        r#"
-        SELECT id, deck_id, word, phonetic, part_of_speech, meaning,
-               example, example_translation, notes,
-               srs_repetitions, srs_interval_days, srs_ease_factor,
-               srs_due_at, srs_lapses, srs_status, created_at
-        FROM public.cards
-        WHERE user_id = $1
-        ORDER BY created_at ASC
-        "#,
-    )
-        .persistent(false)
-    .bind(user_id)
-    .fetch_all(pool)
-    .await
-    .map_err(|e| format!("load_vocab cards: {e}"))?;
-
-    let cards: Vec<Card> = card_rows
-        .into_iter()
-        .map(|r| {
-            let status_str: String = r.get("srs_status");
-            let status = CardStatus::from_filter(&status_str).unwrap_or(CardStatus::New);
-            Card {
-                id: r.get("id"),
-                deck_id: r.get("deck_id"),
-                word: r.get("word"),
-                phonetic: r.get("phonetic"),
-                part_of_speech: r.get("part_of_speech"),
-                meaning: r.get("meaning"),
-                example: r.get("example"),
-                example_translation: r.get("example_translation"),
-                notes: r.get("notes"),
-                srs: SrsState {
-                    repetitions: r.get::<i32, _>("srs_repetitions").max(0) as u32,
-                    interval_days: r.get::<i32, _>("srs_interval_days").max(0) as u32,
-                    ease_factor: r.get("srs_ease_factor"),
-                    due_at: r.get("srs_due_at"),
-                    lapses: r.get::<i32, _>("srs_lapses").max(0) as u32,
-                    status,
-                },
-                created_at: r.get("created_at"),
-            }
-        })
-        .collect();
-
-    let log_rows = sqlx::query(
-        r#"
-        SELECT id, card_id, deck_id, rating, previous_interval, new_interval, reviewed_at
-        FROM public.review_logs
-        WHERE user_id = $1
-        ORDER BY reviewed_at ASC
-        "#,
-    )
-        .persistent(false)
-    .bind(user_id)
-    .fetch_all(pool)
-    .await
-    .map_err(|e| format!("load_vocab review_logs: {e}"))?;
-
-    let review_logs: Vec<ReviewLog> = log_rows
-        .into_iter()
-        .filter_map(|r| {
-            let rating_str: String = r.get("rating");
-            let rating = ReviewRating::parse(&rating_str)?;
-            Some(ReviewLog {
-                id: r.get("id"),
-                card_id: r.get("card_id"),
-                deck_id: r.get("deck_id"),
-                rating,
-                reviewed_at: r.get("reviewed_at"),
-                previous_interval: r.get::<i32, _>("previous_interval").max(0) as u32,
-                new_interval: r.get::<i32, _>("new_interval").max(0) as u32,
-            })
-        })
-        .collect();
-
-    Ok(Some((decks, cards, review_logs)))
-}
-
-pub async fn upsert_deck(pool: &PgPool, user_id: Uuid, deck: &Deck) -> Result<(), String> {
-    sqlx::query(
-        r#"
-        INSERT INTO public.decks (
-            id, user_id, name, description, accent_color, category, cefr_level,
-            is_custom, is_saved, completed_runs, created_at
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-        ON CONFLICT (id) DO UPDATE SET
-            name = EXCLUDED.name,
-            description = EXCLUDED.description,
-            accent_color = EXCLUDED.accent_color,
-            category = EXCLUDED.category,
-            cefr_level = EXCLUDED.cefr_level,
-            is_custom = EXCLUDED.is_custom,
-            is_saved = EXCLUDED.is_saved,
-            completed_runs = EXCLUDED.completed_runs
-        "#,
-    )
-        .persistent(false)
-    .bind(deck.id)
-    .bind(user_id)
-    .bind(&deck.name)
-    .bind(&deck.description)
-    .bind(&deck.accent_color)
-    .bind(&deck.category)
-    .bind(&deck.level)
-    .bind(deck.is_custom)
-    .bind(deck.is_saved)
-    .bind(deck.completed_runs as i32)
-    .bind(deck.created_at)
-    .execute(pool)
-    .await
-    .map_err(|e| format!("upsert_deck: {e}"))?;
-    Ok(())
-}
-
-pub async fn delete_deck(pool: &PgPool, user_id: Uuid, deck_id: Uuid) -> Result<(), String> {
-    sqlx::query("DELETE FROM public.decks WHERE id = $1 AND user_id = $2")
-        .persistent(false)
-        .bind(deck_id)
-        .bind(user_id)
-        .execute(pool)
+        .fetch_one(pool)
         .await
-        .map_err(|e| format!("delete_deck: {e}"))?;
-    Ok(())
+        .map_err(|e| format!("count_users: {e}"))?;
+    Ok(count.max(0) as usize)
 }
 
-pub async fn upsert_card(pool: &PgPool, user_id: Uuid, card: &Card) -> Result<(), String> {
-    sqlx::query(
-        r#"
-        INSERT INTO public.cards (
-            id, deck_id, user_id, word, phonetic, part_of_speech, meaning,
-            example, example_translation, notes,
-            srs_repetitions, srs_interval_days, srs_ease_factor,
-            srs_due_at, srs_lapses, srs_status, created_at
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
-        ON CONFLICT (id) DO UPDATE SET
-            deck_id = EXCLUDED.deck_id,
-            word = EXCLUDED.word,
-            phonetic = EXCLUDED.phonetic,
-            part_of_speech = EXCLUDED.part_of_speech,
-            meaning = EXCLUDED.meaning,
-            example = EXCLUDED.example,
-            example_translation = EXCLUDED.example_translation,
-            notes = EXCLUDED.notes,
-            srs_repetitions = EXCLUDED.srs_repetitions,
-            srs_interval_days = EXCLUDED.srs_interval_days,
-            srs_ease_factor = EXCLUDED.srs_ease_factor,
-            srs_due_at = EXCLUDED.srs_due_at,
-            srs_lapses = EXCLUDED.srs_lapses,
-            srs_status = EXCLUDED.srs_status
-        "#,
-    )
-        .persistent(false)
-    .bind(card.id)
-    .bind(card.deck_id)
-    .bind(user_id)
-    .bind(&card.word)
-    .bind(&card.phonetic)
-    .bind(&card.part_of_speech)
-    .bind(&card.meaning)
-    .bind(&card.example)
-    .bind(&card.example_translation)
-    .bind(&card.notes)
-    .bind(card.srs.repetitions as i32)
-    .bind(card.srs.interval_days as i32)
-    .bind(card.srs.ease_factor)
-    .bind(card.srs.due_at)
-    .bind(card.srs.lapses as i32)
-    .bind(card.srs.status.as_str())
-    .bind(card.created_at)
-    .execute(pool)
-    .await
-    .map_err(|e| format!("upsert_card: {e}"))?;
-    Ok(())
-}
-
-pub async fn delete_card(pool: &PgPool, user_id: Uuid, card_id: Uuid) -> Result<(), String> {
-    sqlx::query("DELETE FROM public.cards WHERE id = $1 AND user_id = $2")
-        .persistent(false)
-        .bind(card_id)
-        .bind(user_id)
-        .execute(pool)
-        .await
-        .map_err(|e| format!("delete_card: {e}"))?;
-    Ok(())
-}
-
-pub async fn insert_review_log(
-    pool: &PgPool,
-    user_id: Uuid,
-    log: &ReviewLog,
-) -> Result<(), String> {
-    let rating_str = match log.rating {
-        ReviewRating::Again => "again",
-        ReviewRating::Hard => "hard",
-        ReviewRating::Good => "good",
-        ReviewRating::Easy => "easy",
-    };
-    sqlx::query(
-        r#"
-        INSERT INTO public.review_logs (
-            id, user_id, card_id, deck_id, rating,
-            previous_interval, new_interval, reviewed_at
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-        ON CONFLICT (id) DO NOTHING
-        "#,
-    )
-        .persistent(false)
-    .bind(log.id)
-    .bind(user_id)
-    .bind(log.card_id)
-    .bind(log.deck_id)
-    .bind(rating_str)
-    .bind(log.previous_interval as i32)
-    .bind(log.new_interval as i32)
-    .bind(log.reviewed_at)
-    .execute(pool)
-    .await
-    .map_err(|e| format!("insert_review_log: {e}"))?;
-    Ok(())
-}
+// =============================================================================
+// 2. VOCABULARY & SRS (Bulk Import Helper; CRUD lives in `db::vocab`)
+// =============================================================================
 
 /// Bulk-replaces a user's vocabulary decks, cards (1,390+ rows via UNNEST), and review logs
-/// in a single fast atomic transaction (used for initial user seed, snapshot import, and reset).
+/// in a single fast atomic transaction (used by CLI `--import-local` seeder).
 pub async fn replace_all_vocab(
     pool: &PgPool,
     user_id: Uuid,
@@ -725,25 +470,132 @@ pub async fn upsert_listening_lesson(
     Ok(())
 }
 
-pub async fn mark_listening_segment(
+pub async fn get_listening_lesson(
     pool: &PgPool,
+    user_id: Uuid,
     lesson_id: Uuid,
-    segment_index: usize,
-) -> Result<(), String> {
-    sqlx::query(
+) -> Result<Option<ListeningLesson>, String> {
+    let row = sqlx::query(
         r#"
-        UPDATE public.listening_segments
-        SET is_completed = TRUE
-        WHERE lesson_id = $1 AND segment_index = $2
+        SELECT id, youtube_id, youtube_url, title, channel, cefr_level, topic, is_custom, created_at
+        FROM public.listening_lessons
+        WHERE id = $1 AND user_id = $2
         "#,
     )
-        .persistent(false)
+    .persistent(false)
     .bind(lesson_id)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await
+    .map_err(|e| format!("get_listening_lesson: {e}"))?;
+
+    let Some(r) = row else {
+        return Ok(None);
+    };
+
+    let seg_rows = sqlx::query(
+        r#"
+        SELECT segment_index, start_sec, end_sec, content, translation, is_completed
+        FROM public.listening_segments
+        WHERE lesson_id = $1
+        ORDER BY segment_index ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(lesson_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("get_listening_lesson segs: {e}"))?;
+
+    let mut segments = Vec::with_capacity(seg_rows.len());
+    let mut completed_indices = Vec::new();
+    for sr in seg_rows {
+        let idx = sr.get::<i32, _>("segment_index").max(0) as usize;
+        if sr.get::<bool, _>("is_completed") {
+            completed_indices.push(idx);
+        }
+        segments.push(ListeningSegment {
+            index: idx,
+            start_sec: sr.get("start_sec"),
+            end_sec: sr.get("end_sec"),
+            text: sr.get("content"),
+            translation: sr.get("translation"),
+        });
+    }
+
+    Ok(Some(ListeningLesson {
+        id: r.get("id"),
+        youtube_id: r.get("youtube_id"),
+        youtube_url: r.get("youtube_url"),
+        title: r.get("title"),
+        channel: r.get("channel"),
+        level: r.get("cefr_level"),
+        topic: r.get("topic"),
+        is_custom: r.get("is_custom"),
+        segments,
+        completed_indices,
+        created_at: r.get("created_at"),
+    }))
+}
+
+pub async fn mark_listening_segment(
+    pool: &PgPool,
+    user_id: Uuid,
+    lesson_id: Uuid,
+    segment_index: usize,
+) -> Result<Vec<usize>, String> {
+    let updated = sqlx::query(
+        r#"
+        UPDATE public.listening_segments s
+        SET is_completed = TRUE
+        FROM public.listening_lessons l
+        WHERE s.lesson_id = l.id
+          AND l.id = $1
+          AND l.user_id = $2
+          AND s.segment_index = $3
+        "#,
+    )
+    .persistent(false)
+    .bind(lesson_id)
+    .bind(user_id)
     .bind(segment_index as i32)
     .execute(pool)
     .await
     .map_err(|e| format!("mark_listening_segment: {e}"))?;
-    Ok(())
+
+    if updated.rows_affected() == 0 {
+        let exists: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM public.listening_lessons WHERE id = $1 AND user_id = $2)",
+        )
+        .persistent(false)
+        .bind(lesson_id)
+        .bind(user_id)
+        .fetch_one(pool)
+        .await
+        .map_err(|e| format!("mark_listening_segment check: {e}"))?;
+        if !exists {
+            return Err("NOT_FOUND".to_string());
+        }
+    }
+
+    let done_rows = sqlx::query(
+        r#"
+        SELECT segment_index
+        FROM public.listening_segments
+        WHERE lesson_id = $1 AND is_completed = TRUE
+        ORDER BY segment_index ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(lesson_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("mark_listening_segment list: {e}"))?;
+
+    Ok(done_rows
+        .into_iter()
+        .map(|r| r.get::<i32, _>("segment_index").max(0) as usize)
+        .collect())
 }
 
 pub async fn delete_listening_lesson(
@@ -839,6 +691,75 @@ pub async fn load_speaking(pool: &PgPool, user_id: Uuid) -> Result<Vec<SpeakingS
             }
         })
         .collect())
+}
+
+pub async fn get_speaking_session(
+    pool: &PgPool,
+    user_id: Uuid,
+    session_id: Uuid,
+) -> Result<Option<SpeakingSession>, String> {
+    let row = sqlx::query(
+        r#"
+        SELECT id, topic_name, topic_en, cefr_level, created_at, updated_at
+        FROM public.speaking_sessions
+        WHERE id = $1 AND user_id = $2
+        "#,
+    )
+    .persistent(false)
+    .bind(session_id)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await
+    .map_err(|e| format!("get_speaking_session: {e}"))?;
+
+    let Some(r) = row else {
+        return Ok(None);
+    };
+
+    let msg_rows = sqlx::query(
+        r#"
+        SELECT role, text_en, text_vi, is_natural,
+               teacher_comment_vi, corrected_sentence,
+               corrections, suggestions, created_at
+        FROM public.speaking_messages
+        WHERE session_id = $1
+        ORDER BY turn_order ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(session_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("get_speaking_session msgs: {e}"))?;
+
+    let messages = msg_rows
+        .into_iter()
+        .map(|mr| {
+            let corr_val: serde_json::Value = mr.get("corrections");
+            let sugg_val: serde_json::Value = mr.get("suggestions");
+            SpeakingMessage {
+                role: mr.get("role"),
+                text_en: mr.get("text_en"),
+                text_vi: mr.get("text_vi"),
+                is_natural: mr.get("is_natural"),
+                teacher_comment_vi: mr.get("teacher_comment_vi"),
+                corrected_sentence: mr.get("corrected_sentence"),
+                corrections: serde_json::from_value(corr_val).unwrap_or_default(),
+                suggestions: serde_json::from_value(sugg_val).unwrap_or_default(),
+                created_at: mr.get("created_at"),
+            }
+        })
+        .collect();
+
+    Ok(Some(SpeakingSession {
+        id: r.get("id"),
+        topic_name: r.get("topic_name"),
+        topic_en: r.get("topic_en"),
+        level: r.get("cefr_level"),
+        messages,
+        created_at: r.get("created_at"),
+        updated_at: r.get("updated_at"),
+    }))
 }
 
 pub async fn insert_speaking_session(
@@ -1058,6 +979,71 @@ pub async fn load_writing(pool: &PgPool, user_id: Uuid) -> Result<Vec<WritingLes
         .collect())
 }
 
+pub async fn get_writing_lesson(
+    pool: &PgPool,
+    user_id: Uuid,
+    lesson_id: Uuid,
+) -> Result<Option<WritingLesson>, String> {
+    let row = sqlx::query(
+        r#"
+        SELECT id, topic, cefr_level, style, is_custom, created_at
+        FROM public.writing_lessons
+        WHERE id = $1 AND user_id = $2
+        "#,
+    )
+    .persistent(false)
+    .bind(lesson_id)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await
+    .map_err(|e| format!("get_writing_lesson: {e}"))?;
+
+    let Some(r) = row else {
+        return Ok(None);
+    };
+
+    let item_rows = sqlx::query(
+        r#"
+        SELECT item_index, speaker, prompt_vi, sample_en, hints, user_answer, last_evaluation
+        FROM public.writing_items
+        WHERE lesson_id = $1
+        ORDER BY item_index ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(lesson_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("get_writing_lesson items: {e}"))?;
+
+    let items = item_rows
+        .into_iter()
+        .map(|ir| {
+            let hints_val: serde_json::Value = ir.get("hints");
+            let eval_val: Option<serde_json::Value> = ir.get("last_evaluation");
+            WritingItem {
+                index: ir.get::<i32, _>("item_index").max(0) as usize,
+                speaker: ir.get("speaker"),
+                vi: ir.get("prompt_vi"),
+                sample_en: ir.get("sample_en"),
+                hints: serde_json::from_value(hints_val).unwrap_or_default(),
+                user_answer: ir.get("user_answer"),
+                last_evaluation: eval_val.and_then(|v| serde_json::from_value(v).ok()),
+            }
+        })
+        .collect();
+
+    Ok(Some(WritingLesson {
+        id: r.get("id"),
+        topic: r.get("topic"),
+        level: r.get("cefr_level"),
+        style: r.get("style"),
+        is_custom: r.get("is_custom"),
+        items,
+        created_at: r.get("created_at"),
+    }))
+}
+
 pub async fn upsert_writing_lesson(
     pool: &PgPool,
     user_id: Uuid,
@@ -1227,6 +1213,16 @@ pub async fn delete_writing_lesson(
     Ok(())
 }
 
+pub async fn clear_writing_lessons(pool: &PgPool, user_id: Uuid) -> Result<(), String> {
+    sqlx::query("DELETE FROM public.writing_lessons WHERE user_id = $1")
+        .persistent(false)
+        .bind(user_id)
+        .execute(pool)
+        .await
+        .map_err(|e| format!("clear_writing_lessons: {e}"))?;
+    Ok(())
+}
+
 // =============================================================================
 // 6. READING
 // =============================================================================
@@ -1373,6 +1369,135 @@ pub async fn load_reading(pool: &PgPool, user_id: Uuid) -> Result<Vec<ReadingPas
             }
         })
         .collect())
+}
+
+pub async fn get_reading_passage(
+    pool: &PgPool,
+    user_id: Uuid,
+    passage_id: Uuid,
+) -> Result<Option<ReadingPassage>, String> {
+    let row = sqlx::query(
+        r#"
+        SELECT id, title, subtitle, topic, cefr_level, source_name,
+               is_submitted, last_score, created_at
+        FROM public.reading_passages
+        WHERE id = $1 AND user_id = $2
+        "#,
+    )
+    .persistent(false)
+    .bind(passage_id)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await
+    .map_err(|e| format!("get_reading_passage: {e}"))?;
+
+    let Some(r) = row else {
+        return Ok(None);
+    };
+
+    let para_rows = sqlx::query(
+        r#"
+        SELECT content_en, translation_vi
+        FROM public.reading_paragraphs
+        WHERE passage_id = $1
+        ORDER BY paragraph_index ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(passage_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("get_reading_passage paras: {e}"))?;
+
+    let mut paragraphs = Vec::with_capacity(para_rows.len());
+    let mut paragraph_translations = Vec::with_capacity(para_rows.len());
+    for pr in para_rows {
+        paragraphs.push(pr.get::<String, _>("content_en"));
+        paragraph_translations.push(pr.get::<String, _>("translation_vi"));
+    }
+    if paragraph_translations.iter().all(|t| t.trim().is_empty()) {
+        paragraph_translations.clear();
+    }
+
+    let group_rows = sqlx::query(
+        r#"
+        SELECT id, title, instruction
+        FROM public.reading_question_groups
+        WHERE passage_id = $1
+        ORDER BY group_order ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(passage_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("get_reading_passage groups: {e}"))?;
+
+    let q_rows = sqlx::query(
+        r#"
+        SELECT group_id, question_number, question_kind,
+               prompt, options, correct_answer, user_answer, explanation
+        FROM public.reading_questions
+        WHERE passage_id = $1
+        ORDER BY question_number ASC
+        "#,
+    )
+    .persistent(false)
+    .bind(passage_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| format!("get_reading_passage questions: {e}"))?;
+
+    let mut q_by_group: HashMap<Uuid, Vec<ReadingQuestion>> = HashMap::new();
+    let mut user_answers: HashMap<String, String> = HashMap::new();
+    for qr in q_rows {
+        let gid: Uuid = qr.get("group_id");
+        let q_num = qr.get::<i32, _>("question_number").max(1) as usize;
+        let opts_val: serde_json::Value = qr.get("options");
+        let exp_val: Option<serde_json::Value> = qr.get("explanation");
+        let u_ans: String = qr.get("user_answer");
+        if !u_ans.trim().is_empty() {
+            user_answers.insert(q_num.to_string(), u_ans);
+        }
+        q_by_group.entry(gid).or_default().push(ReadingQuestion {
+            number: q_num,
+            kind: qr.get("question_kind"),
+            prompt: qr.get("prompt"),
+            options: serde_json::from_value(opts_val).unwrap_or_default(),
+            answer: qr.get("correct_answer"),
+            explanation: exp_val.and_then(|v| serde_json::from_value(v).ok()),
+        });
+    }
+
+    let groups = group_rows
+        .into_iter()
+        .map(|gr| {
+            let gid: Uuid = gr.get("id");
+            ReadingQuestionGroup {
+                title: gr.get("title"),
+                instruction: gr.get("instruction"),
+                questions: q_by_group.remove(&gid).unwrap_or_default(),
+            }
+        })
+        .collect();
+
+    Ok(Some(ReadingPassage {
+        id: r.get("id"),
+        title: r.get("title"),
+        subtitle: r.get("subtitle"),
+        topic: r.get("topic"),
+        level: r.get("cefr_level"),
+        source_name: r.get("source_name"),
+        paragraphs,
+        paragraph_translations,
+        groups,
+        user_answers,
+        submitted: r.get("is_submitted"),
+        last_score: r
+            .get::<Option<i32>, _>("last_score")
+            .map(|s| s.max(0) as usize),
+        created_at: r.get("created_at"),
+    }))
 }
 
 pub async fn insert_reading_passage(

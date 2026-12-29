@@ -2,7 +2,7 @@
 name = "phien_en"
 version = "0.1.0"
 edition = "2021"
-description = "Personal English vocabulary & SRS flashcard web app in Rust (Axum + Askama + HTMX + In-Memory Cache)"
+description = "Multi-user English learning web app in Rust (Axum + Askama + HTMX + Supabase PostgreSQL)"
 
 [dependencies]
 askama = "0.13"

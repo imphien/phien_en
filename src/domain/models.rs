@@ -101,10 +101,6 @@ impl SrsState {
         self.due_at <= now
     }
 
-    pub fn ease_factor_label(&self) -> String {
-        format!("{:.2}", self.ease_factor)
-    }
-
     pub fn due_label(&self, now: DateTime<Utc>) -> String {
         if self.status == CardStatus::New {
             return "Chưa học".to_string();
@@ -159,28 +155,6 @@ impl Deck {
             "B2" => "bg-[#ede9fe] text-[#5b21b6]",
             "C1" => "bg-[#ffe4e6] text-[#9f1239]",
             _ => "bg-[#f1f4f3] text-[#4b5a59]",
-        }
-    }
-
-    pub fn accent_bar_class(&self) -> &'static str {
-        match self.accent_color.as_str() {
-            "emerald" => "from-emerald-500 to-teal-500",
-            "amber" => "from-amber-500 to-orange-500",
-            "rose" => "from-rose-500 to-pink-500",
-            "sky" => "from-sky-500 to-cyan-500",
-            "violet" => "from-violet-500 to-purple-500",
-            _ => "from-indigo-500 to-blue-500",
-        }
-    }
-
-    pub fn accent_soft_class(&self) -> &'static str {
-        match self.accent_color.as_str() {
-            "emerald" => "bg-emerald-50 text-emerald-700",
-            "amber" => "bg-amber-50 text-amber-700",
-            "rose" => "bg-rose-50 text-rose-700",
-            "sky" => "bg-sky-50 text-sky-700",
-            "violet" => "bg-violet-50 text-violet-700",
-            _ => "bg-indigo-50 text-indigo-700",
         }
     }
 }
@@ -291,29 +265,6 @@ pub struct ReviewWordItem {
     pub deck_name: String,
     pub is_due_now: bool,
     pub due_label: String,
-}
-
-#[derive(Debug, Clone)]
-pub struct CacheStats {
-    pub decks_count: usize,
-    pub cards_count: usize,
-    pub review_logs_count: usize,
-    pub estimated_json_bytes: usize,
-    pub started_at: DateTime<Utc>,
-}
-
-impl CacheStats {
-    pub fn formatted_size(&self) -> String {
-        if self.estimated_json_bytes < 1024 {
-            format!("{} B", self.estimated_json_bytes)
-        } else {
-            format!("{:.1} KB", self.estimated_json_bytes as f64 / 1024.0)
-        }
-    }
-
-    pub fn started_at_label(&self) -> String {
-        self.started_at.format("%Y-%m-%d %H:%M:%S UTC").to_string()
-    }
 }
 
 #[derive(Debug, Clone)]

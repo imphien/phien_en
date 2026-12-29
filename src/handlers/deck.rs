@@ -6,6 +6,7 @@ use serde::Deserialize;
 use uuid::Uuid;
 
 use crate::auth::CurrentUser;
+use crate::db::vocab;
 use crate::domain::models::{CardFilter, CardStatus, CreateCardInput, UpdateCardInput};
 use crate::error::AppError;
 use crate::templates::{
@@ -42,12 +43,13 @@ pub async fn deck_detail(
     Query(query): Query<CardFilterQuery>,
 ) -> Result<impl IntoResponse, AppError> {
     let now = Utc::now();
-    let summary = state.repo.get_deck_summary(deck_id, now)?;
+    let uid = state.user_id();
+    let summary = vocab::get_deck_summary(&state.pool, uid, deck_id, now).await?;
     let filter = CardFilter {
         query: query.q.clone(),
         status: CardStatus::from_filter(&query.status),
     };
-    let cards = state.repo.list_cards(deck_id, &filter)?;
+    let cards = vocab::list_cards(&state.pool, uid, deck_id, &filter).await?;
 
     Ok(HtmlTemplate(DeckDetailTemplate {
         active_nav: "dashboard",
@@ -67,7 +69,7 @@ pub async fn list_cards(
         query: query.q,
         status: CardStatus::from_filter(&query.status),
     };
-    let cards = state.repo.list_cards(deck_id, &filter)?;
+    let cards = vocab::list_cards(&state.pool, state.user_id(), deck_id, &filter).await?;
     Ok(HtmlTemplate(CardListPartial { cards }))
 }
 
@@ -76,16 +78,21 @@ pub async fn create_card(
     Path(deck_id): Path<Uuid>,
     Form(form): Form<CardForm>,
 ) -> Result<impl IntoResponse, AppError> {
-    let card = state.repo.create_card(CreateCardInput {
-        deck_id,
-        word: form.word,
-        phonetic: form.phonetic,
-        part_of_speech: form.part_of_speech,
-        meaning: form.meaning,
-        example: form.example,
-        example_translation: form.example_translation,
-        notes: form.notes,
-    })?;
+    let card = vocab::create_card(
+        &state.pool,
+        state.user_id(),
+        CreateCardInput {
+            deck_id,
+            word: form.word,
+            phonetic: form.phonetic,
+            part_of_speech: form.part_of_speech,
+            meaning: form.meaning,
+            example: form.example,
+            example_translation: form.example_translation,
+            notes: form.notes,
+        },
+    )
+    .await?;
 
     Ok(HtmlTemplate(CardRowPartial { card }))
 }
@@ -94,7 +101,7 @@ pub async fn get_card_row(
     state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    let card = state.repo.get_card(card_id)?;
+    let card = vocab::get_card(&state.pool, state.user_id(), card_id).await?;
     Ok(HtmlTemplate(CardRowPartial { card }))
 }
 
@@ -102,7 +109,7 @@ pub async fn edit_card_form(
     state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    let card = state.repo.get_card(card_id)?;
+    let card = vocab::get_card(&state.pool, state.user_id(), card_id).await?;
     Ok(HtmlTemplate(CardEditRowPartial { card }))
 }
 
@@ -111,7 +118,9 @@ pub async fn update_card(
     Path(card_id): Path<Uuid>,
     Form(form): Form<CardForm>,
 ) -> Result<impl IntoResponse, AppError> {
-    let card = state.repo.update_card(
+    let card = vocab::update_card(
+        &state.pool,
+        state.user_id(),
         card_id,
         UpdateCardInput {
             word: form.word,
@@ -122,7 +131,8 @@ pub async fn update_card(
             example_translation: form.example_translation,
             notes: form.notes,
         },
-    )?;
+    )
+    .await?;
 
     Ok(HtmlTemplate(CardRowPartial { card }))
 }
@@ -131,7 +141,7 @@ pub async fn delete_card(
     state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<StatusCode, AppError> {
-    state.repo.delete_card(card_id)?;
+    vocab::delete_card(&state.pool, state.user_id(), card_id).await?;
     Ok(StatusCode::OK)
 }
 
@@ -139,6 +149,6 @@ pub async fn reset_card(
     state: CurrentUser,
     Path(card_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    let card = state.repo.reset_card_progress(card_id, Utc::now())?;
+    let card = vocab::reset_card_progress(&state.pool, state.user_id(), card_id, Utc::now()).await?;
     Ok(HtmlTemplate(CardRowPartial { card }))
 }

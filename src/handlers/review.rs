@@ -4,6 +4,8 @@ use chrono::Utc;
 use serde::Deserialize;
 
 use crate::auth::CurrentUser;
+use crate::db::vocab;
+use crate::error::AppError;
 use crate::templates::{HtmlTemplate, ReviewHubTemplate, ReviewWordListPartial};
 
 #[derive(Debug, Default, Deserialize)]
@@ -27,30 +29,31 @@ fn normalize_filter(raw: &str) -> String {
 pub async fn review_hub(
     state: CurrentUser,
     Query(query): Query<ReviewFilterQuery>,
-) -> impl IntoResponse {
+) -> Result<impl IntoResponse, AppError> {
     let now = Utc::now();
-    let stats = state.repo.review_overview_stats(now);
+    let uid = state.user_id();
+    let stats = vocab::review_overview_stats(&state.pool, uid, now).await?;
     let active_filter = normalize_filter(&query.filter);
-    let words = state.repo.list_review_words(&active_filter, now);
+    let words = vocab::list_review_words(&state.pool, uid, &active_filter, now).await?;
 
-    HtmlTemplate(ReviewHubTemplate {
+    Ok(HtmlTemplate(ReviewHubTemplate {
         active_nav: "review",
         stats,
         words,
         active_filter,
-    })
+    }))
 }
 
 pub async fn review_word_list(
     state: CurrentUser,
     Query(query): Query<ReviewFilterQuery>,
-) -> impl IntoResponse {
+) -> Result<impl IntoResponse, AppError> {
     let now = Utc::now();
     let active_filter = normalize_filter(&query.filter);
-    let words = state.repo.list_review_words(&active_filter, now);
+    let words = vocab::list_review_words(&state.pool, state.user_id(), &active_filter, now).await?;
 
-    HtmlTemplate(ReviewWordListPartial {
+    Ok(HtmlTemplate(ReviewWordListPartial {
         words,
         active_filter,
-    })
+    }))
 }

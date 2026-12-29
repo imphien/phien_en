@@ -6,6 +6,7 @@ use uuid::Uuid;
 
 use crate::app::AppState;
 use crate::auth::CurrentUser;
+use crate::db::vocab;
 use crate::domain::models::{CreateDeckInput, DeckFilter};
 use crate::error::AppError;
 use crate::templates::{
@@ -45,20 +46,21 @@ pub struct ToggleSaveQuery {
 pub async fn index(
     state: CurrentUser,
     Query(query): Query<DeckFilterQuery>,
-) -> impl IntoResponse {
+) -> Result<impl IntoResponse, AppError> {
     let now = Utc::now();
-    let stats = state.repo.dashboard_stats(now);
-    let review_stats = state.repo.review_overview_stats(now);
-    let my_decks = state.repo.list_my_decks(now);
+    let uid = state.user_id();
+    let stats = vocab::dashboard_stats(&state.pool, uid, now).await?;
+    let review_stats = vocab::review_overview_stats(&state.pool, uid, now).await?;
+    let my_decks = vocab::list_my_decks(&state.pool, uid, now).await?;
     let filter = DeckFilter {
         query: query.q.clone(),
         category: query.category.clone(),
         level: query.level.clone(),
     };
-    let library_decks = state.repo.list_library_decks(&filter, now);
-    let categories = state.repo.list_categories();
+    let library_decks = vocab::list_library_decks(&state.pool, uid, &filter, now).await?;
+    let categories = vocab::list_categories(&state.pool, uid).await?;
 
-    HtmlTemplate(DashboardTemplate {
+    Ok(HtmlTemplate(DashboardTemplate {
         active_nav: "dashboard",
         stats,
         review_stats,
@@ -68,37 +70,43 @@ pub async fn index(
         filter_q: query.q,
         filter_category: query.category,
         filter_level: query.level.to_ascii_uppercase(),
-    })
+    }))
 }
 
 pub async fn filter_library_decks(
     state: CurrentUser,
     Query(query): Query<DeckFilterQuery>,
-) -> impl IntoResponse {
+) -> Result<impl IntoResponse, AppError> {
     let now = Utc::now();
     let filter = DeckFilter {
         query: query.q,
         category: query.category,
         level: query.level,
     };
-    let library_decks = state.repo.list_library_decks(&filter, now);
+    let library_decks = vocab::list_library_decks(&state.pool, state.user_id(), &filter, now).await?;
 
-    HtmlTemplate(LibraryDeckGridPartial { library_decks })
+    Ok(HtmlTemplate(LibraryDeckGridPartial { library_decks }))
 }
 
 pub async fn create_deck(
     state: CurrentUser,
     Form(form): Form<CreateDeckForm>,
 ) -> Result<impl IntoResponse, AppError> {
-    state.repo.create_deck(CreateDeckInput {
-        name: form.name,
-        description: form.description,
-        accent_color: form.accent_color,
-        category: form.category,
-        level: form.level,
-    })?;
+    let uid = state.user_id();
+    vocab::create_deck(
+        &state.pool,
+        uid,
+        CreateDeckInput {
+            name: form.name,
+            description: form.description,
+            accent_color: form.accent_color,
+            category: form.category,
+            level: form.level,
+        },
+    )
+    .await?;
 
-    let my_decks = state.repo.list_my_decks(Utc::now());
+    let my_decks = vocab::list_my_decks(&state.pool, uid, Utc::now()).await?;
     Ok(HtmlTemplate(MyDecksSectionPartial { my_decks }))
 }
 
@@ -106,8 +114,9 @@ pub async fn delete_deck(
     state: CurrentUser,
     Path(deck_id): Path<Uuid>,
 ) -> Result<impl IntoResponse, AppError> {
-    state.repo.delete_deck(deck_id)?;
-    let my_decks = state.repo.list_my_decks(Utc::now());
+    let uid = state.user_id();
+    vocab::delete_deck(&state.pool, uid, deck_id).await?;
+    let my_decks = vocab::list_my_decks(&state.pool, uid, Utc::now()).await?;
     Ok(HtmlTemplate(MyDecksSectionPartial { my_decks }))
 }
 
@@ -117,8 +126,9 @@ pub async fn toggle_save_deck(
     Query(query): Query<ToggleSaveQuery>,
 ) -> Result<impl IntoResponse, AppError> {
     let now = Utc::now();
-    let summary = state.repo.toggle_save_deck(deck_id, now)?;
-    let my_decks = state.repo.list_my_decks(now);
+    let uid = state.user_id();
+    let summary = vocab::toggle_save_deck(&state.pool, uid, deck_id, now).await?;
+    let my_decks = vocab::list_my_decks(&state.pool, uid, now).await?;
     let from_my = query.from == "my";
 
     Ok(HtmlTemplate(ToggleSaveResponsePartial {
@@ -134,7 +144,7 @@ pub async fn seed_library_decks(
     State(app): State<AppState>,
     user: CurrentUser,
 ) -> impl IntoResponse {
-    if let Err(err) = app.auth.seed_vocab_for_user(user.account.id).await {
+    if let Err(err) = app.auth.seed_vocab_for_user(user.user_id()).await {
         tracing::error!("Lỗi nạp lại thư viện từ vựng: {err}");
     }
     Redirect::to("/")

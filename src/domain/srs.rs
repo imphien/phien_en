@@ -3,7 +3,6 @@ use chrono::{DateTime, Duration, Utc};
 use crate::domain::models::{CardStatus, ReviewRating, SrsState};
 
 pub const MIN_EASE_FACTOR: f64 = 1.3;
-pub const MASTERED_INTERVAL_DAYS: u32 = 21;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct IntervalPreview {

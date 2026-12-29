@@ -1,6 +1,5 @@
 pub mod app;
 pub mod auth;
-pub mod cache;
 pub mod db;
 pub mod domain;
 pub mod error;
@@ -9,4 +8,5 @@ pub mod listening;
 pub mod reading;
 pub mod speaking;
 pub mod templates;
+pub mod utils;
 pub mod writing;

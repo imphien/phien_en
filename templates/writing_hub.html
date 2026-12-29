@@ -75,12 +75,25 @@
 
 <!-- Lessons Grid -->
 <section>
-    <div class="mb-5">
-        <h2 class="text-2xl font-extrabold ff-heading">Danh sách bài luyện viết</h2>
-        <p class="mt-0.5 text-sm ff-body" data-count-display="writing" data-count-suffix="bài luyện dịch">{{ lessons.len() }} bài luyện dịch</p>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="text-2xl font-extrabold ff-heading">Danh sách bài luyện viết</h2>
+            <p class="mt-0.5 text-sm ff-body" data-count-display="writing" data-count-suffix="bài luyện dịch">{{ lessons.len() }} bài luyện dịch</p>
+        </div>
+
+        {% if !lessons.is_empty() %}
+        <form method="post"
+              action="/writing/clear"
+              onsubmit="return confirm('Xóa toàn bộ bài luyện viết của bạn?');">
+            <button type="submit"
+                    class="ff-pill-secondary px-3.5 py-1.5 text-xs text-rose-700 hover:border-rose-300 hover:bg-rose-50 cursor-pointer">
+                Xóa tất cả
+            </button>
+        </form>
+        {% endif %}
     </div>
 
-    <div data-empty-state="writing" class="hidden ff-surface p-9 text-center">
+    <div data-empty-state="writing" class="{% if !lessons.is_empty() %}hidden {% endif %}ff-surface p-9 text-center">
         <p class="text-base font-bold ff-heading">Chưa có bài luyện viết nào</p>
         <p class="mt-1 text-sm ff-body">Nhập chủ đề ở phía trên để AI tạo bài mới.</p>
     </div>
@@ -128,16 +141,14 @@
                     <a href="/writing/{{ lesson.id }}" class="ff-pill-primary px-4 py-1.5 text-xs">
                         Luyện viết
                     </a>
-                    {% if lesson.is_custom %}
                     <button type="button"
                             hx-delete="/writing/{{ lesson.id }}"
                             hx-target="closest article"
                             hx-swap="outerHTML swap:160ms"
                             hx-confirm="Xóa bài luyện viết '{{ lesson.topic }}'?"
-                            class="rounded-full px-2.5 py-1 text-xs font-medium ff-muted hover:text-rose-600 transition">
+                            class="rounded-full px-2.5 py-1 text-xs font-medium ff-muted hover:text-rose-600 transition cursor-pointer">
                         Xóa
                     </button>
-                    {% endif %}
                 </div>
 
                 <a href="/writing/{{ lesson.id }}"
